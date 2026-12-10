@@ -86,6 +86,18 @@ export const projects: Project[] = [
                 body: "The ledger is a SpacetimeDB module and every reducer checks the caller's identity, so the approval gate lives in the database instead of a prompt. Each agent role connects with its own identity, and an agent that ignores its instructions gets a refusal. The CFO app is SvelteKit, a pure double-entry engine handles posting, FX and consolidation, and every number in the Board Pack drills down to its journal lines, the Proposal and the agent debate behind it.",
             },
             {
+                title: "What one close does",
+                body: "The demo group is a US parent and a UK subsidiary with problems planted in the books. Closing September matches 9 vendor payments to their bills in one Proposal and leaves the weak customer matches for a person. It rebuilds a missing 12-month revenue schedule for a $26,400 contract, fully reserves $48,000 owed by a customer whose owner is in a bankruptcy plan, revalues the UK loan at the closing rate, and eliminates the $245,000 the two companies owe each other.",
+            },
+            {
+                title: "Why you can trust it",
+                body: "Worker agents can never post: only the Advisor identity may commit a Proposal. The Advisor cannot propose, and no identity can approve a Proposal it wrote. Rulings at or above the materiality threshold, $10,000 by default, and every amendment post only after the CFO confirms. Money is stored as 64-bit integer minor units, and every conversion rounds the same way in the database and in the accounting engine.",
+            },
+            {
+                title: "Testing it",
+                body: "1,085 tests pass across the workspace, 156 of them for the ledger engine alone. CI runs every database gate and refusal against a real SpacetimeDB on every pull request, so an agent that is jailbroken, hallucinates or ignores its instructions is shown to get a refusal.",
+            },
+            {
                 title: "Cal Hacks 13.0",
                 body: "A team build with Lucas Hoang and Erik Nguyen at Cal Hacks 13.0 in October 2026, where it won the SpacetimeDB sponsor track. The demo runs end to end with zero API keys: scripted agents drive the real accounting engines through the same identities and reducers as live ones.",
             },
@@ -123,6 +135,84 @@ export const projects: Project[] = [
             {
                 title: "Status",
                 body: "The paper is pending peer review. The research page has the full write-up, with interactive demos of the truncation bug and the gate pipeline.",
+            },
+        ],
+    },
+    {
+        slug: "kesh-os",
+        title: "KESH_OS",
+        tagline: "This portfolio, rebuilt as a desktop that boots in the browser, with windows you can drag, resize and snap.",
+        description:
+            "KESH_OS is the desktop version of this site. Projects, the Elsewhere shelves, music, a terminal and a Game Boy Advance open as windows on a desktop with a top bar and a dock. It is plain HTML, CSS and JavaScript with no framework and no build step, and it also ships as a standalone template anyone can fill with their own work.",
+        year: "2026",
+        category: "Web",
+        status: "Live",
+        tags: ["JavaScript", "HTML", "CSS", "ES modules", "No build step"],
+        github: "https://github.com/bananatruck/webos_portfolio",
+        demo: "/os",
+        demoLabel: "Boot KESH_OS",
+        image: "/project-previews/kesh-os.webp",
+        imageAlt: "The KESH_OS desktop: a top bar, a dock and desktop icons over an ink mountain wallpaper",
+        featured: true,
+        sections: [
+            {
+                title: "The idea",
+                body: "A portfolio is usually a page you scroll. I wanted one you could use: the same projects and the same interests, but as files, apps and windows. The K. mark in the corner of this site is the power switch. Press it and the page collapses like a CRT switching off, down to one dot, and the desktop boots from that dot.",
+            },
+            {
+                title: "What is on the desktop",
+                body: "PROJECT.EXE, a Files app with a case file per project, a terminal, the Elsewhere shelves, the KESH_BOY console, a music player, Scribble, a calculator, a system monitor, a camera, the resume, mail and settings. Research and the blog open as windows that frame the real pages of this site. Settings cover wallpapers, the dock, brightness, night mode and motion.",
+            },
+            {
+                title: "How it is built",
+                body: "Around 190 KB of hand-written JavaScript and CSS served as static files, loaded as ES modules. There is no framework, no bundler and nothing to install. The window manager handles dragging, resizing and snapping, the top bar and dock follow GNOME, and the window buttons follow macOS, all in the site's paper and ink. Every fact it shows comes from one data file.",
+            },
+            {
+                title: "A template, not only a page",
+                body: "The desktop is also published on its own as webos_portfolio. It ships with my content as a worked example and none of my media. You change three files: a config with the system name and login, a data file with your profile and projects, and the page title.",
+            },
+            {
+                title: "Things I kept honest",
+                body: "It respects reduced motion, the windows work with a keyboard, and the framed pages only load when the host site allows framing. If you set no website in the config, the page windows and the log out button hide instead of breaking.",
+            },
+        ],
+    },
+    {
+        slug: "kesh-boy",
+        title: "KESH_BOY",
+        tagline: "A Game Boy Advance hidden inside this site: a custom console around an mGBA core, with save states and touch controls.",
+        description:
+            "KESH_BOY is the second application inside this portfolio. Hold the Garchomp in the Elsewhere section and a Game Boy Advance opens over the page. React draws the whole console, an mGBA core runs in an isolated frame, and a small message bridge connects the two. Nothing about it loads until you find it.",
+        year: "2026",
+        category: "Web",
+        status: "Live",
+        tags: ["TypeScript", "React", "EmulatorJS", "mGBA", "postMessage", "IndexedDB", "Cache Storage"],
+        github: "https://github.com/bananatruck/portfolio",
+        demo: "/#elsewhere",
+        demoLabel: "Go find the Garchomp",
+        image: "/project-previews/kesh-boy.svg",
+        imageAlt: "Line drawing of a handheld console with a D-pad, two buttons and KESH_BOY on its screen",
+        featured: true,
+        sections: [
+            {
+                title: "Why it exists",
+                body: "I grew up without a console, playing Pokemon ROM hacks on an old Android phone. Emulators are how I got into computers at all, so the site that describes my work hides one. It is also the hardest engineering on this site, which is why it gets its own page.",
+            },
+            {
+                title: "Two applications, one link cable",
+                body: "The portfolio controls the experience and the frame only runs the game core. React owns the console, the downloads, accessibility and the touch controls. The frame owns EmulatorJS and its single-threaded mGBA core. Between them is a narrow postMessage bridge with eight commands: input, fast forward, volume, pause, reset, save state, load state and screenshot. Messages are accepted only from the expected origin and frame.",
+            },
+            {
+                title: "Nothing loads until you find it",
+                body: "The trigger is on the page, but the overlay is a dynamic import with server rendering off. Until the hold completes, no emulator frame, runtime or cartridge is downloaded. A small manifest lists the cartridges, a selected one streams with visible progress into Cache Storage, and it reaches the core through a temporary blob URL that is revoked when you close the console. A file you pick yourself never leaves the browser.",
+            },
+            {
+                title: "The console is a working skin",
+                body: "Every screen and button is stored as pixel coordinates from the skin's mapping space and converted to percentages, so the live hit areas sit exactly on the painted D-pad, A and B, shoulders, Start and Select at any size. Touch, mouse and keyboard all work, with true diagonals, a small D-pad dead zone and pointer capture so held buttons do not stick.",
+            },
+            {
+                title: "Saves, playtime and small details",
+                body: "Six save state slots per cartridge live in IndexedDB, and each cartridge gets a stable game ID so saves never collide. Playtime counts only while the game runs. State files can be exported and imported on another device. Fast forward, mute, reset and fullscreen are on the shell, the site music pauses while the console owns the screen, and Escape always gets you out.",
             },
         ],
     },
