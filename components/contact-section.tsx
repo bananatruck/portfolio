@@ -104,10 +104,10 @@ export function ContactSection() {
                     >
                         <div className="flex items-center justify-between border-b border-foreground/30 pb-2.5">
                             <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-xs">
-                                <Smartphone className="w-3.5 h-3.5 text-emerald-500" />
+                                <Smartphone className="w-3.5 h-3.5 text-current" />
                                 <span>Custom Android OS & ROM Tuning</span>
                             </div>
-                            <span className="text-[9px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 border border-emerald-500/30">
+                            <span className="text-[9px] font-bold text-current bg-foreground/5 px-1.5 py-0.5 border border-foreground/30">
                                 ROOTED // KERNEL TUNED
                             </span>
                         </div>
@@ -133,23 +133,23 @@ export function ContactSection() {
                     >
                         <div className="flex items-center justify-between border-b border-foreground/30 pb-3">
                             <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-xs sm:text-sm">
-                                <Radio className="w-4 h-4 text-emerald-500 animate-pulse" />
+                                <Radio className="w-4 h-4 text-current animate-pulse" />
                                 <span>Direct Telemetry</span>
                             </div>
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
                         </div>
 
                         <div className="space-y-2 text-xs sm:text-sm">
                             <div className="flex items-center justify-between border-b border-foreground/10 pb-1.5">
                                 <span className="text-foreground/60">LOCATION:</span>
                                 <span className="font-bold flex items-center gap-1">
-                                    <MapPin className="w-3.5 h-3.5 text-emerald-500" />
+                                    <MapPin className="w-3.5 h-3.5 text-current" />
                                     Long Beach, CA
                                 </span>
                             </div>
                             <div className="flex items-center justify-between border-b border-foreground/10 pb-1.5">
                                 <span className="text-foreground/60">AVAILABILITY:</span>
-                                <span className="text-emerald-500 font-bold">OPEN FOR OPPORTUNITIES</span>
+                                <span className="text-current font-bold">OPEN FOR OPPORTUNITIES</span>
                             </div>
                             <div className="flex items-center justify-between">
                                 <span className="text-foreground/60">EST. RESPONSE:</span>
@@ -158,7 +158,7 @@ export function ContactSection() {
                         </div>
 
                         <div className="text-[10px] text-foreground/50 text-right pt-2 border-t border-foreground/20 flex items-center justify-between">
-                            <span className="flex items-center gap-1"><ShieldCheck className="w-3 h-3 text-emerald-500" /> SECURE CHANNEL</span>
+                            <span className="flex items-center gap-1"><ShieldCheck className="w-3 h-3 text-current" /> SECURE CHANNEL</span>
                             <span>33.7701° N, 118.1937° W</span>
                         </div>
                     </motion.div>

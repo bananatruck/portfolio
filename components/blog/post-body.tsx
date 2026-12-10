@@ -23,7 +23,7 @@ function renderInline(text: string): ReactNode[] {
                     key={i}
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="underline decoration-2 underline-offset-4 decoration-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400"
+                    className="underline decoration-2 underline-offset-4 decoration-foreground hover:opacity-70 dark:hover:opacity-70"
                 >
                     {label}
                 </a>
@@ -51,7 +51,7 @@ function Block({ block }: { block: PostBlock }) {
                     id={slugifyHeading(block.text)}
                     className="scroll-mt-24 pt-6 pb-2 border-b-2 border-foreground text-xl sm:text-2xl font-black font-display uppercase tracking-widest text-foreground"
                 >
-                    <span className="text-emerald-500 mr-2" aria-hidden>
+                    <span className="text-current mr-2" aria-hidden>
                         #
                     </span>
                     {block.text}
@@ -75,7 +75,7 @@ function Block({ block }: { block: PostBlock }) {
                 <figure className="border border-foreground bg-background shadow-[3px_3px_0px_0px_hsl(var(--foreground))]">
                     <div className="flex items-center justify-between px-3 py-1.5 border-b border-foreground font-mono text-[10px] font-bold uppercase tracking-widest select-none">
                         <span className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden />
+                            <span className="w-2 h-2 rounded-full bg-current" aria-hidden />
                             {block.lang ?? "text"}
                         </span>
                         {block.caption ? <span className="text-foreground/60 normal-case tracking-normal">{block.caption}</span> : null}
@@ -109,7 +109,7 @@ function Block({ block }: { block: PostBlock }) {
         case "list": {
             const ListTag = block.ordered ? "ol" : "ul";
             return (
-                <ListTag className={`pl-6 space-y-2 ${block.ordered ? "list-decimal" : "list-[square]"} marker:text-emerald-500`}>
+                <ListTag className={`pl-6 space-y-2 ${block.ordered ? "list-decimal" : "list-[square]"} marker:text-current`}>
                     {block.items.map((item, i) => (
                         <li key={i}>{renderInline(item)}</li>
                     ))}

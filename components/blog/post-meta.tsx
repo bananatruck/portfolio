@@ -18,7 +18,7 @@ export function PostTags({ tags }: { tags: string[] }) {
 
 export function DraftBadge() {
     return (
-        <span className="font-mono text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 border border-foreground/40 bg-foreground/5 text-current">
             Draft
         </span>
     );

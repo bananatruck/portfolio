@@ -74,14 +74,14 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                             {/* Header bar */}
                             <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b-2 border-foreground bg-foreground text-background font-mono font-bold uppercase tracking-wider select-none">
                                 <div className="flex items-center gap-2 min-w-0">
-                                    <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
+                                    <Terminal className="w-4 h-4 text-current shrink-0" />
                                     <span className="text-xs sm:text-sm truncate">PROJECT_DETAILS.EXE // {project.title}</span>
                                 </div>
                                 <button
                                     ref={closeRef}
                                     onClick={onClose}
                                     aria-label="Close project details"
-                                    className="p-1 shrink-0 hover:bg-background/20 transition-colors text-background hover:text-emerald-400"
+                                    className="p-1 shrink-0 hover:bg-background/20 transition-colors text-background hover:opacity-70"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>
@@ -101,11 +101,11 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                         <div className="grid grid-cols-2 gap-2.5">
                                             {project.demo &&
                                                 (isInternalLink(project.demo) ? (
-                                                    <Link href={project.demo} onClick={onClose} className={`${linkButton} col-span-2 bg-foreground text-background hover:bg-emerald-500 hover:text-black hover:border-emerald-500`}>
+                                                    <Link href={project.demo} onClick={onClose} className={`${linkButton} col-span-2 bg-foreground text-background hover:bg-background hover:text-foreground hover:border-foreground`}>
                                                         <ArrowRight className="w-4 h-4" /> {project.demoLabel ?? "Open"}
                                                     </Link>
                                                 ) : (
-                                                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`${linkButton} col-span-2 bg-foreground text-background hover:bg-emerald-500 hover:text-black hover:border-emerald-500`}>
+                                                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`${linkButton} col-span-2 bg-foreground text-background hover:bg-background hover:text-foreground hover:border-foreground`}>
                                                         <ExternalLink className="w-4 h-4" /> {project.demoLabel ?? "Live demo"}
                                                     </a>
                                                 ))}
@@ -129,7 +129,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                     <div className="space-y-4 min-w-0">
                                         <div>
                                             {project.award && (
-                                                <p className="inline-flex items-center gap-1.5 mb-3 bg-emerald-500 text-black px-2 py-1 font-mono text-[11px] font-black uppercase tracking-widest">
+                                                <p className="inline-flex items-center gap-1.5 mb-3 bg-foreground text-background px-2 py-1 font-mono text-[11px] font-black uppercase tracking-widest">
                                                     <Trophy className="w-3.5 h-3.5" /> {project.award}
                                                 </p>
                                             )}
@@ -154,7 +154,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                         <p className="text-sm font-read leading-relaxed text-foreground/80">{project.description}</p>
 
                                         <div>
-                                            <h3 className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-500 mb-2 flex items-center gap-2 uppercase tracking-wider">
+                                            <h3 className="text-xs font-mono font-bold text-current mb-2 flex items-center gap-2 uppercase tracking-wider">
                                                 <Cpu className="w-4 h-4" />
                                                 Stack
                                             </h3>
@@ -173,7 +173,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                             className="group/info flex items-center justify-between gap-3 border-2 border-foreground px-4 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-foreground hover:text-background transition-colors"
                                         >
                                             <span>
-                                                <span className="text-emerald-500 mr-2">❯</span>
+                                                <span className="text-current mr-2">❯</span>
                                                 Full project info
                                             </span>
                                             <ArrowRight className="w-4 h-4 transition-transform group-hover/info:translate-x-1" />

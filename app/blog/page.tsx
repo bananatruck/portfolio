@@ -25,7 +25,7 @@ export default function BlogIndexPage() {
 
                 <TerminalWindow title="~/blog" className="mb-10 [&>div:last-child]:p-5 sm:[&>div:last-child]:p-6">
                     <p className="text-xs text-foreground/60 mb-3">
-                        <span className="text-emerald-500 font-bold">kesh@site</span>:<span className="font-bold">~/blog</span>$ ls -t
+                        <span className="text-current font-bold">kesh@site</span>:<span className="font-bold">~/blog</span>$ ls -t
                     </p>
                     <h1 className="text-3xl sm:text-4xl font-black font-display uppercase tracking-tighter leading-none mb-3">
                         Notes
@@ -63,7 +63,7 @@ export default function BlogIndexPage() {
                                         <div className="min-w-0">
                                             <h2 className="flex items-start gap-2 font-display font-bold text-lg sm:text-xl uppercase tracking-wide leading-tight mb-1.5 group-hover:underline decoration-2 underline-offset-4">
                                                 <span className="min-w-0">{post.title}</span>
-                                                <Arrow className="w-4 h-4 mt-1 shrink-0 text-foreground/40 group-hover:text-emerald-500 transition-colors" />
+                                                <Arrow className="w-4 h-4 mt-1 shrink-0 text-foreground/40 group-hover:opacity-70 transition-colors" />
                                             </h2>
                                             <p className="font-read text-sm leading-relaxed text-foreground/80 mb-3">{post.summary}</p>
                                             <div className="flex flex-wrap items-center gap-2">

@@ -170,7 +170,7 @@ export function AboutSection() {
                                         aria-label={s.label}
                                         title={s.label}
                                         onClick={() => setShelf(s.key)}
-                                        className={`relative w-11 h-11 grid place-items-center border border-[rgb(var(--el-ink))] transition-[background-color,color,transform,box-shadow] duration-300 ease-out ${on ? "bg-[rgb(var(--el-ink))] text-[rgb(var(--el-paper))] shadow-[2px_2px_0px_0px_#15ca91]" : "bg-[rgb(var(--el-card)/0.60)] hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgb(var(--el-ink))]"}`}
+                                        className={`relative w-11 h-11 grid place-items-center border border-[rgb(var(--el-ink))] transition-[background-color,color,transform,box-shadow] duration-300 ease-out ${on ? "bg-[rgb(var(--el-ink))] text-[rgb(var(--el-paper))] shadow-[2px_2px_0px_0px_rgb(var(--el-ink)/0.45)]" : "bg-[rgb(var(--el-card)/0.60)] hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgb(var(--el-ink))]"}`}
                                     >
                                         <Icon className="w-[18px] h-[18px]" strokeWidth={1.6} />
                                     </button>
@@ -203,7 +203,7 @@ export function AboutSection() {
                             </AnimatePresence>
                         </div>
                         {shelf === "games" && (
-                            <Link href="/blog/pokemon-rom-hacks" className="inline-flex items-center gap-1.5 mt-3 font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[rgb(var(--el-ink))] hover:text-[#0a8c5b] hover:border-[#0a8c5b] transition-colors">
+                            <Link href="/blog/pokemon-rom-hacks" className="inline-flex items-center gap-1.5 mt-3 font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[rgb(var(--el-ink))] hover:opacity-70 transition-colors">
                                 The full ranking <ArrowUpRight className="w-3.5 h-3.5" />
                             </Link>
                         )}
@@ -242,7 +242,7 @@ export function AboutSection() {
                     <ol className="relative border-l border-[rgb(var(--el-ink))] ml-2 space-y-3">
                         {visibleMilestones.map(item => (
                             <li key={item.year + item.title} className="relative pl-6">
-                                <span aria-hidden className={`absolute -left-[9px] top-4 w-4 h-4 border border-[rgb(var(--el-ink))] ${item.year === "2026" ? "bg-[#15ca91]" : "bg-[rgb(var(--el-paper))]"}`} />
+                                <span aria-hidden className={`absolute -left-[9px] top-4 w-4 h-4 border border-[rgb(var(--el-ink))] ${item.year === "2026" ? "bg-[rgb(var(--el-ink))]" : "bg-[rgb(var(--el-paper))]"}`} />
                                 <div className="flex gap-4 p-4 border border-[rgb(var(--el-ink))] bg-[rgb(var(--el-card)/0.80)] shadow-[3px_3px_0px_0px_rgb(var(--el-ink))] hover:shadow-[4px_4px_0px_0px_rgb(var(--el-ink))] hover:-translate-y-0.5 transition-[transform,box-shadow] duration-300">
                                     <span className="font-mono font-bold text-sm w-12 flex-shrink-0">{item.year}</span>
                                     <div className="min-w-0">

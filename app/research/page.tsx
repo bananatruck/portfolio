@@ -56,7 +56,7 @@ function SectionHead({ title, tag }: { title: string; tag: string }) {
     return (
         <div className="flex items-center justify-between mb-6 border-b-2 border-foreground pb-2">
             <h2 className="text-2xl font-black font-display uppercase tracking-widest">
-                <span className="text-emerald-500 mr-2">❯</span>
+                <span className="text-current mr-2">❯</span>
                 {title}
             </h2>
             <span className="font-mono text-xs font-bold text-foreground/60">--{tag}</span>
@@ -84,7 +84,7 @@ export default function ResearchPage() {
                     {/* Header, in the same voice as the home page sections */}
                     <header className="mb-10">
                         <Badge variant="default" className="mb-3 bg-foreground text-background hover:bg-foreground border-foreground font-mono uppercase">
-                            <span className="mr-2 text-emerald-400 animate-pulse">●</span>
+                            <span className="mr-2 text-current animate-pulse">●</span>
                             Research · currently active
                         </Badge>
                         <h1 className="text-3xl sm:text-5xl font-black font-display uppercase tracking-tighter leading-none mb-4">
@@ -92,7 +92,7 @@ export default function ResearchPage() {
                         </h1>
                         <div className={`${panel} p-5 sm:p-6 mt-6`}>
                             <div className="flex items-center gap-1.5 mb-3">
-                                <Terminal className="w-4 h-4 text-emerald-500" />
+                                <Terminal className="w-4 h-4 text-current" />
                                 <span className="text-[11px] font-mono font-bold text-foreground/70">~/research/gates</span>
                             </div>
                             <div className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wide text-foreground/70 space-y-1 mb-4">
@@ -112,7 +112,7 @@ export default function ResearchPage() {
                     {/* Publication status, the thing people come here for */}
                     <div className="border border-foreground bg-foreground text-background p-6 sm:p-7 shadow-[4px_4px_0px_0px_hsl(var(--foreground)/.35)] mb-14">
                         <p className="font-mono text-[11px] font-bold uppercase tracking-widest opacity-70 mb-3">
-                            <span className="text-emerald-400">❯</span> cat publication.status
+                            <span className="text-current">❯</span> cat publication.status
                         </p>
                         <p className="font-display text-xl sm:text-2xl font-black uppercase tracking-wide leading-tight mb-3">
                             Coming soon, pending peer review
@@ -126,7 +126,7 @@ export default function ResearchPage() {
                             href="https://github.com/bananatruck/gates"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-widest border border-background hover:bg-emerald-500 hover:text-black hover:border-emerald-500 transition-colors"
+                            className="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-widest border border-background hover:bg-background hover:text-foreground hover:border-foreground transition-colors"
                         >
                             <Github className="w-3.5 h-3.5" />
                             github.com/bananatruck/gates
@@ -221,7 +221,7 @@ export default function ResearchPage() {
                                 the namespace, so there is nothing to import and nothing for the agent to get wrong:
                             </p>
                             <pre className="border border-foreground bg-foreground/5 p-4 overflow-x-auto font-mono text-xs sm:text-sm">
-<span className="text-emerald-500">❯ </span>{`record_result("exp1.K2.test_acc", test_acc, unit="ratio")`}
+<span className="text-current">❯ </span>{`record_result("exp1.K2.test_acc", test_acc, unit="ratio")`}
                             </pre>
                             <p>
                                 You pass the <em>variable</em>. A number typed into the call is

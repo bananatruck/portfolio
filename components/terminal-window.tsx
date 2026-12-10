@@ -19,17 +19,17 @@ export function TerminalWindow({ children, className, title = "zsh" }: TerminalW
                     <div className="w-3 h-3 rounded-full border border-foreground bg-transparent" />
                     <div className="w-3 h-3 rounded-full border border-foreground bg-foreground" />
                     <div className="w-3 h-3 rounded-full border border-foreground bg-transparent" />
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] animate-pulse ml-2" />
+                    <span className="w-2 h-2 rounded-full bg-current animate-pulse ml-2" />
                 </div>
 
                 {/* Title */}
                 <div className="text-xs text-foreground font-mono flex items-center gap-2 font-bold uppercase tracking-widest">
-                    <Terminal className="w-4 h-4 text-emerald-500" />
+                    <Terminal className="w-4 h-4 text-current" />
                     <span className="text-foreground">{title}</span>
                 </div>
 
                 {/* Green Status Badge */}
-                <div className="hidden sm:flex items-center gap-1 font-mono text-[10px] text-emerald-500 font-bold px-1.5 py-0.5 border border-emerald-500/30 bg-emerald-500/10">
+                <div className="hidden sm:flex items-center gap-1 font-mono text-[10px] text-current font-bold px-1.5 py-0.5 border border-foreground/30 bg-foreground/5">
                     <span>STATUS: READY</span>
                 </div>
             </div>

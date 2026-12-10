@@ -25,10 +25,10 @@ export function DemoPanel({ project }: { project: Project }) {
                     <span className="w-2.5 h-2.5 rounded-full border border-foreground" />
                 </div>
                 <div className="flex items-center gap-1.5 min-w-0 text-foreground/70">
-                    <Terminal className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                    <Terminal className="w-3.5 h-3.5 text-current shrink-0" />
                     <span className="truncate">{running ? host : `~/projects/${project.slug}/preview`}</span>
                 </div>
-                <span className={`shrink-0 uppercase tracking-widest ${running ? "text-emerald-500" : "text-foreground/50"}`}>{running ? "live" : "still"}</span>
+                <span className={`shrink-0 uppercase tracking-widest ${running ? "text-current" : "text-foreground/50"}`}>{running ? "live" : "still"}</span>
             </div>
 
             {/* Screen */}
@@ -52,15 +52,15 @@ export function DemoPanel({ project }: { project: Project }) {
                 // No screenshot: a short README in the terminal instead of a big empty frame.
                 <div className="bg-neutral-950 text-neutral-200 p-5 sm:p-8 font-mono bg-[radial-gradient(#ffffff14_1px,transparent_1.2px)] [background-size:6px_6px]">
                     <p className="text-xs text-neutral-400">
-                        <span className="text-emerald-400">❯</span> cat README.md
+                        <span className="text-current">❯</span> cat README.md
                     </p>
                     <p className="mt-3 text-2xl sm:text-3xl font-bold text-neutral-50"># {project.title}</p>
                     <p className="mt-3 max-w-[68ch] font-read text-sm sm:text-base leading-relaxed text-neutral-300">{project.tagline}</p>
-                    <p className="mt-4 text-xs text-emerald-400/90 break-words">
+                    <p className="mt-4 text-xs text-current break-words">
                         {project.tags.map((t) => `--${t.toLowerCase().replace(/\s+/g, "-")}`).join(" ")}
                     </p>
                     <p className="mt-6 text-xs text-neutral-400">
-                        <span className="text-emerald-400">❯</span> ls ./notes
+                        <span className="text-current">❯</span> ls ./notes
                     </p>
                     <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs sm:text-sm text-neutral-200">
                         {project.sections.map((section, i) => (
@@ -81,12 +81,12 @@ export function DemoPanel({ project }: { project: Project }) {
                                 <X className="w-4 h-4" /> Back to screenshot
                             </button>
                         ) : (
-                            <button type="button" onClick={() => setRunning(true)} className={`${button} bg-foreground text-background hover:bg-emerald-500 hover:text-black hover:border-emerald-500`}>
+                            <button type="button" onClick={() => setRunning(true)} className={`${button} bg-foreground text-background hover:bg-background hover:text-foreground hover:border-foreground`}>
                                 <Play className="w-4 h-4" /> Run the demo here
                             </button>
                         ))}
                     {isInternalLink(project.demo) ? (
-                        <Link href={project.demo} className={`${button} bg-foreground text-background hover:bg-emerald-500 hover:text-black hover:border-emerald-500`}>
+                        <Link href={project.demo} className={`${button} bg-foreground text-background hover:bg-background hover:text-foreground hover:border-foreground`}>
                             <ArrowRight className="w-4 h-4" /> {project.demoLabel ?? "Open"}
                         </Link>
                     ) : (

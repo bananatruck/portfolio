@@ -35,9 +35,9 @@ export function ResearchToc({ items }: { items: [string, string][] }) {
                         key={id}
                         href={`#${id}`}
                         aria-current={active === id ? "location" : undefined}
-                        className={`flex items-center transition-colors ${active === id ? "text-foreground" : "text-foreground/50 hover:text-emerald-500"}`}
+                        className={`flex items-center transition-colors ${active === id ? "text-foreground" : "text-foreground/50 hover:opacity-70"}`}
                     >
-                        <span className={`mr-1.5 transition-transform ${active === id ? "text-emerald-500 translate-x-0.5" : "text-emerald-500/40"}`}>❯</span>
+                        <span className={`mr-1.5 transition-transform ${active === id ? "text-current translate-x-0.5" : "text-current"}`}>❯</span>
                         {text}
                     </a>
                 ))}
@@ -63,7 +63,7 @@ export function TruncationDemo() {
             </div>
 
             <label className="block font-mono text-xs font-bold mb-2" htmlFor="out-len">
-                program output: <span className="text-emerald-500">{out.toLocaleString()}</span> characters
+                program output: <span className="text-current">{out.toLocaleString()}</span> characters
             </label>
             <input
                 id="out-len"
@@ -73,14 +73,14 @@ export function TruncationDemo() {
                 step={20}
                 value={out}
                 onChange={(e) => setOut(Number(e.target.value))}
-                className="w-full accent-emerald-500 mb-5"
+                className="w-full accent-foreground mb-5"
             />
 
             {/* The run's text as a bar: output, then the marker, against the 1,000 character cut. */}
             <div className="relative h-9 border border-foreground bg-foreground/5" aria-hidden>
                 <div className="absolute inset-y-0 left-0 bg-foreground/25" style={{ width: `${(out / scale) * 100}%` }} />
                 <div
-                    className={`absolute inset-y-0 transition-colors ${seen ? "bg-emerald-500" : "bg-red-500"}`}
+                    className={`absolute inset-y-0 transition-colors ${seen ? "bg-current" : "bg-red-500"}`}
                     style={{ left: `${(out / scale) * 100}%`, width: `${Math.max(1.2, (MARKER.length / scale) * 100)}%` }}
                 />
                 <div className="absolute inset-y-0 right-0 bg-[repeating-linear-gradient(135deg,transparent_0_5px,hsl(var(--foreground)/.12)_5px_7px)]" style={{ left: `${(LIMIT / scale) * 100}%` }} />
@@ -94,11 +94,11 @@ export function TruncationDemo() {
             </div>
 
             <pre className="mt-4 border border-foreground bg-foreground/5 p-3 font-mono text-[11px] sm:text-xs overflow-x-auto">
-                <span className="text-emerald-500">❯ </span>
+                <span className="text-current">❯ </span>
                 {`visible = (stdout + "${MARKER}")[:${LIMIT}]   # ${total.toLocaleString()} chars in, ${Math.min(total, LIMIT).toLocaleString()} read`}
             </pre>
 
-            <p className={`mt-3 flex items-start gap-2 font-mono text-xs font-bold ${seen ? "text-emerald-500" : "text-red-500"}`} aria-live="polite">
+            <p className={`mt-3 flex items-start gap-2 font-mono text-xs font-bold ${seen ? "text-current" : "text-red-500"}`} aria-live="polite">
                 {seen ? <Check className="w-4 h-4 shrink-0" /> : <X className="w-4 h-4 shrink-0" />}
                 {seen
                     ? "The marker is inside the slice. The writer and the failure detector can both see the crash."
@@ -168,7 +168,7 @@ export function GateCheck() {
                 ))}
             </div>
             <div className="flex items-center gap-2 border border-foreground bg-foreground/5 px-3 py-2.5 font-mono text-xs sm:text-sm">
-                <span className="text-emerald-500 shrink-0">❯</span>
+                <span className="text-current shrink-0">❯</span>
                 <input
                     value={src}
                     onChange={(e) => setSrc(e.target.value)}
@@ -177,7 +177,7 @@ export function GateCheck() {
                     className="flex-1 min-w-0 bg-transparent outline-none"
                 />
             </div>
-            <p className={`mt-3 flex items-start gap-2 font-mono text-xs font-bold ${v.ok ? "text-emerald-500" : "text-red-500"}`} aria-live="polite">
+            <p className={`mt-3 flex items-start gap-2 font-mono text-xs font-bold ${v.ok ? "text-current" : "text-red-500"}`} aria-live="polite">
                 {v.ok ? <Check className="w-4 h-4 shrink-0" /> : <X className="w-4 h-4 shrink-0" />}
                 {v.text}
             </p>
@@ -207,7 +207,7 @@ export function GatePipeline({ gates }: { gates: Gate[] }) {
                         className={`relative text-left p-3 sm:p-4 border border-foreground transition-all ${open === i ? "bg-foreground text-background shadow-[3px_3px_0px_0px_hsl(var(--foreground)/.5)] -translate-y-0.5" : "bg-background hover:shadow-[3px_3px_0px_0px_hsl(var(--foreground))] hover:-translate-y-0.5"}`}
                     >
                         <span className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-widest">
-                            <span className={`w-1.5 h-1.5 rounded-full ${gate.status === "implemented" ? "bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" : "border border-current opacity-60"}`} />
+                            <span className={`w-1.5 h-1.5 rounded-full ${gate.status === "implemented" ? "bg-current animate-pulse" : "border border-current opacity-60"}`} />
                             {gate.id}
                         </span>
                         <span className="block mt-1.5 font-display font-bold uppercase text-xs sm:text-base leading-tight">{gate.name}</span>
@@ -222,7 +222,7 @@ export function GatePipeline({ gates }: { gates: Gate[] }) {
                     <span className="font-mono text-xs font-black bg-foreground text-background px-2 py-0.5 uppercase">{g.id}</span>
                     <span
                         className={`font-mono text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 border ${
-                            g.status === "implemented" ? "text-emerald-500 border-emerald-500/50 bg-emerald-500/10" : "text-foreground/50 border-foreground/30"
+                            g.status === "implemented" ? "text-current border-foreground/50 bg-foreground/5" : "text-foreground/50 border-foreground/30"
                         }`}
                     >
                         {g.status}
@@ -256,7 +256,7 @@ export function CausalChain() {
                                 aria-pressed={bad}
                                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border transition-colors ${bad ? "border-red-500 text-red-500 bg-red-500/10" : "border-foreground hover:bg-foreground hover:text-background"}`}
                             >
-                                {bad ? <X className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5 text-emerald-500" />}
+                                {bad ? <X className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5 text-current" />}
                                 {name}
                             </button>
                             {i < LINKS.length - 1 && <span className={broken !== null && (broken === i || broken === i + 1) ? "text-red-500" : "text-foreground/40"}>→</span>}
@@ -264,7 +264,7 @@ export function CausalChain() {
                     );
                 })}
             </div>
-            <p className={`mt-4 flex items-start gap-2 font-mono text-xs font-bold ${broken === null ? "text-emerald-500" : "text-red-500"}`} aria-live="polite">
+            <p className={`mt-4 flex items-start gap-2 font-mono text-xs font-bold ${broken === null ? "text-current" : "text-red-500"}`} aria-live="polite">
                 {broken === null ? <Check className="w-4 h-4 shrink-0" /> : <X className="w-4 h-4 shrink-0" />}
                 {broken === null
                     ? "Every link resolves: the value is causally attributable to a recorded run."

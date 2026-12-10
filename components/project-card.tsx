@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 import type { Project, ProjectStatus } from "@/lib/projects";
 
 const STATUS_DOT: Record<ProjectStatus, string> = {
-    Live: "bg-emerald-500 shadow-[0_0_6px_#10b981]",
-    Released: "bg-emerald-500",
+    Live: "bg-current",
+    Released: "bg-current",
     Prototype: "bg-amber-400",
-    "In progress": "border-2 border-emerald-500 bg-transparent",
+    "In progress": "border-2 border-foreground bg-transparent",
     Archived: "bg-foreground/30",
 };
 
@@ -52,11 +52,11 @@ export function ProjectPreview({
             ) : (
                 <div className="absolute inset-0 p-5 sm:p-6 font-mono text-left bg-[radial-gradient(#ffffff14_1px,transparent_1.2px)] [background-size:6px_6px]">
                     <p className="text-xs text-neutral-400">
-                        <span className="text-emerald-400">❯</span> cat README.md
+                        <span className="text-current">❯</span> cat README.md
                     </p>
                     <p className="mt-3 text-lg sm:text-xl font-bold text-neutral-100"># {project.title}</p>
                     <p className="mt-2 font-read text-sm leading-relaxed text-neutral-300 line-clamp-4">{project.tagline}</p>
-                    <p className="mt-3 text-[11px] text-emerald-400/80">{project.tags.slice(0, 4).map((t) => `--${t.toLowerCase().replace(/\s+/g, "-")}`).join(" ")}</p>
+                    <p className="mt-3 text-[11px] text-current">{project.tags.slice(0, 4).map((t) => `--${t.toLowerCase().replace(/\s+/g, "-")}`).join(" ")}</p>
                 </div>
             )}
         </div>
@@ -67,7 +67,7 @@ function MetaLine({ project }: { project: Project }) {
     return (
         <div className="flex items-center justify-between gap-3 font-mono text-[11px] font-bold text-foreground/70">
             <span className="flex items-center gap-1.5 min-w-0">
-                <Terminal className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <Terminal className="w-3.5 h-3.5 text-current shrink-0" />
                 <span className="truncate">~/projects/{project.slug}</span>
             </span>
             <span className="shrink-0 uppercase tracking-wider">
@@ -88,7 +88,7 @@ function Footer({ project }: { project: Project }) {
                     </>
                 )}
             </span>
-            <span className="flex items-center gap-1 text-foreground/70 group-hover:text-emerald-500 transition-colors">
+            <span className="flex items-center gap-1 text-foreground/70 group-hover:opacity-70 transition-colors">
                 <Info className="w-3.5 h-3.5" /> info
             </span>
         </div>
@@ -126,7 +126,7 @@ export function ProjectCard({ project, variant = "default", onOpen }: ProjectCar
                 type="button"
                 onClick={() => onOpen(project)}
                 aria-label={label}
-                className="group relative flex flex-col h-full w-full text-left manga-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500"
+                className="group relative flex flex-col h-full w-full text-left manga-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
             >
                 <ProjectPreview
                     project={project}
@@ -135,14 +135,14 @@ export function ProjectCard({ project, variant = "default", onOpen }: ProjectCar
                     imgClassName="grayscale contrast-[1.05] transition-[filter,transform] duration-500 group-hover:grayscale-0 group-hover:scale-[1.02]"
                 />
                 {ribbon && (
-                    <span className="absolute top-3 left-0 z-10 bg-emerald-500 text-black border border-black border-l-0 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-widest shadow-[3px_3px_0px_0px_#000]">
+                    <span className="absolute top-3 left-0 z-10 bg-foreground text-background border border-foreground border-l-0 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-widest shadow-[3px_3px_0px_0px_#000]">
                         {ribbon}
                     </span>
                 )}
                 <div className="flex flex-col flex-1 p-5 sm:p-6">
                     <MetaLine project={project} />
                     <h3 className="mt-3 mb-2 text-xl sm:text-2xl font-black text-foreground font-display uppercase tracking-wide flex items-center gap-2">
-                        <span className="text-emerald-500 transition-transform duration-300 group-hover:translate-x-0.5">❯</span>
+                        <span className="text-current transition-transform duration-300 group-hover:translate-x-0.5">❯</span>
                         <span className="group-hover:underline decoration-2 underline-offset-4">{project.title}</span>
                     </h3>
                     <p className="text-sm text-foreground/80 font-read leading-relaxed font-medium mb-4">{project.tagline}</p>
@@ -158,15 +158,15 @@ export function ProjectCard({ project, variant = "default", onOpen }: ProjectCar
             type="button"
             onClick={() => onOpen(project)}
             aria-label={label}
-            className="group relative flex flex-col h-full w-full text-left manga-panel p-5 sm:p-6 min-h-[220px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500"
+            className="group relative flex flex-col h-full w-full text-left manga-panel p-5 sm:p-6 min-h-[220px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
         >
             <MetaLine project={project} />
             <h3 className="mt-3 mb-2 text-lg font-black text-foreground font-mono uppercase flex items-center gap-2">
-                <span className="text-emerald-500 transition-transform duration-300 group-hover:translate-x-0.5">❯</span>
+                <span className="text-current transition-transform duration-300 group-hover:translate-x-0.5">❯</span>
                 <span className="group-hover:underline decoration-2 underline-offset-4">{project.title}</span>
             </h3>
             {ribbon && (
-                <span className="self-start mb-2 bg-emerald-500 text-black px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-widest">
+                <span className="self-start mb-2 bg-foreground text-background px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-widest">
                     {ribbon}
                 </span>
             )}

@@ -39,10 +39,10 @@ function filterName(filter: Filter): string {
 
 const Prompt = () => (
     <>
-        <span className="text-emerald-600 dark:text-emerald-500 font-bold">user@portfolio</span>
+        <span className="text-current font-bold">user@portfolio</span>
         <span className="hidden sm:inline text-foreground">:</span>
         <span className="hidden sm:inline text-foreground/70">~/all-projects</span>
-        <span className="text-emerald-600 dark:text-emerald-500 font-bold">❯</span>
+        <span className="text-current font-bold">❯</span>
     </>
 );
 
@@ -50,7 +50,7 @@ function ListHeading({ cmd, count }: { cmd: string; count: number }) {
     return (
         <div className="flex items-center justify-between gap-3 mb-4 font-mono text-xs sm:text-sm font-bold border-b border-foreground/30 pb-2">
             <span>
-                <span className="text-emerald-500">❯</span> {cmd}
+                <span className="text-current">❯</span> {cmd}
             </span>
             <span className="text-foreground/60 text-[11px] uppercase tracking-wider">{count} {count === 1 ? "project" : "projects"}</span>
         </div>
@@ -89,7 +89,7 @@ export function ProjectsSection() {
             case "help":
                 newLogs.push({
                     text: (
-                        <div className="space-y-1 text-emerald-700 dark:text-emerald-400 font-mono text-xs">
+                        <div className="space-y-1 text-current font-mono text-xs">
                             <div>AVAILABLE COMMANDS:</div>
                             {[
                                 ["help", "Show this menu"],
@@ -126,7 +126,7 @@ export function ProjectsSection() {
                                         key={p.slug}
                                         type="button"
                                         onClick={() => setSelectedProject(p)}
-                                        className="flex items-center gap-2 min-w-0 text-left hover:text-emerald-500"
+                                        className="flex items-center gap-2 min-w-0 text-left hover:opacity-70"
                                     >
                                         {p.status ? <StatusDot status={p.status} /> : <span className="w-2" />}
                                         <span className="font-bold truncate">{p.slug}</span>
@@ -156,11 +156,11 @@ export function ProjectsSection() {
                 setSelectedProject(match);
                 newLogs.push({
                     text: (
-                        <div className="p-2 border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs space-y-1">
-                            <div className="font-bold uppercase text-emerald-600 dark:text-emerald-400">=== {match.title} ===</div>
+                        <div className="p-2 border border-foreground/40 bg-foreground/5 font-mono text-xs space-y-1">
+                            <div className="font-bold uppercase text-current">=== {match.title} ===</div>
                             <div className="text-foreground/90">{match.tagline}</div>
                             <div className="text-[11px] text-foreground/70">TAGS: {match.tags.join(" | ")}</div>
-                            <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold pt-1">
+                            <div className="text-[10px] text-current font-bold pt-1">
                                 Opened the project details. Type &apos;open {match.slug}&apos; for the full page.
                             </div>
                         </div>
@@ -214,7 +214,7 @@ export function ProjectsSection() {
             case "neofetch":
                 newLogs.push({
                     text: (
-                        <pre className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono leading-tight overflow-x-auto">
+                        <pre className="text-[11px] text-current font-mono leading-tight overflow-x-auto">
 {`       /\\         kesh@arch-linux
       /  \\        ---------------
      / /\\ \\       OS: Arch Linux x86_64
@@ -240,13 +240,13 @@ export function ProjectsSection() {
             case "research":
                 newLogs.push({
                     text: (
-                        <div className="p-2 border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs space-y-1">
-                            <div className="font-bold uppercase text-emerald-600 dark:text-emerald-400">=== RESEARCH ASSISTANT // JUN 2026 - PRESENT ===</div>
+                        <div className="p-2 border border-foreground/40 bg-foreground/5 font-mono text-xs space-y-1">
+                            <div className="font-bold uppercase text-current">=== RESEARCH ASSISTANT // JUN 2026 - PRESENT ===</div>
                             <div className="text-foreground/90">California State University, Long Beach. Autonomous research agents.</div>
                             <div className="text-foreground/90">G.A.T.E.S.: every reported metric traced to a hashed execution run.</div>
                             <div className="text-[11px] text-foreground/70">PAPER: coming soon, pending peer review.</div>
                             <div className="text-[10px] font-bold pt-1">
-                                <a href="/research" className="text-emerald-600 dark:text-emerald-400 underline underline-offset-2 hover:text-emerald-500">
+                                <a href="/research" className="text-current underline underline-offset-2 hover:opacity-70">
                                     Open /research ↗
                                 </a>
                             </div>
@@ -299,7 +299,7 @@ export function ProjectsSection() {
                 >
                     <div>
                         <Badge variant="default" className="mb-3 bg-foreground text-background hover:bg-foreground border-foreground font-mono uppercase">
-                            <span className="mr-2 text-emerald-400">●</span>
+                            <span className="mr-2 text-current">●</span>
                             PROJECTS
                         </Badge>
                         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-2 font-display uppercase tracking-wider">
@@ -357,9 +357,9 @@ export function ProjectsSection() {
                                     autoCapitalize="off"
                                     autoCorrect="off"
                                     spellCheck={false}
-                                    className="w-full min-w-0 bg-transparent text-foreground placeholder-foreground/40 outline-none border-b border-emerald-500/60 focus:border-emerald-400 font-mono py-0.5"
+                                    className="w-full min-w-0 bg-transparent text-foreground placeholder-foreground/40 outline-none border-b border-foreground/60 focus:border-foreground font-mono py-0.5"
                                 />
-                                <span className="w-2 h-4 bg-emerald-400 animate-pulse ml-1 inline-block flex-shrink-0" />
+                                <span className="w-2 h-4 bg-current animate-pulse ml-1 inline-block flex-shrink-0" />
                             </div>
                         </form>
 
@@ -379,7 +379,7 @@ export function ProjectsSection() {
                                                 entry.type === "error"
                                                     ? "text-rose-500 dark:text-rose-400 font-bold"
                                                     : entry.type === "success"
-                                                      ? "text-emerald-700 dark:text-emerald-400 font-bold"
+                                                      ? "text-current font-bold"
                                                       : "text-foreground/90"
                                             }`}
                                         >
