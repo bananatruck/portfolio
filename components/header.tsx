@@ -8,9 +8,9 @@ import { OsSwitch } from "./os-switch";
 
 const navItems = [
     { name: 'projects', href: '#projects', isDownload: false },
+    { name: 'story', href: '/story', isDownload: false },
     { name: 'research', href: '/research', isDownload: false },
     { name: 'resume', href: '/keshav-jindal-resume.pdf', isDownload: true },
-    { name: 'contact', href: '#contact', isDownload: false },
 ];
 
 export function Header() {
@@ -19,8 +19,8 @@ export function Header() {
     const resolve = (href: string) => (href.startsWith('#') && pathname !== '/' ? `/${href}` : href);
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border/40">
-            <nav className="w-full max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <header className={cn("fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border/40", pathname === '/' && "lg:hidden")}>
+            <nav className="w-full max-w-[70rem] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
 
                 {/* K. is the logo; it turns the site into KESH_OS. Home lives in the nav. */}
                 <div className="shrink-0 mr-2">
