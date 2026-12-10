@@ -33,6 +33,23 @@ const nextConfig = {
     async rewrites() {
         return [{ source: '/os', destination: '/os/index.html' }];
     },
+    // Security headers for every response. HSTS is added by the host.
+    async headers() {
+        return [
+            {
+                source: '/:path*',
+                headers: [
+                    { key: 'X-Content-Type-Options', value: 'nosniff' },
+                    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+                    // Only this site may frame its own pages (KESH_OS does).
+                    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+                    { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+                    // The camera is used by the KESH_OS Camera app; nothing else is needed.
+                    { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
+                ],
+            },
+        ];
+    },
     // Optimize for production
     poweredByHeader: false,
     compress: true,
