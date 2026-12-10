@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { FileText, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 
 export function Footer() {
@@ -15,7 +15,7 @@ export function Footer() {
                 <p className="text-sm text-foreground font-mono font-bold">
                     © {new Date().getFullYear()} <span className="text-foreground border-b border-foreground">KESH</span>. All rights reserved.
                 </p>
-                <div className="flex gap-6 items-center">
+                <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 items-center">
                     <a href="https://github.com/bananatruck" target="_blank" rel="noreferrer" className="text-foreground hover:underline decoration-2 underline-offset-4 flex items-center gap-1 font-bold uppercase text-xs">
                         <Github className="h-4 w-4" />
                         GitHub
@@ -28,6 +28,10 @@ export function Footer() {
                         <Mail className="h-4 w-4" />
                         Email
                     </a>
+                    <Link href="/blog" className="text-foreground/70 hover:text-foreground hover:underline decoration-2 underline-offset-4 flex items-center gap-1 font-bold uppercase text-xs">
+                        <FileText className="h-4 w-4" />
+                        Blog
+                    </Link>
                 </div>
             </div>
         </footer>
