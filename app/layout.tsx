@@ -34,8 +34,9 @@ const pressStart = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://keshavjindal.dev"),
     title: "Kesh",
-    description: "Full stack and AI developer based in Long Beach. Building thoughtful systems and user-focused applications.",
+    description: "Keshav Jindal, a full stack and systems engineer in Long Beach who also does ML research.",
     icons: {
         icon: [
             { url: '/favicon.png', type: 'image/png' },

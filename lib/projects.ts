@@ -81,7 +81,6 @@ const unsorted: Project[] = [
         image: "/project-previews/luyten.webp",
         imageAlt: "The Luyten landing page: automated finance for 10x growth startups, above a preview of the CFO dashboard",
         embeddable: true,
-        featured: true,
         sections: [
             {
                 title: "The problem",
@@ -128,7 +127,6 @@ const unsorted: Project[] = [
         demoLabel: "research",
         image: "/project-previews/gates.webp",
         imageAlt: "The G.A.T.E.S. section of the research page: the three gates and the measured results",
-        featured: true,
         sections: [
             {
                 title: "The problem",
@@ -165,7 +163,6 @@ const unsorted: Project[] = [
         image: "/project-previews/launchguard.webp",
         imageAlt: "The LaunchGuard site: ship with proof, not guesswork, next to a terminal running launchguard audit",
         embeddable: true,
-        featured: true,
         sections: [
             {
                 title: "The problem",
@@ -201,7 +198,6 @@ const unsorted: Project[] = [
         demoLabel: "find",
         image: "/project-previews/kesh-boy.svg",
         imageAlt: "Line drawing of a handheld console with a D-pad, two buttons and KESH_BOY on its screen",
-        featured: true,
         sections: [
             {
                 title: "Why it exists",
@@ -308,7 +304,6 @@ const unsorted: Project[] = [
         image: "/project-previews/kesh-os.webp",
         clip: "/project-previews/clips/kesh-os.mp4",
         imageAlt: "The KESH_OS desktop: a top bar, a dock and desktop icons over an ink mountain wallpaper",
-        featured: true,
         sections: [
             {
                 title: "The idea",
@@ -346,7 +341,6 @@ const unsorted: Project[] = [
         github: "https://github.com/bananatruck/nervtop",
         image: "/project-previews/nervtop.webp",
         imageAlt: "nervtop's overview screen with live data: the consensus strip, CPU, memory, GPU, thermal, storage, network, power and process panels",
-        featured: true,
         sections: [
             {
                 title: "What it shows",
@@ -903,7 +897,16 @@ const unsorted: Project[] = [
 ];
 
 /** Every project, most complex first. */
-export const projects: Project[] = [...unsorted].sort((a, b) => b.complexity - a.complexity);
+/** Kesh's own pick of top work, in his order. These lead every list and carry the star. */
+const TOP = ["luyten", "devflow-agent", "barter", "launchguard", "nijello"];
+
+const ranked = [...unsorted].sort((a, b) => b.complexity - a.complexity);
+
+/** Top work first, in Kesh's order, then everything else by complexity. */
+export const projects: Project[] = [
+    ...TOP.map((slug) => ({ ...ranked.find((p) => p.slug === slug)!, featured: true })),
+    ...ranked.filter((p) => !TOP.includes(p.slug)),
+];
 
 export function getProject(slug: string): Project | undefined {
     return projects.find((p) => p.slug === slug);

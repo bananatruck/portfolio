@@ -53,11 +53,11 @@ export function WorkCover({ project, sizes, priority }: { project: Project; size
     );
 }
 
-export function WorkCard({ project, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw", priority }: { project: Project; sizes?: string; priority?: boolean }) {
+export function WorkCard({ project, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw", priority, lead }: { project: Project; sizes?: string; priority?: boolean; lead?: boolean }) {
     const award = awardLine(project);
     return (
-        <Link href={`/projects/${project.slug}`} className="work-card">
-            <div data-vt={`vt-cover-${project.slug}`} className="work-frame relative aspect-[16/10] overflow-hidden border border-foreground bg-background">
+        <Link href={`/projects/${project.slug}`} className={`work-card ${lead ? "sm:col-span-2" : ""}`}>
+            <div data-vt={`vt-cover-${project.slug}`} className={`work-frame relative aspect-[16/10] overflow-hidden border border-foreground bg-background ${lead ? "sm:aspect-[21/9]" : ""}`}>
                 <WorkCover project={project} sizes={sizes} priority={priority} />
                 {project.clip && <HoverClip src={project.clip} />}
                 {project.featured ? (

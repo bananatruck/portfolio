@@ -24,12 +24,16 @@ export function EntryList({ entries }: { entries: Entry[] }) {
     );
 }
 
-/** A section heading with its path, the way a shell would name the place. */
-export function SectionHeading({ title, path, id }: { title: string; path?: string; id?: string }) {
+/**
+ * A section heading. Inner pages pass their path, the way a shell names an open folder;
+ * the home page leaves it out and may pass a quiet link instead.
+ */
+export function SectionHeading({ title, path, id, children }: { title: string; path?: string; id?: string; children?: React.ReactNode }) {
     return (
         <div className="mb-8 flex items-end justify-between gap-4 border-b border-foreground pb-3">
             <h2 id={id} data-vt={id ? `vt-${id.replace(/-title$/, "")}` : undefined} className="w-fit font-display text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl">{title}</h2>
             {path && <span aria-hidden className="font-mono text-xs text-foreground/50">{path}</span>}
+            {children}
         </div>
     );
 }

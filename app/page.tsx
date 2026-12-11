@@ -21,7 +21,7 @@ const SECTIONS = [
 const more = "inline-flex items-center gap-1.5 font-mono text-xs font-bold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground";
 
 export default function Home() {
-    const featured = projects.filter((p) => p.featured).slice(0, 6);
+    const featured = projects.filter((p) => p.featured);
     const posts = getPosts().slice(0, 3);
     const headline = skills.flatMap((g) => g.items.slice(0, 2)).slice(0, 9).join(", ");
 
@@ -33,7 +33,7 @@ export default function Home() {
                 <div className="min-w-0 flex-1">
                     <div className="mx-auto max-w-[66rem] px-5 sm:px-8 lg:px-14">
                         <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pb-16 lg:pt-12">
-                            <SectionHeading id="about-title" title="About" path="~/about" />
+                            <SectionHeading id="about-title" title="About" />
 
                             <div className="grid gap-x-10 gap-y-7 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
                                 <div className="max-w-[16rem] self-start border border-foreground">
@@ -76,21 +76,22 @@ export default function Home() {
                         </section>
 
                         <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 pb-24">
-                            <SectionHeading id="projects-title" title="Projects" path="~/projects" />
+                            <SectionHeading id="projects-title" title="Projects">
+                                <Link href="/projects" aria-label={`All ${projects.length} projects`} className={more}>
+                                    more <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                                </Link>
+                            </SectionHeading>
 
                             <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
                                 {featured.map((project, i) => (
-                                    <WorkCard key={project.slug} project={project} sizes="(min-width: 1024px) 28rem, (min-width: 640px) 50vw, 100vw" priority={i < 2} />
+                                    <WorkCard key={project.slug} project={project} lead={i === 0 && featured.length % 2 === 1} sizes={i === 0 ? "(min-width: 1024px) 58rem, 100vw" : "(min-width: 1024px) 28rem, (min-width: 640px) 50vw, 100vw"} priority={i < 2} />
                                 ))}
                             </div>
 
-                            <div className="mt-14 flex justify-center">
-                                <Link href="/projects" aria-label={`See all ${projects.length} projects`} className="paper-button">all</Link>
-                            </div>
                         </section>
 
                         <section id="research" aria-labelledby="research-title" className="scroll-mt-20 pb-24">
-                            <SectionHeading id="research-title" title="Research" path="~/research" />
+                            <SectionHeading id="research-title" title="Research" />
                             <p className="max-w-[60ch] font-display text-xl font-normal leading-snug tracking-tight sm:text-2xl">
                                 Research agents regularly report numbers their experiments never produced. G.A.T.E.S. stops a number at the door unless it traces back to a run.
                             </p>
@@ -102,7 +103,7 @@ export default function Home() {
                         </section>
 
                         <section id="blog" aria-labelledby="blog-title" className="scroll-mt-20 pb-24">
-                            <SectionHeading id="blog-title" title="Blog" path="~/blog" />
+                            <SectionHeading id="blog-title" title="Blog" />
                             <ul className="divide-y divide-foreground/15">
                                 {posts.map((post) => (
                                     <li key={post.slug}>

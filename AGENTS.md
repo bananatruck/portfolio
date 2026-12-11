@@ -5,9 +5,10 @@
 These rules cover every project on the site: the data in `lib/projects.ts`, the written entries in `lib/stories.ts`, and the pages under `/projects`.
 
 ### Order
-- Projects are listed by how impressive and how complex they are, most first. Every entry carries a `complexity` score from 1 to 100 and the site sorts by it.
+- Kesh's top work leads every list, in his order, and carries the star: the `TOP` list in `lib/projects.ts` (Luyten, DevFlow Agent, Barter, LaunchGuard, Nijello). Change it only when he says so.
+- Everything else is listed by how impressive and how complex it is, most first. Every entry carries a `complexity` score from 1 to 100 and the site sorts by it.
 - Score a project on system depth, scale, tests and proof (awards, papers, live users). A new project gets a score that puts it where it ranks.
-- The home page shows only the six marked `featured`.
+- The home page shows only the top work, with a quiet `more` link in the heading row that leads to `/projects`.
 
 ### Writing
 - Write an entry as natural prose in short paragraphs. No section headings such as "The problem" or "How it works". It should not read like a hackathon submission form.
@@ -18,7 +19,8 @@ These rules cover every project on the site: the data in `lib/projects.ts`, the 
 - No em dashes or en dashes. Do not name teammates; say "a team of three".
 
 ### Images
-- Use photos and screenshots as they are, in colour. Do not pixelate or dither them unless Kesh asks for it for that image.
+- Inside an entry, use photos and screenshots as they are, in colour. Do not pixelate or dither them unless Kesh asks for it for that image.
+- A project card's cover is black and white until the visitor hovers or focuses the card; then it turns to colour and the clip, if there is one, plays.
 - The pixel portrait on the home page is the one deliberate exception.
 
 ### Diagrams
@@ -29,13 +31,15 @@ These rules cover every project on the site: the data in `lib/projects.ts`, the 
 - Sharp corners everywhere, including the cursor highlight.
 - Hover states: text links underline, bordered controls fill with ink. Nothing else.
 - A project card with a `clip` plays it in the cover slot on hover or focus and returns to the still on leave. Clips are real footage of the project, in colour, H.264 mp4 at 640 by 400, 5 to 8 seconds, silent, under 450 KB, in `public/project-previews/clips/`. No clip is better than a faked one.
-- Projects marked `featured` carry the ink star tile on their cover, with the award label beside it.
+- Top work carries the ink star tile on its cover, with the award label beside it.
 - Kesh's name is set in Zen Antique (`font-name`), mixed case, no underline. It is the only place that face is used; headings and labels stay as they are.
 - The cursor fills a small control exactly and takes its corners (round on round, square on square) with no outline of its own, so a hovered control never shows two borders.
-- Light theme by default; the dark theme is matte black.
+- Dark theme by default, in matte black; the light theme is paper.
 - Motion only answers the visitor: no loading screen, no text animation on load.
 - Every same-site navigation runs in a view transition: shared covers, titles and headings travel, the rest crossfades. Give a new page's shared elements the same `view-transition-name` as the element that leads to it, and keep each name unique on a page.
 - Control labels are one word.
+- Section headings on the home page carry no path label. Inner pages keep theirs (`~/projects/luyten`), as if the folder were open.
+- The site's address is https://keshavjindal.dev.
 
 ## Commits
 - Plain imperative subject lines. No co-author lines and no mention of any AI tool in commits or files.

@@ -180,7 +180,7 @@ export function ProjectsIndex() {
             </div>
 
             <form onSubmit={onSubmit} className="mt-5 font-mono">
-                <label className="flex items-center gap-2 border border-foreground px-3 py-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-foreground">
+                <label className="flex items-center gap-2 border-y border-foreground/25 py-3 transition-colors focus-within:border-foreground/60">
                     <span aria-hidden className="shrink-0 text-xs font-bold sm:text-sm">
                         kesh@site:~/projects$
                     </span>

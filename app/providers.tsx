@@ -5,13 +5,13 @@ import { PageTransitions } from "@/components/site/page-transitions";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
-        // storageKey is versioned so devices holding an older saved "dark"
-        // preference fall back to the light default on their next visit.
+        // Dark is the default. The storage key is versioned so a device that saved
+        // a theme under the old light default starts from dark on its next visit.
         <ThemeProvider
             attribute="class"
-            defaultTheme="light"
+            defaultTheme="dark"
             enableSystem={false}
-            storageKey="theme-light-default"
+            storageKey="theme-dark-default-2"
         >
             <PageTransitions />
             {children}

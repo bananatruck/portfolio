@@ -24,7 +24,7 @@ export function SectionNav({ items }: { items: Item[] }) {
                             <a
                                 href={`#${item.id}`}
                                 aria-current={on ? "true" : undefined}
-                                className={`flex h-full items-center font-display text-[1.65rem] font-bold uppercase leading-none tracking-tight transition-colors duration-300 motion-reduce:transition-none ${on ? "text-foreground" : "text-foreground/25 hover:underline decoration-2 underline-offset-4"}`}
+                                className={`flex h-full items-center font-display text-[1.65rem] font-bold uppercase leading-none tracking-tight transition-colors duration-300 motion-reduce:transition-none ${on ? "text-foreground" : "text-foreground/25 hover:text-foreground"}`}
                             >
                                 {item.label}
                             </a>

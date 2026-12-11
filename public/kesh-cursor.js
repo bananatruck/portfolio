@@ -2,6 +2,7 @@
 //   idle    a 10px dot that inverts what is under it, with a faint ink rim so it still shows on mid-grey
 //   control it fills the control's box exactly and takes the control's own corners (round on round,
 //           square on square); no outline of its own, so the control keeps its single border
+//   link    a bare text link has no box of its own, so the fill wraps its text with the same margin on every side
 //   self    a control that already fills itself on hover gets no fill; the mark shrinks to a 4px dot
 //   large   clickable areas bigger than a small card (over 340 by 80 px in area): the dot only grows a little
 //   text    a thin bar over text fields
@@ -13,7 +14,7 @@
 
   const CLICKABLE = 'a[href], button:not(:disabled), [role="button"], [role="tab"], [role="menuitem"], [role="switch"], summary, label[for], select, input[type="range"], input[type="checkbox"], input[type="radio"], .cursor-pointer, [data-app]';
   const TEXT = 'input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]';
-  const DOT = 10, BIG = 16, SELF = 4, MAX_W = 340, MAX_H = 120, MAX_AREA = 340 * 80, TAU = 55; // TAU: easing time constant in ms
+  const DOT = 10, BIG = 16, SELF = 4, PAD_X = 7, PAD_Y = 4, MAX_W = 340, MAX_H = 120, MAX_AREA = 340 * 80, TAU = 55; // TAU: easing time constant in ms
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const style = document.createElement('style');
@@ -80,6 +81,21 @@ html.kc-on, html.kc-on * { cursor: none !important; }
     return Math.min(px, w / 2, h / 2);
   };
 
+  // A control with no border and no painted background is a bare link.
+  const clear = c => !c || c === 'transparent' || /rgba?\([^)]*,\s*0\)$/.test(c) || / \/ 0\)$/.test(c);
+  const isBare = cs => parseFloat(cs.borderTopWidth) === 0 && parseFloat(cs.borderBottomWidth) === 0 && parseFloat(cs.borderLeftWidth) === 0
+    && clear(cs.backgroundColor) && cs.backgroundImage === 'none';
+  // The union of what is actually drawn inside the link: its text and icons, not its layout box.
+  const range = document.createRange();
+  const contentBox = t => {
+    range.selectNodeContents(t);
+    const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+    if (!rects.length) return null;
+    const left = Math.min(...rects.map(r => r.left)), right = Math.max(...rects.map(r => r.right));
+    const top = Math.min(...rects.map(r => r.top)), bottom = Math.max(...rects.map(r => r.bottom));
+    return { left, top, width: right - left, height: bottom - top };
+  };
+
   let px = -100, py = -100, target = null, self = false, text = false, down = false, on = false;
   // Current and goal geometry: centre, size and four corners.
   const cur = { x: -100, y: -100, w: DOT, h: DOT, r: [DOT / 2, DOT / 2, DOT / 2, DOT / 2] };
@@ -92,6 +108,12 @@ html.kc-on, html.kc-on * { cursor: none !important; }
       if (self) return { mode: 'self', x: px, y: py, w: SELF, h: SELF, r: [SELF / 2, SELF / 2, SELF / 2, SELF / 2] };
       if (b.width && b.width <= MAX_W && b.height <= MAX_H && b.width * b.height <= MAX_AREA) {
         const cs = getComputedStyle(target);
+        if (isBare(cs)) {
+          // No border and no background: the box is whatever the layout gave the link, which is rarely
+          // even around the words. Wrap the content instead, with one margin all round.
+          const c = contentBox(target);
+          if (c) return { mode: 'fill', x: c.left + c.width / 2, y: c.top + c.height / 2, w: c.width + PAD_X * 2, h: c.height + PAD_Y * 2, r: [0, 0, 0, 0] };
+        }
         const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(v => corner(v, b.width, b.height));
         return { mode: 'fill', x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, r };
       }

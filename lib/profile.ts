@@ -4,7 +4,7 @@
 export const identity = {
     name: "Keshav Jindal",
     short: "Kesh",
-    role: "Full stack and AI systems engineer",
+    role: "Full stack and systems engineer",
     place: "Long Beach, CA",
     timeZone: "America/Los_Angeles",
     email: "keshav.jmgl@gmail.com",
@@ -12,8 +12,8 @@ export const identity = {
     github: "https://github.com/bananatruck",
     linkedin: "https://www.linkedin.com/in/keshavjindal04/",
     statement:
-        "I'm Kesh, a full stack and AI systems engineer in Long Beach. Most of what I build checks whether software, or an AI agent, did what it says it did.",
-    availability: "Open to new opportunities. Graduating from CSULB in May 2027.",
+        "I'm Kesh, a full stack and systems engineer in Long Beach. I also do ML research. I'm looking for full-time roles starting in May 2027.",
+    availability: "Graduating from CSULB in May 2027.",
 };
 
 export type SkillGroup = { label: string; items: string[] };

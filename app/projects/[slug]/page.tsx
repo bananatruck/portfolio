@@ -21,7 +21,7 @@ export function generateMetadata({ params }: Params): Metadata {
     if (!project) return {};
     const title = `${project.title} - Kesh`;
     return {
-        metadataBase: new URL("https://bananatruck.site"),
+        metadataBase: new URL("https://keshavjindal.dev"),
         title,
         description: project.tagline,
         openGraph: {
