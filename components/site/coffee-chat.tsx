@@ -69,7 +69,7 @@ export function CoffeeChat({ align = "left", className = "" }: { align?: "left" 
                 >
                     <div className="flex items-center justify-between border-b border-foreground pb-2 font-mono text-xs font-bold">
                         <span>Coffee chat</span>
-                        <button type="button" onClick={() => { setOpen(false); trigger.current?.focus(); }} className="text-foreground/60 hover:text-foreground">
+                        <button type="button" onClick={() => { setOpen(false); trigger.current?.focus(); }} className="text-foreground/60 hover:underline underline-offset-4">
                             Close
                         </button>
                     </div>

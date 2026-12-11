@@ -48,7 +48,7 @@ export default function BlogIndexPage() {
                                     <Link
                                         href={href}
                                         {...(post.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                                        className="group grid gap-2 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6 p-4 sm:p-5 hover:bg-foreground/5 transition-colors"
+                                        className="group grid gap-2 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6 p-4 sm:p-5"
                                     >
                                         <div className="flex items-center gap-2 sm:block">
                                             <time
@@ -64,7 +64,7 @@ export default function BlogIndexPage() {
                                         <div className="min-w-0">
                                             <h2 className="flex items-start gap-2 font-display font-bold text-lg sm:text-xl uppercase tracking-wide leading-tight mb-1.5 group-hover:underline decoration-2 underline-offset-4">
                                                 <span className="min-w-0">{post.title}</span>
-                                                <Arrow className="w-4 h-4 mt-1 shrink-0 text-foreground/40 group-hover:underline transition-colors" />
+                                                <Arrow className="w-4 h-4 mt-1 shrink-0 text-foreground/40" />
                                             </h2>
                                             <p className="font-read text-sm leading-relaxed text-foreground/80 mb-3">{post.summary}</p>
                                             <div className="flex flex-wrap items-center gap-2">

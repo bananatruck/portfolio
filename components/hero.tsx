@@ -85,7 +85,7 @@ export function Hero() {
 
                     <Link
                         href="/research"
-                        className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-foreground/70 hover:text-foreground border-b border-dashed border-foreground/40 hover:border-foreground transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-foreground/70 hover:underline underline-offset-4"
                     >
                         <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
                         Research Assistant — Autonomous Research Agents
@@ -129,7 +129,7 @@ export function Hero() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="w-full max-w-lg flex-1"
                     >
-                        <div className="border sm:border-3 border-foreground bg-background shadow-[3px_3px_0px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_0px_hsl(var(--foreground))] transition-all duration-300 hover:shadow-[10px_10px_0px_0px_hsl(var(--foreground))]">
+                        <div className="border sm:border-3 border-foreground bg-background shadow-[3px_3px_0px_0px_hsl(var(--foreground))] sm:shadow-[4px_4px_0px_0px_hsl(var(--foreground))]">
                             {/* Retro Window Header */}
                             <div className="bg-foreground text-background px-2.5 py-1 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider border-b border-foreground select-none">
                                 <div className="flex items-center gap-1">
@@ -138,9 +138,9 @@ export function Hero() {
                                     <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse ml-0.5" />
                                 </div>
                                 <div className="flex items-center gap-1 font-mono text-[10px]">
-                                    <span className="hover:text-amber-300 cursor-pointer">_</span>
-                                    <span className="hover:text-amber-300 cursor-pointer">□</span>
-                                    <span className="hover:text-rose-400 cursor-pointer">✕</span>
+                                    <span className="cursor-pointer">_</span>
+                                    <span className="cursor-pointer">□</span>
+                                    <span className="cursor-pointer">✕</span>
                                 </div>
                             </div>
 
@@ -157,7 +157,7 @@ export function Hero() {
                                     alt="Project.exe Hero - GitHub Profile"
                                     loading="lazy"
                                     decoding="async"
-                                    className="w-full h-full object-contain filter contrast-125 group-hover:scale-105 transition-transform duration-500"
+                                    className="w-full h-full object-contain filter contrast-125"
                                 />
                             </Link>
                         </div>
@@ -192,7 +192,7 @@ export function Hero() {
                             <Link
                                 href="https://www.linkedin.com/in/keshavjindal04/"
                                 target="_blank"
-                                className="inline-flex items-center justify-between px-1.5 py-0.5 bg-background text-foreground text-[9px] font-bold uppercase border border-foreground hover:border-foreground hover:underline transition-colors"
+                                className="inline-flex items-center justify-between px-1.5 py-0.5 bg-background text-foreground text-[9px] font-bold uppercase border border-foreground hover:bg-foreground hover:text-background transition-colors"
                             >
                                 <Linkedin className="w-2.5 h-2.5" />
                                 <span>LinkedIn</span>
@@ -225,7 +225,7 @@ export function Hero() {
                     <Link
                         href="https://www.linkedin.com/in/keshavjindal04/"
                         target="_blank"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-wider border border-foreground shadow-[2px_2px_0px_0px_hsl(var(--foreground))] hover:border-foreground hover:underline transition-all"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-wider border border-foreground shadow-[2px_2px_0px_0px_hsl(var(--foreground))] hover:bg-foreground hover:text-background transition-all"
                     >
                         <Linkedin className="w-3.5 h-3.5" />
                         <span>LinkedIn</span>

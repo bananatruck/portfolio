@@ -45,7 +45,7 @@ function NeighbourLink({ post, direction }: { post?: Post; direction: "newer" | 
         <Link
             href={postHref(post)}
             {...(post.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={`group block border border-foreground p-4 bg-background shadow-[2px_2px_0px_0px_hsl(var(--foreground))] hover:shadow-[4px_4px_0px_0px_hsl(var(--foreground))] hover:-translate-y-0.5 transition-all ${older ? "sm:text-right" : ""}`}
+            className={`group block border border-foreground p-4 bg-background shadow-[2px_2px_0px_0px_hsl(var(--foreground))] ${older ? "sm:text-right" : ""}`}
         >
             <span className={`flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-foreground/60 mb-1.5 ${older ? "sm:justify-end" : ""}`}>
                 {older ? null : <ArrowLeft className="w-3 h-3" />}

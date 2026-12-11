@@ -73,7 +73,7 @@ const rows = Array.from({ length: rowCount }, (_, i) =>
 const createLogoItem = (item: TechItem): LogoItem => ({
     node: (
         <div className="tech-chip">
-            <item.icon className="w-4 h-4 text-foreground group-hover:scale-110 transition-transform duration-300" />
+            <item.icon className="w-4 h-4 text-foreground" />
             <span className="text-xs font-mono font-bold text-foreground uppercase">
                 {item.name}
             </span>

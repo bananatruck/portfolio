@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Terminal } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ProjectsIndex } from "@/components/site/projects-index";
 
 export const metadata: Metadata = {
@@ -18,9 +18,6 @@ export default function ProjectsPage() {
                     </Link>
                     <h1 className="mt-4 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">Projects</h1>
                 </div>
-                <Link href="/projects/terminal" className="inline-flex items-center gap-2 font-mono text-xs font-bold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">
-                    <Terminal aria-hidden className="h-3.5 w-3.5" /> Browse from the terminal
-                </Link>
             </div>
 
             <div className="mt-8">

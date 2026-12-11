@@ -240,7 +240,7 @@ export default function PokemonRomHacksPage() {
                         {HACKS.map((hack) => (
                             <li
                                 key={hack.title}
-                                className="border border-foreground bg-background shadow-[3px_3px_0px_0px_hsl(var(--foreground))] hover:shadow-[4px_4px_0px_0px_hsl(var(--foreground))] transition-all overflow-hidden"
+                                className="border border-foreground bg-background shadow-[3px_3px_0px_0px_hsl(var(--foreground))] overflow-hidden"
                             >
                                 <a
                                     href={searchUrl(hack.search)}
@@ -256,7 +256,7 @@ export default function PokemonRomHacksPage() {
                                                 fill
                                                 loading="lazy"
                                                 sizes="(max-width: 768px) 100vw, 768px"
-                                                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                                className="object-cover"
                                             />
                                             <span className="absolute top-0 left-0 px-3 py-1.5 font-mono text-xs font-black bg-foreground text-background">
                                                 {hack.rank === "HM" ? "HONOURABLE MENTION" : `#${hack.rank}`}
@@ -277,7 +277,7 @@ export default function PokemonRomHacksPage() {
                                             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-foreground/50">
                                                 {hack.base}
                                             </span>
-                                            <ExternalLink className="w-3 h-3 text-foreground/40 group-hover:text-foreground transition-colors" />
+                                            <ExternalLink className="w-3 h-3 text-foreground/40" />
                                         </div>
                                         <p className="font-read text-xs sm:text-sm leading-relaxed text-foreground/85">
                                             {hack.body}

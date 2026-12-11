@@ -57,8 +57,8 @@ export function Rail({ sections }: { sections: Item[] }) {
             <div className="hidden items-end justify-between gap-4 lg:flex">
                 <div className="space-y-2 font-mono text-[11px] text-foreground/60">
                     <p className="flex gap-3">
-                        <Link href="/story" className="hover:text-foreground hover:underline underline-offset-4">story</Link>
-                        <Link href="/projects" className="hover:text-foreground hover:underline underline-offset-4">all projects</Link>
+                        <Link href="/story" className="hover:underline underline-offset-4">story</Link>
+                        <Link href="/projects" className="hover:underline underline-offset-4">all projects</Link>
                     </p>
                     <LocalTime />
                 </div>

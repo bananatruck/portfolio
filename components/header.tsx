@@ -48,7 +48,7 @@ export function Header() {
                             <a
                                 key={item.name}
                                 href={resolve(item.href)}
-                                className={`relative font-bold transition-colors text-foreground/80 hover:text-foreground hover:underline decoration-2 underline-offset-4 uppercase`}
+                                className={`relative font-bold transition-colors text-foreground/80 hover:underline decoration-2 underline-offset-4 uppercase`}
                             >
                                 {item.name}
                             </a>

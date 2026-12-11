@@ -169,33 +169,33 @@ export function MusicPlayer({ songIndex }: MusicPlayerProps) {
 
             <div className="px-3 pb-3">
                 <div className="flex items-center justify-center gap-4">
-                    <button onClick={() => setShuffle(v => !v)} title="Shuffle" aria-pressed={shuffle} className={`p-1.5 transition-colors ${shuffle ? 'text-current' : 'text-foreground/50 hover:text-foreground'}`}><Shuffle className="w-4 h-4" /></button>
-                    <button onClick={() => { wantPlay.current = isPlaying; pick(-1); }} title="Previous" className="p-1.5 text-foreground/70 hover:text-foreground transition-colors"><SkipBack className="w-4 h-4 fill-current" /></button>
+                    <button onClick={() => setShuffle(v => !v)} title="Shuffle" aria-pressed={shuffle} className={`p-1.5 transition-colors ${shuffle ? 'text-current' : 'text-foreground/50 hover:bg-foreground hover:text-background'}`}><Shuffle className="w-4 h-4" /></button>
+                    <button onClick={() => { wantPlay.current = isPlaying; pick(-1); }} title="Previous" className="p-1.5 text-foreground/70 hover:bg-foreground hover:text-background transition-colors"><SkipBack className="w-4 h-4 fill-current" /></button>
                     <button
                         onClick={togglePlay}
                         disabled={hasError}
                         title={isPlaying ? 'Pause' : 'Play'}
-                        className="w-10 h-10 rounded-full grid place-items-center bg-foreground text-background hover:scale-105 active:scale-95 transition-transform disabled:opacity-40"
+                        className="w-10 h-10 rounded-full grid place-items-center bg-foreground text-background disabled:opacity-40"
                     >
                         {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
                     </button>
-                    <button onClick={() => { wantPlay.current = isPlaying; pick(1); }} title="Next" className="p-1.5 text-foreground/70 hover:text-foreground transition-colors"><SkipForward className="w-4 h-4 fill-current" /></button>
-                    <button onClick={() => setRepeat(v => !v)} title="Repeat one" aria-pressed={repeat} className={`p-1.5 transition-colors ${repeat ? 'text-current' : 'text-foreground/50 hover:text-foreground'}`}><Repeat className="w-4 h-4" /></button>
+                    <button onClick={() => { wantPlay.current = isPlaying; pick(1); }} title="Next" className="p-1.5 text-foreground/70 hover:bg-foreground hover:text-background transition-colors"><SkipForward className="w-4 h-4 fill-current" /></button>
+                    <button onClick={() => setRepeat(v => !v)} title="Repeat one" aria-pressed={repeat} className={`p-1.5 transition-colors ${repeat ? 'text-current' : 'text-foreground/50 hover:bg-foreground hover:text-background'}`}><Repeat className="w-4 h-4" /></button>
                 </div>
 
                 <div className="mt-2 flex items-center gap-2 text-[10px] text-foreground/50 tabular-nums">
                     <span className="w-8 text-right">{formatTime(currentTime)}</span>
                     <div className="group relative flex-1 h-4 flex items-center">
                         <div className="absolute inset-x-0 h-[3px] rounded-full bg-foreground/15" />
-                        <div className="absolute left-0 h-[3px] rounded-full bg-foreground group-hover:bg-foreground transition-colors" style={{ width: `${progress}%` }} />
-                        <div className="absolute w-3 h-3 rounded-full bg-foreground opacity-0 group-hover:opacity-100 transition-opacity -translate-x-1/2" style={{ left: `${progress}%` }} />
+                        <div className="absolute left-0 h-[3px] rounded-full bg-foreground" style={{ width: `${progress}%` }} />
+                        <div className="absolute w-3 h-3 rounded-full bg-foreground -translate-x-1/2" style={{ left: `${progress}%` }} />
                         <input type="range" aria-label="Seek" min={0} max={duration || 0} step={0.1} value={currentTime} onChange={e => seek(Number(e.target.value))} className="absolute inset-0 w-full opacity-0 cursor-pointer" />
                     </div>
                     <span className="w-8">{formatTime(duration)}</span>
                 </div>
 
                 <div className="mt-1 flex items-center justify-end gap-2">
-                    <button onClick={() => setIsMuted(m => !m)} title={isMuted ? 'Unmute' : 'Mute'} className="text-foreground/60 hover:text-foreground transition-colors">
+                    <button onClick={() => setIsMuted(m => !m)} title={isMuted ? 'Unmute' : 'Mute'} className="text-foreground/60 hover:bg-foreground hover:text-background transition-colors">
                         {isMuted || volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                     </button>
                     <input type="range" aria-label="Volume" min={0} max={1} step={0.01} value={isMuted ? 0 : volume} onChange={e => { setVolume(Number(e.target.value)); setIsMuted(false); }} className="w-24 h-1 accent-foreground cursor-pointer" />
@@ -210,16 +210,16 @@ export function MusicPlayer({ songIndex }: MusicPlayerProps) {
                         <li key={song.file}>
                             <button
                                 onClick={() => playTrack(i)}
-                                className={`group w-full grid grid-cols-[28px_32px_1fr] items-center gap-3 px-3 py-1.5 text-left rounded-sm transition-colors hover:bg-foreground/[0.07] ${current ? 'text-current' : ''}`}
+                                className={`group w-full grid grid-cols-[28px_32px_1fr] items-center gap-3 px-3 py-1.5 text-left rounded-sm transition-colors hover:bg-foreground hover:text-background ${current ? 'text-current' : ''}`}
                             >
-                                <span className="text-[11px] text-foreground/40 tabular-nums text-right">
+                                <span className="text-[11px] text-foreground/40 tabular-nums text-right group-hover:text-background/70">
                                     <span className="group-hover:hidden">{current && isPlaying ? <Bars /> : i + 1}</span>
-                                    <span className="hidden group-hover:inline text-foreground">{current && isPlaying ? '❚❚' : '▶'}</span>
+                                    <span className="hidden group-hover:inline">{current && isPlaying ? '❚❚' : '▶'}</span>
                                 </span>
                                 <Cover artist={song.artist} size={32} />
                                 <span className="min-w-0">
                                     <span className="block text-xs font-bold truncate">{song.title}</span>
-                                    <span className="block text-[11px] text-foreground/50 truncate">{song.artist}</span>
+                                    <span className="block text-[11px] text-foreground/50 truncate group-hover:text-background/70">{song.artist}</span>
                                 </span>
                             </button>
                         </li>
