@@ -50,6 +50,8 @@ const config: Config = {
                 sans: ["var(--font-sans)"],
                 mono: ["var(--font-mono)"],
                 display: ["var(--font-display)", "var(--font-mono)", "ui-monospace", "monospace"],
+                // Kesh's name in the rail and the footer. Nothing else uses it.
+                name: ["var(--font-name)", "ui-serif", "Georgia", "serif"],
                 // Reading text: paragraphs, one-liners and the blog. Same family as the display headings.
                 read: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
             },

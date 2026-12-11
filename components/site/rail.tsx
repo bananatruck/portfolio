@@ -30,10 +30,10 @@ export function Rail({ sections }: { sections: Item[] }) {
                 </div>
 
                 <div className="lg:mt-9">
-                    <h1 className="font-display text-[2rem] font-bold uppercase leading-[0.95] tracking-tighter">
-                        <span className="box-decoration-clone border-b-[3px] border-foreground pb-0.5">{identity.name}</span>
+                    <h1 className="font-name text-[2.0625rem] font-normal leading-[1.05] tracking-[-0.005em]">
+                        <span>{identity.name}</span>
                     </h1>
-                    <p className="mt-4 font-mono text-xs text-foreground/70">{identity.role}</p>
+                    <p className="mt-3 font-mono text-xs text-foreground/70">{identity.role}</p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">

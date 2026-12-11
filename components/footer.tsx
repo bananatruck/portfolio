@@ -18,7 +18,7 @@ export function Footer() {
             <div className="absolute inset-x-0 bottom-0 pb-12 text-background sm:pb-9">
                 <div className="mx-auto flex max-w-[70rem] flex-wrap items-end justify-between gap-x-10 gap-y-6 px-5 sm:px-8">
                     <div>
-                        <p className="font-display text-2xl font-bold uppercase leading-none tracking-tight">{identity.short}</p>
+                        <p className="font-name text-[1.75rem] font-normal leading-none">{identity.short}</p>
                         <LocalTime className="mt-2 block font-mono text-xs opacity-70" />
                     </div>
 
