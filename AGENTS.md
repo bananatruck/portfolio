@@ -29,6 +29,7 @@ These rules cover every project on the site: the data in `lib/projects.ts`, the 
 ## Site design
 - Paper and ink only: no colour accent. Elsewhere is the one section that breaks the rules on purpose.
 - Sharp corners everywhere, including the cursor highlight.
+- KESH_OS (`public/os`) is the exception to sharp corners: it is a macOS-inspired shell on a Linux desktop, with rounded app icons in their own colours, a floating dock, and rounded widgets in ink, paper and the chosen accent. Its boot animation does not change. The icons are original drawings; never copy another system's icon artwork or logo.
 - Hover states: text links underline, bordered controls fill with ink. Nothing else.
 - A project card with a `clip` plays it in the cover slot on hover or focus and returns to the still on leave. Clips are real footage of the project, in colour, H.264 mp4 at 640 by 400, 5 to 8 seconds, silent, under 450 KB, in `public/project-previews/clips/`. No clip is better than a faked one.
 - Top work carries the ink star tile on its cover, with the award label beside it.
