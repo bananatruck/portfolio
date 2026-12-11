@@ -6,8 +6,8 @@ import type { SkillGroup } from "@/lib/profile";
 
 /**
  * Skills, beside the portrait. Closed, it is one line of the main ones. Resting the pointer on it
- * opens the full list over the page without moving anything; a click pins it open in the page,
- * and a second click closes it.
+ * opens the full list in place, easing the page below it down; a click pins it open, and a second
+ * click closes it.
  */
 export function SkillsPeek({ groups, headline }: { groups: SkillGroup[]; headline: string }) {
     const [pinned, setPinned] = useState(false);
@@ -16,7 +16,7 @@ export function SkillsPeek({ groups, headline }: { groups: SkillGroup[]; headlin
 
     return (
         <div
-            className="relative mt-7"
+            className="mt-7"
             onPointerEnter={(e) => e.pointerType === "mouse" && setPeek(true)}
             onPointerLeave={() => setPeek(false)}
             onFocus={() => setPeek(true)}
@@ -38,7 +38,7 @@ export function SkillsPeek({ groups, headline }: { groups: SkillGroup[]; headlin
 
             <div
                 id="skills-panel"
-                className={`skills-panel grid bg-background ${pinned ? "relative" : "absolute inset-x-0 top-full z-30"} ${open ? "is-open border-b border-foreground/25" : ""}`}
+                className={`skills-panel grid border-b ${open ? "is-open border-foreground/25" : "border-transparent"}`}
             >
                 <div className="min-h-0 overflow-hidden">
                     <dl className="grid gap-x-10 gap-y-4 pb-4 pt-4 sm:grid-cols-2">

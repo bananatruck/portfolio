@@ -325,8 +325,8 @@ body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; backgrou
 .site-footer .f-icon { border: 1px solid color-mix(in srgb, var(--f-ink) 40%, transparent); }
 .site-footer .f-icon:hover { background: var(--f-ink); color: var(--f-bg); }
 
-/* Skills beside the portrait: the list opens by growing its row, so nothing jumps. */
-.skills-panel { grid-template-rows: 0fr; transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Skills beside the portrait: the list opens by growing its row, so the page below eases down instead of jumping. */
+.skills-panel { grid-template-rows: 0fr; transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s linear; }
 .skills-panel.is-open { grid-template-rows: 1fr; }
 @media (prefers-reduced-motion: reduce) { .skills-panel { transition: none; } }
 
