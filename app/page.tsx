@@ -36,12 +36,12 @@ export default function Home() {
                         <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pb-16 lg:pt-12">
                             <SectionHeading id="about-title" title="About" />
 
-                            <div className="grid gap-x-10 gap-y-7 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+                            <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-7 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
                                 <div className="max-w-[16rem] self-start border border-foreground">
                                     <PixelPortrait src="/images/kesh-portrait.png" width={96} height={128} alt="Pixel portrait of Keshav Jindal" />
                                 </div>
 
-                                <div>
+                                <div className="min-w-0">
                                     <p className="max-w-[30ch] font-display text-[1.45rem] font-normal leading-[1.22] tracking-tight sm:text-[1.8rem]">
                                         {identity.statement}
                                     </p>

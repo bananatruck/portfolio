@@ -5,7 +5,7 @@
 These rules cover every project on the site: the data in `lib/projects.ts`, the written entries in `lib/stories.ts`, and the pages under `/projects`.
 
 ### Order
-- Kesh's top work leads every list, in his order, and carries the star: the `TOP` list in `lib/projects.ts` (Luyten, DevFlow Agent, Barter, LaunchGuard, Nijello). Change it only when he says so.
+- Kesh's top work leads every list, in his order, and carries the star: the `TOP` list in `lib/projects.ts` (Luyten, DevFlow Agent, Barter, LaunchGuard, Nijello, Agent Passport). Change it only when he says so.
 - Everything else is listed by how impressive and how complex it is, most first. Every entry carries a `complexity` score from 1 to 100 and the site sorts by it.
 - Score a project on system depth, scale, tests and proof (awards, papers, live users). A new project gets a score that puts it where it ranks.
 - The home page shows only the top work, with a quiet `more` link in the heading row that leads to `/projects`.

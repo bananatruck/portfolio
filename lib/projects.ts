@@ -906,7 +906,7 @@ const unsorted: Project[] = [
 
 /** Every project, most complex first. */
 /** Kesh's own pick of top work, in his order. These lead every list and carry the star. */
-const TOP = ["luyten", "devflow-agent", "barter", "launchguard", "nijello"];
+const TOP = ["luyten", "devflow-agent", "barter", "launchguard", "nijello", "agent-passport"];
 
 const ranked = [...unsorted].sort((a, b) => b.complexity - a.complexity);
 

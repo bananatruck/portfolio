@@ -20,7 +20,7 @@ export function Header() {
     const resolve = (href: string) => (href.startsWith('#') && pathname !== '/' ? `/${href}` : href);
 
     return (
-        <header data-vt="vt-header" className={cn("fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border/40", pathname === '/' && "lg:hidden")}>
+        <header data-vt="vt-header" className={cn("fixed top-0 left-0 right-0 z-50 bg-background border-b border-border/40", pathname === '/' && "lg:hidden")}>
             <nav className="w-full max-w-[70rem] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
 
                 {/* K. is the logo; it turns the site into KESH_OS. Home lives in the nav. */}

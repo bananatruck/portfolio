@@ -16,7 +16,7 @@ export function SkillsPeek({ groups, headline }: { groups: SkillGroup[]; headlin
 
     return (
         <div
-            className="mt-7"
+            className="mt-7 min-w-0"
             onPointerEnter={(e) => e.pointerType === "mouse" && setPeek(true)}
             onPointerLeave={() => setPeek(false)}
             onFocus={() => setPeek(true)}
@@ -29,7 +29,7 @@ export function SkillsPeek({ groups, headline }: { groups: SkillGroup[]; headlin
                 aria-label={pinned ? "Skills: close the full list" : "Skills: keep the full list open"}
                 onClick={() => setPinned((p) => !p)}
                 data-cursor="self"
-                className="flex w-full items-baseline gap-4 border-y border-foreground/25 py-3 text-left font-mono text-xs"
+                className="flex w-full min-w-0 items-baseline gap-4 border-y border-foreground/25 py-3 text-left font-mono text-xs"
             >
                 <span className="font-bold">skills</span>
                 <span className={`min-w-0 flex-1 truncate text-foreground/60 transition-opacity duration-150 ${open ? "opacity-0" : ""}`}>{headline}</span>
