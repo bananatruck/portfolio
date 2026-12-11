@@ -431,6 +431,9 @@ function drawShot(g, video, { frame, bw, accent }) {
   } else photo(0, 0, W, H);
 }
 
+// Photo Booth's layout, in Kesh's colours: the live picture large, a strip of this session's photos
+// under it, and one bar: options on the left, the shutter in the middle, Effects on the right.
+// Effects shows every frame as a still of you, drawn once from the current camera picture.
 export function cameraApp({ sticker }) {
   const video = h('video', { playsinline: true, autoplay: true });
   video.muted = true;
@@ -439,14 +442,18 @@ export function cameraApp({ sticker }) {
   const chomp = h('img', { class: 'cam-chomp', src: sticker, alt: 'Garchomp sticker', draggable: 'false', hidden: true });
   const msg = h('div', { class: 'cam-msg' });
   const flash = h('i', { class: 'cam-flash' });
-  const box = h('div', { class: 'cam-box' }, view, chomp, flash, msg);
+  const fxPanel = h('div', { class: 'cam-fx', hidden: true, role: 'group', 'aria-label': 'Effects' });
+  const frameName = h('span', { class: 'cam-frame-name' });
+  const box = h('div', { class: 'cam-box' }, view, chomp, flash, fxPanel, msg, frameName);
+  const strip = h('div', { class: 'cam-strip', 'aria-label': 'Photos this session', hidden: true });
   const review = h('div', { class: 'cam-review', hidden: true });
   const opts = { frame: 'Polaroid', bw: false, chomp: false, sx: .78, sy: .7, size: .26 };
+  const shots = [];
   let stream = null, raf = 0, alive = true;
   const accent = () => getComputedStyle(view).getPropertyValue('--accent').trim() || '#e8e8e2';
   const placeChomp = () => Object.assign(chomp.style, { left: `${opts.sx * 100}%`, top: `${opts.sy * 100}%`, width: `${opts.size * 100}%` });
   const loop = () => { raf = requestAnimationFrame(loop); if (video.readyState >= 2) drawShot(g, video, { ...opts, accent: accent() }); };
-  const say = (text, retry) => { msg.replaceChildren(h('p', {}, text), retry ? h('button', { type: 'button', class: 'btn', onclick: start }, 'Try again') : ''); msg.hidden = false; };
+  const say = (text, retry) => { msg.replaceChildren(h('p', {}, text), retry ? h('button', { type: 'button', class: 'cam-btn', onclick: start }, 'Retry') : ''); msg.hidden = false; };
   async function start() {
     if (!navigator.mediaDevices?.getUserMedia) return say('This browser does not offer camera access here.');
     say('Waiting for camera permission...');
@@ -456,12 +463,26 @@ export function cameraApp({ sticker }) {
       video.srcObject = stream;
       await video.play().catch(() => {});
       msg.hidden = true;
-      shutter.disabled = false;
+      shutter.disabled = false; fxBtn.disabled = false;
       cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     } catch (err) {
       const why = { NotAllowedError: 'Camera access was blocked. Allow it from the address bar, then try again.', NotFoundError: 'No camera was found on this device.', NotReadableError: 'The camera is busy in another app.' }[err.name];
       say(why || `The camera could not start (${err.name}).`, true);
     }
+  }
+  function show(shot) {
+    const i = shots.indexOf(shot);
+    const close = () => { review.hidden = true; review.replaceChildren(); };
+    review.replaceChildren(h('img', { src: shot.url, alt: `Photo ${i + 1}` }),
+      h('div', { class: 'cam-review-bar' },
+        h('a', { class: 'cam-btn cam-btn-solid', href: shot.url, download: `kesh-os-memory-${shot.stamp}.png` }, 'Save'),
+        h('button', { type: 'button', class: 'cam-btn', onclick: () => { shots.splice(shots.indexOf(shot), 1); URL.revokeObjectURL(shot.url); renderStrip(); close(); } }, 'Delete'),
+        h('button', { type: 'button', class: 'cam-btn', onclick: close }, 'Back')));
+    review.hidden = false;
+  }
+  function renderStrip() {
+    strip.hidden = !shots.length;
+    strip.replaceChildren(...shots.map((s, i) => h('button', { type: 'button', class: 'cam-thumb', 'aria-label': `Photo ${i + 1}`, onclick: () => show(s) }, h('img', { src: s.url, alt: '' }))));
   }
   function capture() {
     const out = h('canvas', { width: SHOT_W, height: SHOT_H }), o = out.getContext('2d');
@@ -472,13 +493,10 @@ export function cameraApp({ sticker }) {
     }
     flash.classList.remove('is-on'); void flash.offsetWidth; flash.classList.add('is-on');
     out.toBlob(blob => {
-      const url = URL.createObjectURL(blob), stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
-      const close = () => { URL.revokeObjectURL(url); review.hidden = true; review.replaceChildren(); };
-      review.replaceChildren(h('img', { src: url, alt: 'Your photo' }),
-        h('div', { class: 'cam-review-bar' },
-          h('a', { class: 'btn btn-solid', href: url, download: `kesh-os-memory-${stamp}.png` }, 'SAVE TO COMPUTER ↓'),
-          h('button', { type: 'button', class: 'btn', onclick: close }, 'RETAKE')));
-      review.hidden = false;
+      const shot = { url: URL.createObjectURL(blob), stamp: new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '') };
+      shots.unshift(shot);
+      renderStrip();
+      show(shot);
     }, 'image/png');
   }
   // The sticker drags anywhere on the photo; positions are fractions so they survive resizing.
@@ -489,20 +507,33 @@ export function cameraApp({ sticker }) {
     chomp.addEventListener('pointermove', move); chomp.addEventListener('pointerup', up);
   });
   placeChomp();
-  const shutter = h('button', { type: 'button', class: 'cam-shutter', 'aria-label': 'Take photo', disabled: true, onclick: capture });
+  // Effects: one still per frame, drawn once from the current picture when the panel opens.
+  function openEffects() {
+    if (!fxPanel.hidden) { fxPanel.hidden = true; fxBtn.setAttribute('aria-pressed', 'false'); return; }
+    fxPanel.replaceChildren(...FRAMES.map(f => {
+      const c = h('canvas', { width: 240, height: 180 }), cg = c.getContext('2d');
+      cg.scale(240 / SHOT_W, 180 / SHOT_H);
+      if (video.readyState >= 2) drawShot(cg, video, { ...opts, frame: f, accent: accent() });
+      return h('button', { type: 'button', class: f === opts.frame ? 'is-on' : null, 'aria-pressed': String(f === opts.frame), onclick: () => { opts.frame = f; fxPanel.hidden = true; fxBtn.setAttribute('aria-pressed', 'false'); render(); } }, c, h('span', {}, f));
+    }));
+    fxPanel.hidden = false; fxBtn.setAttribute('aria-pressed', 'true');
+  }
+  const shutter = h('button', { type: 'button', class: 'cam-shutter', 'aria-label': 'Take photo', disabled: true, onclick: capture }, h('i'));
+  const fxBtn = h('button', { type: 'button', class: 'cam-btn cam-fx-btn', 'aria-pressed': 'false', disabled: true, onclick: openEffects }, 'Effects');
   const size = h('input', { type: 'range', min: 12, max: 50, value: opts.size * 100, 'aria-label': 'Sticker size' });
   size.addEventListener('input', () => { opts.size = size.value / 100; placeChomp(); });
-  const tools = h('div', { class: 'cam-tools' });
-  const render = () => tools.replaceChildren(
-    h('div', { class: 'cam-frames', role: 'group', 'aria-label': 'Frame' }, FRAMES.map(f => h('button', { type: 'button', class: f === opts.frame ? 'is-on' : null, 'aria-pressed': String(f === opts.frame), onclick: () => { opts.frame = f; render(); } }, f))),
-    h('button', { type: 'button', class: `cam-chip${opts.bw ? ' is-on' : ''}`, 'aria-pressed': String(opts.bw), onclick: () => { opts.bw = !opts.bw; render(); } }, 'B&W'),
-    h('button', { type: 'button', class: `cam-chip cam-chip-chomp${opts.chomp ? ' is-on' : ''}`, 'aria-pressed': String(opts.chomp), onclick: () => { opts.chomp = !opts.chomp; chomp.hidden = !opts.chomp; render(); } }, h('img', { src: sticker, alt: '' }), 'Garchomp'),
-    opts.chomp ? h('label', { class: 'cam-size' }, 'Size', size) : '',
-    shutter);
+  const leftTools = h('div', { class: 'cam-left' });
+  const render = () => {
+    frameName.textContent = opts.frame;
+    leftTools.replaceChildren(
+      h('button', { type: 'button', class: `cam-btn${opts.bw ? ' is-on' : ''}`, 'aria-pressed': String(opts.bw), onclick: () => { opts.bw = !opts.bw; render(); } }, 'B&W'),
+      h('button', { type: 'button', class: `cam-btn cam-chip-chomp${opts.chomp ? ' is-on' : ''}`, 'aria-pressed': String(opts.chomp), title: 'Garchomp sticker', onclick: () => { opts.chomp = !opts.chomp; chomp.hidden = !opts.chomp; render(); } }, h('img', { src: sticker, alt: '' }), 'Garchomp'),
+      opts.chomp ? h('label', { class: 'cam-size' }, 'Size', size) : '');
+  };
   render();
   start();
-  const el = h('div', { class: 'app-camera' }, box, tools, review);
-  return { el, destroy: () => { alive = false; cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); } };
+  const el = h('div', { class: 'app-camera' }, h('div', { class: 'cam-stage' }, box), strip, h('div', { class: 'cam-bar' }, leftTools, shutter, h('div', { class: 'cam-right' }, fxBtn)), review);
+  return { el, destroy: () => { alive = false; cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); shots.forEach(s => URL.revokeObjectURL(s.url)); } };
 }
 
 /* ---------- Boot: a terminal log, then K. with a blinking dot, then a fade to the desktop ---------- */
