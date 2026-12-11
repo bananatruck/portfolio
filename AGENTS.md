@@ -28,8 +28,14 @@ These rules cover every project on the site: the data in `lib/projects.ts`, the 
 - Paper and ink only: no colour accent. Elsewhere is the one section that breaks the rules on purpose.
 - Sharp corners everywhere, including the cursor highlight.
 - Hover states: text links underline, bordered controls fill with ink. Nothing else.
+- A project card with a `clip` plays it in the cover slot on hover or focus and returns to the still on leave. Clips are real footage of the project, in colour, H.264 mp4 at 640 by 400, 5 to 8 seconds, silent, under 450 KB, in `public/project-previews/clips/`. No clip is better than a faked one.
+- Projects marked `featured` carry the ink star tile on their cover, with the award label beside it.
+- Kesh's name is set in Zen Antique (`font-name`), mixed case, no underline. It is the only place that face is used; headings and labels stay as they are.
+- The cursor fills a small control exactly and takes its corners (round on round, square on square) with no outline of its own, so a hovered control never shows two borders.
 - Light theme by default; the dark theme is matte black.
 - Motion only answers the visitor: no loading screen, no text animation on load.
+- Every same-site navigation runs in a view transition: shared covers, titles and headings travel, the rest crossfades. Give a new page's shared elements the same `view-transition-name` as the element that leads to it, and keep each name unique on a page.
+- Control labels are one word.
 
 ## Commits
 - Plain imperative subject lines. No co-author lines and no mention of any AI tool in commits or files.
