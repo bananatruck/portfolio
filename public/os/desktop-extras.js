@@ -226,18 +226,23 @@ export function monitorApp({ bootedAt, windowCount }) {
   return { el, destroy: stop };
 }
 
-/* ---------- Monitor widget: the same sampler, at a glance ---------- */
+/* ---------- Monitor widget: the same sampler, at a glance (a medium widget) ---------- */
+// Left: the frame rate, large, over its last minute. Right: three meters, each a label, a value and
+// a thin bar. A reading the browser does not give shows n/a with an empty bar.
 export function monitorWidget(head) {
   const spark = h('canvas', { class: 'w-spark' });
-  const meter = label => { const fill = h('b'), val = h('em'); return { el: h('div', { class: 'w-meter' }, h('span', {}, label), h('i', {}, fill), val), set: (pct, text) => { fill.style.width = `${pct == null ? 0 : Math.min(100, pct)}%`; val.textContent = pct == null ? 'n/a' : text; } }; };
-  const m = { fps: meter('FPS'), cpu: meter('MAIN'), heap: meter('HEAP') };
-  const el = h('section', { class: 'widget w-mon' }, head, spark, ...Object.values(m).map(x => x.el));
+  const fpsNum = h('b', { class: 'w-big' });
+  const meter = label => { const fill = h('b'), val = h('em'); return { el: h('div', { class: 'w-meter' }, h('span', {}, label), val, h('i', {}, fill)), set: (pct, text) => { fill.style.width = `${pct == null ? 0 : Math.min(100, pct)}%`; val.textContent = pct == null ? 'n/a' : text; } }; };
+  const m = { cpu: meter('Main thread'), heap: meter('JS heap'), batt: meter('Battery') };
+  const el = h('section', { class: 'widget w-mon' }, head,
+    h('div', { class: 'w-mon-body' }, h('div', { class: 'w-mon-fps' }, h('span', { class: 'w-sub' }, 'Frame rate'), fpsNum, spark), h('div', { class: 'w-meters' }, ...Object.values(m).map(x => x.el))));
   let stop = null;
   const render = ({ fps, now: n }) => {
     chart(spark, fps, { max: n.peakFps, grid: 1 });
-    m.fps.set(n.fps / n.peakFps * 100, String(n.fps));
+    fpsNum.replaceChildren(String(n.fps), h('small', {}, ' fps'));
     m.cpu.set(n.blocked, `${n.blocked}%`);
     m.heap.set(n.heapUsed == null ? null : n.heapUsed / n.heapLimit * 100, n.heapUsed == null ? '' : mb(n.heapUsed));
+    m.batt.set(n.battery, `${n.battery}%`);
   };
   return { el, start: () => { stop ??= watchStats(render); }, stop: () => { stop?.(); stop = null; } };
 }

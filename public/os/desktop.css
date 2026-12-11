@@ -26,14 +26,15 @@
 /* Shell rules. Every control in the bar, the icons, the menus and the window buttons is one clean box
    with its own radius and no hover paint: the site cursor fills that box on hover, so there is one box
    only. Dock items are the exception (data-cursor="self"): they lift a little instead. Keyboard focus
-   draws a 1px paper outline on the same box. */
+   draws a 1px paper outline on the same box. A control with no visible border still carries a 1px
+   transparent one, so the cursor reads it as a box (with its radius) rather than as a bare text link. */
 .stage-desktop :focus-visible { outline:1px solid var(--paper); outline-offset:2px; }
 .stage-desktop input:focus-visible,.stage-desktop textarea:focus-visible { outline:0; }
 
 /* Menu bar: the system mark and the focused app's name on the left; status items and the clock right. */
 .os-topbar { position:absolute; z-index:60; top:0; left:0; right:0; height:var(--top); display:flex; align-items:center; justify-content:space-between; gap:var(--s4); padding:0 var(--s2); background:rgba(8,10,9,.62); backdrop-filter:blur(24px) saturate(1.2); -webkit-backdrop-filter:blur(24px) saturate(1.2); border-bottom:1px solid var(--glass-line); color:var(--paper); font:500 13px/1 var(--sans); }
 .tb-left,.tb-right { display:flex; align-items:center; gap:var(--s1); min-width:0; }
-.tb-logo,.tb-clock,.tb-status,.tb-fs { height:20px; display:inline-flex; align-items:center; gap:var(--s2); padding:0 var(--s2); border:0; border-radius:var(--r-ctl); background:transparent; color:var(--paper); font:500 13px/1 var(--sans); }
+.tb-logo,.tb-clock,.tb-status,.tb-fs { height:20px; display:inline-flex; align-items:center; gap:var(--s2); padding:0 var(--s2); border:1px solid transparent; border-radius:var(--r-ctl); background:transparent; color:var(--paper); font:500 13px/1 var(--sans); }
 .tb-logo { gap:2px; align-items:flex-end; padding-bottom:4px; font:800 14px/1 var(--mono); letter-spacing:-.02em; }
 .tb-logo i { width:4px; height:4px; margin-bottom:1px; background:currentColor; }
 .tb-logo.is-on { background:#f1f0e933; }
@@ -60,7 +61,7 @@
 /* Desktop icons: a regular grid of 96 by 88 cells, 8 apart, in columns from the top left. Each cell is
    one rounded box: a 56px icon over a one-line label. Selected: the label sits on an accent pill. */
 .os-icons { position:absolute; z-index:2; top:calc(var(--top) + var(--s4)); left:var(--s4); bottom:calc(var(--dock-ic) + 52px); display:grid; grid-auto-flow:column; grid-template-rows:repeat(auto-fill,88px); grid-auto-columns:96px; gap:var(--s2); align-content:start; }
-.os-icon { width:96px; height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s1); padding:var(--s1); border:0; border-radius:var(--r-menu); background:transparent; color:var(--paper); font:500 12px/16px var(--sans); text-align:center; text-shadow:0 1px 2px #000c,0 0 8px #0009; }
+.os-icon { width:96px; height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s1); padding:var(--s1); border:1px solid transparent; border-radius:var(--r-menu); background:transparent; color:var(--paper); font:500 12px/16px var(--sans); text-align:center; text-shadow:0 1px 2px #000c,0 0 8px #0009; }
 .os-icon span { max-width:100%; padding:0 var(--s1); border-radius:var(--s1); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .os-icon.is-sel span { background:var(--accent); color:var(--ink); text-shadow:none; }
 .os-glyph { display:block; flex:none; width:56px; height:56px; }
@@ -68,35 +69,60 @@
 .os-glyph svg,.dk-item .ic svg,.start-ic svg { filter:drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
 .ic { display:inline-block; flex:none; width:16px; height:16px; }
 
-/* Widgets: one ink panel in the site's manga style (1px paper rule, hard offset shadow), sections
-   split by rules. It never scrolls: lower sections drop out on short screens instead. */
-.os-widgets { position:absolute; z-index:2; top:calc(var(--top) + 12px); right:16px; width:232px; display:flex; flex-direction:column; border:1px solid var(--paper); background:var(--ink); box-shadow:3px 3px 0 0 var(--paper); }
-.widget { display:grid; gap:6px; padding:10px 12px 12px; font:10px/1.3 var(--mono); }
-.widget + .widget { border-top:1px solid var(--shell-line); }
-.w-head { display:flex; align-items:center; justify-content:space-between; height:20px; }
-.w-label { color:var(--mute); font:800 9px var(--mono); letter-spacing:.1em; }
-.w-open { height:20px; padding:0 6px; border:1px solid var(--shell-line); border-radius:0; background:transparent; color:var(--paper); font:700 9px var(--mono); letter-spacing:.06em; text-transform:uppercase; }
-.w-time { display:block; font:800 28px/1 var(--mono); letter-spacing:-.04em; }
-.w-date { display:block; color:var(--mute); font:700 9px var(--mono); letter-spacing:.06em; }
-.w-clock .w-cal { display:none; margin-top:6px; padding-top:8px; border-top:1px solid var(--shell-line); }
-.w-cal p { margin:0 0 6px; font:800 9px var(--mono); letter-spacing:.06em; }
-.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 0; text-align:center; font:9px/16px var(--mono); }
-.cal-grid em { color:var(--mute); font-style:normal; }
-.cal-grid .is-today { background:var(--accent); color:var(--ink); font-weight:800; }
-.w-track { display:block; font:800 12px var(--mono); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.w-artist { display:block; margin-top:-4px; color:var(--mute); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.w-ctrls { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; margin-top:2px; }
-.w-ctrls button { height:24px; padding:0; border:1px solid var(--paper); border-radius:0; background:transparent; color:var(--paper); font:700 9px var(--mono); letter-spacing:.06em; }
-.w-ctrls .w-play { background:var(--paper); color:var(--ink); }
-.w-bar { height:2px; background:#f1f0e922; overflow:hidden; }
+/* Widgets: macOS-style, on a two-column grid of 164px cells with 12 between them, 16 in from the
+   menu bar and the right edge. Small widgets take one cell, medium ones two. Every widget: radius 20,
+   16 inside, ink glass with a hairline rim; the clock is the one paper tile. No colour of their own:
+   ink and paper, and the accent for today, meters and the live state. */
+.os-widgets { position:absolute; z-index:2; top:calc(var(--top) + var(--s4)); right:var(--s4); display:grid; grid-template-columns:repeat(2,164px); grid-auto-rows:164px; gap:var(--s3); }
+.widget { display:flex; flex-direction:column; gap:var(--s2); min-width:0; padding:var(--s4); overflow:hidden; border:1px solid var(--glass-line); border-radius:var(--r-wid); background:var(--glass); backdrop-filter:blur(24px) saturate(1.2); -webkit-backdrop-filter:blur(24px) saturate(1.2); box-shadow:0 8px 24px rgb(0 0 0 / .25); color:var(--paper); font:500 12px/16px var(--sans); }
+.w-head { flex:none; display:flex; align-items:center; justify-content:space-between; gap:var(--s2); height:20px; }
+.w-label { white-space:nowrap; color:var(--mute); font:600 11px/1 var(--sans); letter-spacing:.04em; text-transform:uppercase; }
+.w-open { height:20px; padding:0 var(--s2); border:1px solid var(--glass-line); border-radius:10px; background:transparent; color:var(--paper); font:600 11px/1 var(--sans); }
+/* Clock: paper tile, day over a large time over the date. */
+.w-clock { justify-content:space-between; gap:0; border-color:transparent; background:var(--paper); color:var(--ink); }
+.w-day { color:#080a09a0; font:600 13px/16px var(--sans); }
+.w-time { display:flex; align-items:baseline; gap:var(--s1); font:700 40px/1 var(--mono); letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.w-time small { font:600 13px/1 var(--sans); letter-spacing:0; }
+.w-date { font:600 13px/16px var(--sans); }
+/* Calendar: the month in the accent, a 7 by 6 grid, today on an accent disc. */
+.w-month { gap:0; padding:var(--s3) var(--s3) var(--s2); }
+.w-cal p { margin:0 0 var(--s1) var(--s1); color:var(--accent); font:700 11px/16px var(--sans); letter-spacing:.04em; text-transform:uppercase; }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:16px; gap:0; text-align:center; font:500 10px/16px var(--sans); font-variant-numeric:tabular-nums; }
+.cal-grid em { color:var(--mute); font-style:normal; font-weight:600; }
+.cal-grid span { justify-self:center; width:16px; border-radius:50%; }
+.cal-grid .is-today { background:var(--accent); color:var(--ink); font-weight:700; }
+/* System (medium): the frame rate large on the left over its last minute, three meters on the right. */
+.w-mon { grid-column:span 2; }
+.w-mon-body { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr); gap:var(--s5); }
+.w-mon-fps { display:flex; flex-direction:column; min-width:0; min-height:0; }
+.w-sub { color:var(--mute); font:500 11px/16px var(--sans); }
+.w-big { font:700 28px/32px var(--mono); letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.w-big small { color:var(--mute); font:600 12px var(--sans); letter-spacing:0; }
+.w-spark { display:block; flex:1 1 0; width:100%; height:0; min-height:0; margin-top:var(--s1); }
+.w-meters { display:grid; align-content:space-between; }
+.w-meter { display:grid; grid-template-columns:1fr auto; row-gap:var(--s1); align-items:center; font:500 11px/16px var(--sans); }
+.w-meter span { color:var(--mute); }
+.w-meter em { font-style:normal; font-variant-numeric:tabular-nums; }
+.w-meter i { grid-column:1 / -1; height:4px; border-radius:2px; background:#f1f0e91a; overflow:hidden; }
+.w-meter i b { display:block; height:100%; width:0; border-radius:2px; background:var(--accent); transition:width .6s ease; }
+/* Now playing: track and artist, three round controls, the progress line. */
+.w-track { display:block; margin-top:auto; font:700 14px/20px var(--sans); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.w-artist { display:block; margin-top:calc(var(--s2) * -1); color:var(--mute); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.w-ctrls { display:flex; justify-content:space-between; align-items:center; }
+.w-ctrls button { display:grid; place-items:center; width:28px; height:28px; padding:0; border:1px solid transparent; border-radius:50%; background:transparent; color:var(--paper); }
+.w-ctrls button span { display:block; width:16px; height:16px; }
+.w-ctrls .w-play { width:32px; height:32px; background:var(--paper); color:var(--ink); }
+.w-play .g-pause,.w-play.is-playing .g-play { display:none; }
+.w-play.is-playing .g-pause { display:inline; }
+.w-bar { flex:none; height:4px; border-radius:2px; background:#f1f0e922; overflow:hidden; }
 .w-bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .3s linear; }
-.w-status ul { margin:0; padding:0; list-style:none; display:grid; gap:5px; }
-.w-status li { display:flex; align-items:center; gap:8px; }
-.w-dot { flex:none; width:6px; height:6px; background:var(--accent); }
+/* Currently: three short lines, each with a state dot (filled: live, ring: in progress). */
+.w-status ul { margin:0; padding:0; list-style:none; display:grid; gap:var(--s2); }
+.w-status li { display:grid; grid-template-columns:6px 1fr; gap:var(--s2); align-items:start; font:500 11px/14px var(--sans); }
+.w-dot { width:6px; height:6px; margin-top:4px; border-radius:50%; background:var(--accent); }
 .w-dot.is-open { background:transparent; border:1px solid var(--accent); }
-@media (min-height:860px) { .w-clock .w-cal { display:block; } }
-@media (max-height:600px) { .w-status { display:none; } }
-@media (max-height:500px) { .w-now { display:none; } }
+@media (max-height:640px) { .w-now,.w-status { display:none; } }
+@media (max-height:460px) { .w-mon { display:none; } }
 
 
 /* Windows: rounded 12, a hairline rim and a soft shadow; deeper when focused. The window buttons sit
@@ -181,7 +207,7 @@
 .cp-foot button:first-child { grid-column:1 / -1; }
 .cp-foot button { height:28px; padding:0 var(--s2); border:1px solid var(--glass-line); border-radius:var(--r-ctl); background:transparent; font:600 12px var(--sans); white-space:nowrap; }
 .os-ctx { position:absolute; z-index:80; min-width:220px; display:flex; flex-direction:column; padding:var(--s1); border:1px solid var(--glass-line); border-radius:var(--r-menu); background:rgba(14,15,14,.86); backdrop-filter:blur(24px) saturate(1.2); -webkit-backdrop-filter:blur(24px) saturate(1.2); box-shadow:0 16px 48px rgb(0 0 0 / .5); }
-.os-ctx button { display:flex; align-items:center; justify-content:space-between; gap:var(--s4); height:28px; padding:0 var(--s2); border:0; border-radius:var(--r-ctl); background:transparent; font:500 13px var(--sans); text-align:left; }
+.os-ctx button { display:flex; align-items:center; justify-content:space-between; gap:var(--s4); height:28px; padding:0 var(--s2); border:1px solid transparent; border-radius:var(--r-ctl); background:transparent; font:500 13px var(--sans); text-align:left; }
 .os-ctx kbd { min-width:0; padding:0; border:0; color:var(--mute); font:500 12px var(--sans); }
 .os-ctx hr { height:1px; margin:var(--s1) var(--s2); border:0; background:var(--glass-line); }
 .os-boot { position:absolute; z-index:99; inset:0; display:grid; place-items:center; background:#000; color:#f1f0e9; transition:opacity .5s ease; }
@@ -195,9 +221,9 @@
 .os-boot.is-done { opacity:0; pointer-events:none; }
 
 /* Notifications, lock screen */
-.os-notes { position:absolute; z-index:75; top:calc(var(--top) + 10px); right:260px; display:grid; gap:8px; width:300px; pointer-events:none; }
-.os-note { display:grid; gap:2px; padding:10px 12px; border:1px solid var(--paper); border-radius:0; background:var(--ink); box-shadow:4px 4px 0 0 #000; font:11px var(--mono); animation:note-in .25s ease-out; }
-.os-note b { font-weight:800; } .os-note span { color:var(--mute); font:11px/1.45 var(--read); }
+.os-notes { position:absolute; z-index:75; top:calc(var(--top) + var(--s4)); right:calc(var(--s4) * 2 + 340px); display:grid; gap:8px; width:300px; pointer-events:none; }
+.os-note { display:grid; gap:var(--s1); padding:var(--s3) var(--s4); border:1px solid var(--glass-line); border-radius:var(--r-menu); background:rgba(14,15,14,.86); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); box-shadow:0 16px 48px rgb(0 0 0 / .5); font:600 13px var(--sans); animation:note-in .25s ease-out; }
+.os-note b { font-weight:700; } .os-note span { color:var(--mute); font:500 12px/16px var(--sans); }
 .os-note.is-out { opacity:0; transform:translateX(12px); transition:opacity .25s,transform .25s; }
 @keyframes note-in { from { opacity:0; transform:translateX(16px); } }
 .os-lock { position:absolute; z-index:98; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(5,5,5,.72); backdrop-filter:blur(22px) grayscale(1); color:var(--paper); animation:fade .25s ease-out; }
@@ -265,14 +291,6 @@
 .mon-specs dt { color:var(--mute); font:800 8px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
 .mon-specs dd { margin:2px 0 0; }
 .mon-note { margin:0; color:var(--mute); font:10px/1.5 var(--read); }
-/* The monitor widget: same sampler, at a glance. */
-.w-mon { gap:5px; }
-.w-spark { display:block; width:100%; height:28px; }
-.w-meter { display:grid; grid-template-columns:34px 1fr 48px; align-items:center; gap:8px; font-size:9px; }
-.w-meter span { color:var(--mute); font-weight:800; }
-.w-meter i { height:2px; background:#f1f0e91a; overflow:hidden; }
-.w-meter i b { display:block; height:100%; width:0; background:var(--accent); transition:width .6s ease; }
-.w-meter em { text-align:right; font-style:normal; }
 /* Camera */
 .app-camera { position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:12px; background:#060606; }
 .cam-box { position:relative; width:min(100cqw - 24px, (100cqh - 96px) * 4 / 3); aspect-ratio:4 / 3; border-radius:0; overflow:hidden; background:#0c0c0b; touch-action:none; }

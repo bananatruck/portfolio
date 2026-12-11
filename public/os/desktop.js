@@ -483,37 +483,45 @@ export function initDesktop(stage) {
   }
 
   /* ---------- widgets ---------- */
-  // One panel, no scrolling: clock, system, now playing, currently. Each section is a heading row
-  // (label left, an Open button right when there is an app behind it) over a few compact lines.
-  // The calendar only shows on screens tall enough to hold it (see desktop.css).
+  // macOS-style widgets on a two-column grid of 164px cells, 12 apart: clock and calendar (small),
+  // system (medium), now playing and currently (small). Ink glass in Kesh's colours (the clock is the
+  // one paper tile); the accent marks today, meters and the live state. Nothing scrolls: the bottom
+  // row drops out on short screens instead (see desktop.css).
   const wHead = (label, app) => h('header', { class: 'w-head' }, h('span', { class: 'w-label' }, label), app && h('button', { type: 'button', class: 'w-open', onclick: () => openApp(app), 'aria-label': `Open ${APPS[app].title}` }, 'Open'));
-  const wCal = h('section', { class: 'widget w-clock' }, h('b', { class: 'w-time' }), h('span', { class: 'w-date' }), h('div', { class: 'w-cal' }));
-  const wNow = h('section', { class: 'widget w-now' }, wHead('NOW PLAYING', 'music'), h('b', { class: 'w-track' }), h('span', { class: 'w-artist' }),
-    h('div', { class: 'w-ctrls' }, h('button', { type: 'button', onclick: () => player.prev(), 'aria-label': 'Previous' }, 'PREV'), h('button', { type: 'button', class: 'w-play', onclick: () => { player.analyser(); player.toggle(); }, 'aria-label': 'Play or pause' }), h('button', { type: 'button', onclick: () => player.next(), 'aria-label': 'Next' }, 'NEXT')),
+  const glyph = d => h('span', { 'aria-hidden': 'true', html: `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">${d}</svg>` });
+  const wCal = h('section', { class: 'widget w-clock', 'aria-label': 'Clock' }, h('span', { class: 'w-day' }), h('b', { class: 'w-time' }), h('span', { class: 'w-date' }));
+  const wMonth = h('section', { class: 'widget w-month', 'aria-label': 'Calendar' }, h('div', { class: 'w-cal' }));
+  const wNow = h('section', { class: 'widget w-now' }, wHead('Now playing', 'music'), h('b', { class: 'w-track' }), h('span', { class: 'w-artist' }),
+    h('div', { class: 'w-ctrls' },
+      h('button', { type: 'button', onclick: () => player.prev(), 'aria-label': 'Previous' }, glyph('<path d="M4 3h2v10H4zM13 3v10L6.5 8z"/>')),
+      h('button', { type: 'button', class: 'w-play', onclick: () => { player.analyser(); player.toggle(); }, 'aria-label': 'Play' }, glyph('<path class="g-play" d="M5 3l9 5-9 5z"/><path class="g-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/>')),
+      h('button', { type: 'button', onclick: () => player.next(), 'aria-label': 'Next' }, glyph('<path d="M10 3h2v10h-2zM3 3v10l6.5-5z"/>'))),
     h('div', { class: 'w-bar' }, h('i')));
-  const wStatus = h('section', { class: 'widget w-status' }, wHead('CURRENTLY'),
+  const wStatus = h('section', { class: 'widget w-status' }, wHead('Currently'),
     h('ul', {}, h('li', {}, h('i', { class: 'w-dot' }), 'Research assistant @ CSULB'), h('li', {}, h('i', { class: 'w-dot' }), 'G.A.T.E.S. Gate 1 measured live'), h('li', {}, h('i', { class: 'w-dot is-open' }), 'LaunchGuard in development')));
-  const wMon = monitorWidget(wHead('SYSTEM', 'monitor'));
-  widgets.append(wCal, wMon.el, wNow, wStatus);
+  const wMon = monitorWidget(wHead('System', 'monitor'));
+  widgets.append(wCal, wMonth, wMon.el, wNow, wStatus);
 
   const pad = n => String(n).padStart(2, '0');
   const timeStr = d => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: settings.seconds ? '2-digit' : undefined, hour12: !settings.clock24 });
   function tick() {
     const now = new Date();
-    wCal.querySelector('.w-time').textContent = timeStr(now);
-    wCal.querySelector('.w-date').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
-    clockBtn.textContent = `${now.toLocaleDateString([], { month: 'short', day: 'numeric' })}  ${timeStr(now)}`;
+    const t = timeStr(now), mer = t.match(/\s?([AP]\.?M\.?)$/i);
+    wCal.querySelector('.w-time').replaceChildren(mer ? t.slice(0, mer.index) : t, mer ? h('small', {}, mer[1]) : '');
+    wCal.querySelector('.w-day').textContent = now.toLocaleDateString([], { weekday: 'long' });
+    wCal.querySelector('.w-date').textContent = now.toLocaleDateString([], { month: 'long', day: 'numeric' });
+    clockBtn.textContent = `${now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}  ${t}`;
   }
   function calendar(el) {
     const now = new Date(), y = now.getFullYear(), m = now.getMonth();
     const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-    el.replaceChildren(h('p', {}, now.toLocaleDateString([], { month: 'long', year: 'numeric' }).toUpperCase()),
+    el.replaceChildren(h('p', {}, now.toLocaleDateString([], { month: 'long' })),
       h('div', { class: 'cal-grid' }, ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => h('em', {}, d)), Array.from({ length: first }, () => h('span')),
         Array.from({ length: days }, (_, i) => h('span', { class: i + 1 === now.getDate() ? 'is-today' : null }, String(i + 1)))));
   }
   let ticker = 0;
   onSettings(() => { tick(); if (ticker) { clearInterval(ticker); ticker = setInterval(tick, settings.seconds ? 1000 : 15000); } });
-  calendar(wCal.querySelector('.w-cal'));
+  calendar(wMonth.querySelector('.w-cal'));
   const startTimers = () => { clearInterval(ticker); tick(); ticker = setInterval(tick, settings.seconds ? 1000 : 15000); if (settings.widgets) wMon.start(); };
   const stopTimers = () => { clearInterval(ticker); wMon.stop(); };
   onSettings(() => { if (settings.widgets && !stage.hidden) wMon.start(); else wMon.stop(); });
@@ -522,7 +530,9 @@ export function initDesktop(stage) {
   const syncPlayer = () => {
     wNow.querySelector('.w-track').textContent = player.track.title;
     wNow.querySelector('.w-artist').textContent = player.track.artist;
-    wNow.querySelector('.w-play').textContent = player.playing ? 'PAUSE' : 'PLAY';
+    const play = wNow.querySelector('.w-play');
+    play.classList.toggle('is-playing', player.playing);
+    play.setAttribute('aria-label', player.playing ? 'Pause' : 'Play');
     const a = player.audio;
     wNow.querySelector('.w-bar i').style.width = a.duration ? `${a.currentTime / a.duration * 100}%` : '0';
     nowEl.textContent = player.playing ? `♪ ${player.track.title}` : '';
