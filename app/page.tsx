@@ -34,7 +34,7 @@ export default function Home() {
 
                 <div className="min-w-0 flex-1">
                     <div className="mx-auto max-w-[66rem] px-5 sm:px-8 lg:px-14">
-                        <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pb-16 lg:pt-12">
+                        <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pb-24 lg:pt-8">
                             <div className="hidden lg:block">
                                 <SectionHeading id="about-title" title="About" />
                             </div>

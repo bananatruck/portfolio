@@ -16,7 +16,7 @@ type Item = { id: string; label: string };
  */
 export function Rail({ sections }: { sections: Item[] }) {
     return (
-        <aside className="relative z-40 shrink-0 border-foreground bg-background px-5 pb-8 pt-20 sm:px-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[21rem] lg:flex-col lg:border-r lg:px-9 lg:pb-8 lg:pt-10">
+        <aside className="relative z-40 shrink-0 border-foreground bg-background px-5 pb-8 pt-[5.5rem] sm:px-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[21rem] lg:flex-col lg:border-r lg:px-8 lg:pb-8 lg:pt-8">
             <div className="rise">
                 <div className="hidden items-center justify-between lg:flex">
                     <OsSwitch />
@@ -30,7 +30,7 @@ export function Rail({ sections }: { sections: Item[] }) {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-4 lg:mt-9 lg:block">
+                <div className="flex items-center gap-4 lg:mt-8 lg:block">
                     {/* On phones the portrait sits small beside the name instead of filling the first screen. */}
                     <div className="w-16 shrink-0 self-start border border-foreground lg:hidden">
                         <PixelPortrait src="/images/kesh-portrait.png" width={96} height={128} alt="Pixel portrait of Keshav Jindal" />
@@ -44,7 +44,7 @@ export function Rail({ sections }: { sections: Item[] }) {
                     </div>
                 </div>
 
-                <div className="mt-6 hidden flex-wrap items-center gap-x-4 gap-y-3 lg:flex">
+                <div className="mt-8 hidden flex-wrap items-center gap-x-4 gap-y-4 lg:flex">
                     <a href={identity.resume} download className="ink-button !px-3 !py-2">
                         Resume
                         <Download aria-hidden className="h-3.5 w-3.5" />
@@ -55,10 +55,10 @@ export function Rail({ sections }: { sections: Item[] }) {
                     </a>
                 </div>
 
-                <CoffeeChat className="mt-5 hidden lg:block" />
+                <CoffeeChat className="mt-4 hidden lg:flex" />
             </div>
 
-            <div className="hidden flex-1 items-center lg:flex">
+            <div className="hidden flex-1 items-start pt-12 lg:flex">
                 <SectionNav items={sections} />
             </div>
 
@@ -68,7 +68,7 @@ export function Rail({ sections }: { sections: Item[] }) {
                         <Link href="/story" className="hover:text-foreground hover:underline underline-offset-4">story</Link>
                         <Link href="/projects" aria-label="All projects" className="hover:text-foreground hover:underline underline-offset-4">projects</Link>
                     </p>
-                    <LocalTime />
+                    <LocalTime className="block" />
                 </div>
                 <ThemeToggle />
             </div>
