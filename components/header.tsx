@@ -28,7 +28,7 @@ export function Header() {
                     <OsSwitch />
                 </div>
 
-                {/* Terminal-style Navigation */}
+                {/* Terminal-style Navigation. On phones the home page itself leads everywhere, so only the theme switch stays. */}
                 <div className="flex items-center gap-2 sm:gap-6 font-mono text-[10px] sm:text-sm min-w-0">
                     {navItems.map((item) => {
                         if (item.isDownload) {
@@ -37,7 +37,7 @@ export function Header() {
                                     key={item.name}
                                     href={item.href}
                                     download
-                                    className="relative font-bold transition-colors text-foreground hover:underline decoration-2 underline-offset-4 flex items-center gap-1 uppercase"
+                                    className="relative font-bold transition-colors text-foreground hover:underline decoration-2 underline-offset-4 hidden lg:flex items-center gap-1 uppercase"
                                 >
                                     {item.name}
                                     <Download className="w-3 h-3" />
@@ -48,7 +48,7 @@ export function Header() {
                             <a
                                 key={item.name}
                                 href={resolve(item.href)}
-                                className={`relative font-bold transition-colors text-foreground/80 hover:underline decoration-2 underline-offset-4 uppercase`}
+                                className={`relative hidden lg:inline font-bold transition-colors text-foreground/80 hover:underline decoration-2 underline-offset-4 uppercase`}
                             >
                                 {item.name}
                             </a>

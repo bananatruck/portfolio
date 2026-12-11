@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Download, Github, Linkedin, Mail } from "lucide-react";
 import { identity } from "@/lib/profile";
 import { OsSwitch } from "@/components/os-switch";
+import { PixelPortrait } from "./pixel-portrait";
 import ThemeToggle from "@/components/ThemeToggle";
 import { CoffeeChat } from "./coffee-chat";
 import { LocalTime } from "./local-time";
@@ -29,14 +30,21 @@ export function Rail({ sections }: { sections: Item[] }) {
                     </div>
                 </div>
 
-                <div className="lg:mt-9">
+                <div className="flex items-center gap-4 lg:mt-9 lg:block">
+                    {/* On phones the portrait sits small beside the name instead of filling the first screen. */}
+                    <div className="w-16 shrink-0 self-start border border-foreground lg:hidden">
+                        <PixelPortrait src="/images/kesh-portrait.png" width={96} height={128} alt="Pixel portrait of Keshav Jindal" />
+                    </div>
+                    <div className="min-w-0">
                     <h1 className="font-name text-[2.0625rem] font-normal leading-[1.05] tracking-[-0.005em]">
                         <span>{identity.name}</span>
                     </h1>
-                    <p className="mt-3 font-mono text-xs text-foreground/70">{identity.role}</p>
+                    {/* On phones the statement right below already says this. */}
+                    <p className="mt-3 hidden font-mono text-xs text-foreground/70 lg:block">{identity.role}</p>
+                    </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <div className="mt-6 hidden flex-wrap items-center gap-x-4 gap-y-3 lg:flex">
                     <a href={identity.resume} download className="ink-button !px-3 !py-2">
                         Resume
                         <Download aria-hidden className="h-3.5 w-3.5" />
@@ -47,7 +55,7 @@ export function Rail({ sections }: { sections: Item[] }) {
                     </a>
                 </div>
 
-                <CoffeeChat className="mt-5" />
+                <CoffeeChat className="mt-5 hidden lg:block" />
             </div>
 
             <div className="hidden flex-1 items-center lg:flex">

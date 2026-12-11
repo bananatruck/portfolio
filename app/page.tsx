@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
+import { CoffeeChat } from "@/components/site/coffee-chat";
 import { Elsewhere } from "@/components/site/elsewhere-gate";
 import { PixelPortrait } from "@/components/site/pixel-portrait";
 import { SectionHeading } from "@/components/site/entry-list";
@@ -34,10 +35,12 @@ export default function Home() {
                 <div className="min-w-0 flex-1">
                     <div className="mx-auto max-w-[66rem] px-5 sm:px-8 lg:px-14">
                         <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pb-16 lg:pt-12">
-                            <SectionHeading id="about-title" title="About" />
+                            <div className="hidden lg:block">
+                                <SectionHeading id="about-title" title="About" />
+                            </div>
 
-                            <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-7 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
-                                <div className="max-w-[16rem] self-start border border-foreground">
+                            <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+                                <div className="hidden max-w-[16rem] self-start border border-foreground lg:block">
                                     <PixelPortrait src="/images/kesh-portrait.png" width={96} height={128} alt="Pixel portrait of Keshav Jindal" />
                                 </div>
 
@@ -50,10 +53,21 @@ export default function Home() {
                                         {identity.availability}
                                     </p>
                                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                                        <a href={identity.resume} download className="ink-button lg:hidden">
+                                            Resume
+                                            <Download aria-hidden className="h-3.5 w-3.5" />
+                                        </a>
                                         <Link href="/story" aria-label="Devlog: read my story" className="paper-button">devlog</Link>
-                                        <Link href="/projects" aria-label={`All ${projects.length} projects`} className={more}>
+                                        <Link href="/projects" aria-label={`All ${projects.length} projects`} className={`${more} hidden lg:inline-flex`}>
                                             projects <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                                         </Link>
+                                    </div>
+                                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 lg:hidden">
+                                        <a href={`mailto:${identity.email}`} className="inline-flex items-center gap-1.5 font-mono text-xs hover:underline underline-offset-4">
+                                            <Mail aria-hidden className="h-3.5 w-3.5" />
+                                            {identity.email}
+                                        </a>
+                                        <CoffeeChat className="flex" />
                                     </div>
                                     <SkillsPeek groups={skills} headline={headline} />
                                 </div>
