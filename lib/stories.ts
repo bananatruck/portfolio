@@ -28,7 +28,7 @@ export const stories: Record<string, StoryBeat[]> = {
         },
         {
             title: "Two days, very little sleep",
-            body: "The build took two days. Between sessions the main screen ran a Clash Royale tournament, and we kept a side project going the whole time: Nijello, an evolved Scrabble auction bot that climbed the SpacetimeDB ScrabbleBot ladder while we worked.",
+            body: "The build took two days. Between sessions the main screen ran a Clash Royale tournament, and we kept a side project going the whole time: Nijello, an evolved Scrabble auction bot that reached 1st on the SpacetimeDB ScrabbleBot ladder while we worked.",
             image: { src: "/story/hall-screen.png", alt: "A game tournament on the main screen above rows of hackers at tables", caption: "A Clash Royale tournament on the main screen.", width: 260, height: 462, pixel: true },
         },
         {

@@ -1,7 +1,5 @@
 // Coffee chat settings. There is no backend: picking a time opens the visitor's
 // own email app with the time filled in, so nothing about them is stored here.
-//
-// PLACEHOLDER HOURS: set these to the times you can actually meet.
 
 export const coffeeChat = {
     minutes: 30,

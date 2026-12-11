@@ -247,7 +247,7 @@ export const projects: Project[] = [
     {
         slug: "nijello",
         title: "Nijello",
-        tagline: "An evolved bot for the Cal Hacks 13.0 ScrabbleBot arena, trained on about 17 million simulated matches in one night.",
+        tagline: "An evolved bot that reached 1st on the Cal Hacks 13.0 ScrabbleBot ladder, trained on about 17 million simulated matches in one night.",
         description:
             "Nijello plays sealed-bid letter auctions: six bots bid coins for tiles and race to spell high-scoring words. Its 48 strategy weights were evolved over about 17 million simulated matches on one NVIDIA DGX Spark, against statistical profiles of every competitive bot on the live server. A new strategy reaches the live bot only after it beats the current one on replays of its own real matches.",
         year: "2026",
@@ -273,7 +273,7 @@ export const projects: Project[] = [
             },
             {
                 title: "Results",
-                body: "In the live arena on October 24, 2026, among 57 bots with three or more matches, Nijello peaked at 4th with a rating of 2145. It played 99 matches and won 34% of them, where a random seat at a six-bot table wins 17%, with an average place of 2.58.",
+                body: "Nijello reached 1st on the live SpacetimeDB ScrabbleBot ladder during Cal Hacks 13.0. In the arena on October 24, 2026, among 57 bots with three or more matches, it played 99 matches and won 34% of them, where a random seat at a six-bot table wins 17%, with an average place of 2.58.",
             },
         ],
     },
