@@ -43,6 +43,8 @@ export type Project = {
     devpost?: string;
     image?: string;
     imageAlt?: string;
+    /** A short clip of the real thing (16:10 H.264 mp4, under 450 KB) that plays over the cover on hover. */
+    clip?: string;
     /** True when the demo can be shown in an iframe on the info page. */
     embeddable?: boolean;
     /** Three or four blocks: the problem, what it does, how it works, status. */
@@ -304,6 +306,7 @@ const unsorted: Project[] = [
         demo: "/os",
         demoLabel: "boot",
         image: "/project-previews/kesh-os.webp",
+        clip: "/project-previews/clips/kesh-os.mp4",
         imageAlt: "The KESH_OS desktop: a top bar, a dock and desktop icons over an ink mountain wallpaper",
         featured: true,
         sections: [

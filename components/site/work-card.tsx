@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project, ProjectStatus } from "@/lib/projects";
+import { HoverClip } from "./hover-clip";
 
 /** Status without colour: solid ink is live, screentone is in progress, an outline is not running. */
 export function StatusMark({ status }: { status: ProjectStatus }) {
@@ -58,6 +59,7 @@ export function WorkCard({ project, sizes = "(min-width: 1024px) 30vw, (min-widt
         <Link href={`/projects/${project.slug}`} className="work-card">
             <div data-vt={`vt-cover-${project.slug}`} className="work-frame relative aspect-[16/10] overflow-hidden border border-foreground bg-background">
                 <WorkCover project={project} sizes={sizes} priority={priority} />
+                {project.clip && <HoverClip src={project.clip} />}
                 {project.featured ? (
                     <FeaturedMark award={award} className="absolute left-0 top-0 z-[2]" />
                 ) : (
