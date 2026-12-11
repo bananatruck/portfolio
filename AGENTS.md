@@ -5,8 +5,8 @@
 These rules cover every project on the site: the data in `lib/projects.ts`, the written entries in `lib/stories.ts`, and the pages under `/projects`.
 
 ### Order
-- Projects are listed by how impressive and how complex they are, most first. The order of the array in `lib/projects.ts` is the order on the site.
-- A new project goes where it ranks, not at the end.
+- Projects are listed by how impressive and how complex they are, most first. Every entry carries a `complexity` score from 1 to 100 and the site sorts by it.
+- Score a project on system depth, scale, tests and proof (awards, papers, live users). A new project gets a score that puts it where it ranks.
 - The home page shows only the six marked `featured`.
 
 ### Writing

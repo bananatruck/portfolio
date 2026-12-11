@@ -1,7 +1,7 @@
 // Every project on the site lives here: the projects section, the modal,
 // the terminal commands and the /projects/<slug> info pages all read this list.
 // Copy is taken from each project's README. Keep it factual.
-// The order is deliberate: most complex and most complete first.
+// Order comes from each entry's `complexity` score, not from its place in this file.
 
 export type ProjectCategory = "Hackathon" | "Research" | "Tool" | "Web" | "App";
 
@@ -14,6 +14,12 @@ export type ProjectSection = {
 
 export type Project = {
     slug: string;
+    /**
+     * 1 to 100: how complex and how complete the project is. The site sorts by this,
+     * highest first, so the order never depends on where an entry sits in this file.
+     * Weigh system depth, scale, tests and proof (awards, papers, live users).
+     */
+    complexity: number;
     title: string;
     /** One line for cards. */
     tagline: string;
@@ -52,9 +58,10 @@ export const CATEGORIES: { label: string; value: ProjectCategory }[] = [
     { label: "Apps", value: "App" },
 ];
 
-export const projects: Project[] = [
+const unsorted: Project[] = [
     {
         slug: "luyten",
+        complexity: 98,
         title: "Luyten",
         tagline: "Finance agents close a startup's books but can only propose. An Advisor agent rules and the CFO confirms.",
         description:
@@ -106,6 +113,7 @@ export const projects: Project[] = [
     },
     {
         slug: "gates",
+        complexity: 96,
         title: "G.A.T.E.S.",
         tagline: "A validity layer that traces every number a research agent reports back to a hashed execution run.",
         description:
@@ -140,6 +148,7 @@ export const projects: Project[] = [
     },
     {
         slug: "launchguard",
+        complexity: 92,
         title: "LaunchGuard",
         tagline: "Audit a repo, test it in a rootless sandbox and get a deployment pull request you can review.",
         description:
@@ -176,6 +185,7 @@ export const projects: Project[] = [
     },
     {
         slug: "kesh-boy",
+        complexity: 80,
         title: "KESH_BOY",
         tagline: "A Game Boy Advance hidden inside this site: a custom console around an mGBA core, with save states and touch controls.",
         description:
@@ -215,6 +225,7 @@ export const projects: Project[] = [
     },
     {
         slug: "docweave",
+        complexity: 88,
         title: "DocWeave",
         tagline: "A policy-aware, distributed documentation crawler in Go with crash-safe PostgreSQL work leases.",
         description:
@@ -246,6 +257,7 @@ export const projects: Project[] = [
     },
     {
         slug: "nijello",
+        complexity: 85,
         title: "Nijello",
         tagline: "An evolved bot that reached 1st on the Cal Hacks 13.0 ScrabbleBot ladder, trained on about 17 million simulated matches in one night.",
         description:
@@ -279,6 +291,7 @@ export const projects: Project[] = [
     },
     {
         slug: "kesh-os",
+        complexity: 74,
         title: "KESH_OS",
         tagline: "This portfolio, rebuilt as a desktop that boots in the browser, with windows you can drag, resize and snap.",
         description:
@@ -318,6 +331,7 @@ export const projects: Project[] = [
     },
     {
         slug: "nervtop",
+        complexity: 78,
         title: "nervtop",
         tagline: "A command-center system monitor for the Linux terminal, where three status cells vote on the machine's health.",
         description:
@@ -351,6 +365,7 @@ export const projects: Project[] = [
     },
     {
         slug: "agent-passport",
+        complexity: 68,
         title: "Agent Passport",
         tagline: "Review a partner site's AI agents once, and every visitor's browser checks they are still that exact version.",
         description:
@@ -388,6 +403,7 @@ export const projects: Project[] = [
     },
     {
         slug: "pii-router",
+        complexity: 70,
         title: "PII Router",
         tagline: "Gemini Nano strips personal data on the device, the cloud model sees only placeholders, and the real values come back on the device.",
         description:
@@ -424,6 +440,7 @@ export const projects: Project[] = [
     },
     {
         slug: "cyno",
+        complexity: 56,
         title: "Cyno",
         tagline: "What can I see tonight? A ranked list of visible objects with the reasoning, a sky chart and a night timeline.",
         description:
@@ -459,6 +476,7 @@ export const projects: Project[] = [
     },
     {
         slug: "claim-graph",
+        complexity: 62,
         title: "Claim Graph",
         tagline: "Finds the claims in a research agent's draft that rest on nothing, a superseded experiment, or a number the run never produced.",
         description:
@@ -485,6 +503,7 @@ export const projects: Project[] = [
     },
     {
         slug: "clanker-tracker",
+        complexity: 52,
         title: "clanker.tracker",
         tagline: "A local-first Chrome extension for job applications, wrapped in an idle RPG about being the villain.",
         description:
@@ -516,6 +535,7 @@ export const projects: Project[] = [
     },
     {
         slug: "show-me-where",
+        complexity: 58,
         title: "Show Me Where",
         tagline: "Checks each cited claim against its source and shows the exact source sentence behind every grade.",
         description:
@@ -548,6 +568,7 @@ export const projects: Project[] = [
     },
     {
         slug: "agent-receipts",
+        complexity: 60,
         title: "agent-receipts",
         tagline: "Checks a coding agent's report against local Git evidence and command logs: confirmed, contradicted or not checkable.",
         description:
@@ -574,6 +595,7 @@ export const projects: Project[] = [
     },
     {
         slug: "devflow-agent",
+        complexity: 54,
         title: "DevFlow Agent",
         tagline: "A LangGraph workflow agent: paste a feature request, get a branch, a patch and a test summary.",
         description:
@@ -600,6 +622,7 @@ export const projects: Project[] = [
     },
     {
         slug: "hubris",
+        complexity: 48,
         title: "Hubris",
         tagline: "A local-first tracker that turns what you meant to do this week and what you did into one honest score.",
         description:
@@ -631,6 +654,7 @@ export const projects: Project[] = [
     },
     {
         slug: "employmentmaxxing",
+        complexity: 44,
         title: "Employmentmaxxing",
         tagline: "A self-hosted job tracker that pulls early-career listings from company career sources and drops dead links.",
         description:
@@ -657,6 +681,7 @@ export const projects: Project[] = [
     },
     {
         slug: "quick-bits",
+        complexity: 42,
         title: "Quick Bits",
         tagline: "A mobile app that trains attention with four short mini-games and keeps distracting apps locked until you do.",
         description:
@@ -683,6 +708,7 @@ export const projects: Project[] = [
     },
     {
         slug: "csulb-tracker",
+        complexity: 36,
         title: "CSULB Tracker",
         tagline: "Check CSULB CS degree requirements, see what blocks each course and plan the last semesters.",
         description:
@@ -714,6 +740,7 @@ export const projects: Project[] = [
     },
     {
         slug: "bin-it-right",
+        complexity: 34,
         title: "Bin It Right",
         tagline: "Which Long Beach cart does it go in? The City's own rule, quoted word for word, with its source.",
         description:
@@ -747,6 +774,7 @@ export const projects: Project[] = [
     },
     {
         slug: "almanack",
+        complexity: 30,
         title: "Almanack",
         tagline: "Log, rate, review and list film, television, anime, manga and books in one catalogue.",
         description:
@@ -778,6 +806,7 @@ export const projects: Project[] = [
     },
     {
         slug: "jm-global-logistics",
+        complexity: 26,
         title: "JM Global Logistics",
         tagline: "The production website for a freight logistics company, with quote and tracking flows.",
         description:
@@ -808,6 +837,7 @@ export const projects: Project[] = [
     },
     {
         slug: "barter",
+        complexity: 22,
         title: "Barter",
         tagline: "A social trading app: post items with photos, browse an infinite feed, search and save.",
         description:
@@ -839,6 +869,7 @@ export const projects: Project[] = [
     },
     {
         slug: "fablefrog",
+        complexity: 18,
         title: "FableFrog",
         tagline: "A child-safe storytelling chatbot that builds a story with a kid and narrates it out loud.",
         description:
@@ -867,6 +898,9 @@ export const projects: Project[] = [
         ],
     },
 ];
+
+/** Every project, most complex first. */
+export const projects: Project[] = [...unsorted].sort((a, b) => b.complexity - a.complexity);
 
 export function getProject(slug: string): Project | undefined {
     return projects.find((p) => p.slug === slug);

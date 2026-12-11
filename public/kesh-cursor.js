@@ -4,7 +4,7 @@
 //           around that control; over a large clickable area it only grows a little
 //   text    a thin bar over text fields
 //   press   it tightens
-// One fixed element, one style write per frame. Colour: --kc-accent on <html>.
+// One fixed element, one style write per frame. It inverts whatever is under it, so it shows on paper and on ink alike.
 (() => {
   if (window.__keshCursor || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   window.__keshCursor = true;
@@ -16,17 +16,17 @@
   const style = document.createElement('style');
   style.textContent = `
 html.kc-on, html.kc-on * { cursor: none !important; }
-.kc { --c: var(--kc-accent, #8a8a85); position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; box-sizing: border-box;
+.kc { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; box-sizing: border-box;
   width: ${DOT}px; height: ${DOT}px; border-radius: 999px; opacity: 0; will-change: transform, width, height;
-  background: color-mix(in srgb, var(--c) 26%, transparent); border: 1px solid color-mix(in srgb, var(--c) 34%, transparent);
-  -webkit-backdrop-filter: blur(1.5px) saturate(1.2); backdrop-filter: blur(1.5px) saturate(1.2);
+  /* White in difference mode: dark on paper, light on ink, so it reads on every surface. */
+  mix-blend-mode: difference; background: rgba(255,255,255,.92); border: 1px solid transparent;
   transition: opacity .15s, width .18s cubic-bezier(.2,.9,.3,1), height .18s cubic-bezier(.2,.9,.3,1), border-radius .18s, background-color .18s, border-color .18s; }
 .kc.is-on { opacity: 1; }
 .kc.is-snap { transition: opacity .15s, transform .16s cubic-bezier(.2,.9,.3,1), width .18s cubic-bezier(.2,.9,.3,1), height .18s cubic-bezier(.2,.9,.3,1), border-radius .18s, background-color .18s, border-color .18s;
-  background: color-mix(in srgb, var(--c) 10%, transparent); border-color: color-mix(in srgb, var(--c) 22%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.kc.is-big { background: color-mix(in srgb, var(--c) 14%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.kc.is-text { border-radius: 2px; background: color-mix(in srgb, var(--c) 70%, transparent); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.kc.is-down { background: color-mix(in srgb, var(--c) 30%, transparent); }
+  background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.55); }
+.kc.is-big { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.6); }
+.kc.is-text { border-radius: 0; background: rgba(255,255,255,.92); border-color: transparent; }
+.kc.is-down { background: rgba(255,255,255,.4); }
 .kc.is-busy { animation: kc-busy 1s ease-in-out infinite; }
 @keyframes kc-busy { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .kc, .kc.is-snap { transition: opacity .15s; } .kc.is-busy { animation: none; } }
