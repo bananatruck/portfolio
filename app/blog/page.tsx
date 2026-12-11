@@ -64,7 +64,7 @@ export default function BlogIndexPage() {
                                         <div className="min-w-0">
                                             <h2 className="flex items-start gap-2 font-display font-bold text-lg sm:text-xl uppercase tracking-wide leading-tight mb-1.5 group-hover:underline decoration-2 underline-offset-4">
                                                 <span className="min-w-0">{post.title}</span>
-                                                <Arrow className="w-4 h-4 mt-1 shrink-0 text-foreground/40 group-hover:opacity-70 transition-colors" />
+                                                <Arrow className="w-4 h-4 mt-1 shrink-0 text-foreground/40 group-hover:underline transition-colors" />
                                             </h2>
                                             <p className="font-read text-sm leading-relaxed text-foreground/80 mb-3">{post.summary}</p>
                                             <div className="flex flex-wrap items-center gap-2">

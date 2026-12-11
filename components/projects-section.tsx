@@ -126,7 +126,7 @@ export function ProjectsSection() {
                                         key={p.slug}
                                         type="button"
                                         onClick={() => setSelectedProject(p)}
-                                        className="flex items-center gap-2 min-w-0 text-left hover:opacity-70"
+                                        className="flex items-center gap-2 min-w-0 text-left hover:underline"
                                     >
                                         {p.status ? <StatusDot status={p.status} /> : <span className="w-2" />}
                                         <span className="font-bold truncate">{p.slug}</span>
@@ -246,7 +246,7 @@ export function ProjectsSection() {
                             <div className="text-foreground/90">G.A.T.E.S.: every reported metric traced to a hashed execution run.</div>
                             <div className="text-[11px] text-foreground/70">PAPER: coming soon, pending peer review.</div>
                             <div className="text-[10px] font-bold pt-1">
-                                <a href="/research" className="text-current underline underline-offset-2 hover:opacity-70">
+                                <a href="/research" className="text-current underline underline-offset-2 hover:underline">
                                     Open /research ↗
                                 </a>
                             </div>

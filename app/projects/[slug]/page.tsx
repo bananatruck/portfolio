@@ -3,12 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { OnThisPage } from "@/components/site/section-nav";
 import { SystemDiagram } from "@/components/site/system-diagram";
 import { StatusMark, awardLine } from "@/components/site/work-card";
 import { diagrams } from "@/lib/diagrams";
 import { getProject, isInternalLink, projects } from "@/lib/projects";
-import { stories } from "@/lib/stories";
+import { entries, type EntryBlock } from "@/lib/stories";
 import { DemoPanel } from "./demo-panel";
 
 type Params = { params: { slug: string } };
@@ -33,8 +32,7 @@ export function generateMetadata({ params }: Params): Metadata {
     };
 }
 
-const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const heading = "mb-5 border-b border-foreground pb-2 font-mono text-xs font-bold";
+const prose = "max-w-[64ch] font-read text-[1.05rem] leading-[1.75] text-foreground/85";
 const metaLabel = "font-mono text-[11px] text-foreground/55";
 
 export default function ProjectPage({ params }: Params) {
@@ -53,14 +51,10 @@ export default function ProjectPage({ params }: Params) {
     if (project.eventUrl) links.push({ href: project.eventUrl, label: "Event page" });
 
     const diagram = diagrams[project.slug];
-    const story = stories[project.slug];
-    const sections = [{ id: "overview", title: "Overview", body: project.description }, ...project.sections.map((s) => ({ id: anchor(s.title), ...s }))];
-    const toc = [
-        { id: "overview", label: "Overview" },
-        ...(diagram ? [{ id: "system-design", label: "System design" }] : []),
-        ...sections.slice(1).map((s) => ({ id: s.id, label: s.title })),
-        ...(story ? [{ id: "story", label: "The story" }] : []),
-    ];
+    // A written entry if the project has one; otherwise its description and notes as plain paragraphs.
+    const written = entries[project.slug];
+    const fallback: EntryBlock[] = [project.description, ...(diagram ? (["diagram"] as EntryBlock[]) : []), ...project.sections.map((sec) => sec.body)];
+    const blocks = written ?? fallback;
     const team = project.team ? (project.team.startsWith("with ") ? project.team.replace(/^with /, "Me, ") : project.team[0].toUpperCase() + project.team.slice(1)) : "Me";
 
     return (
@@ -116,82 +110,39 @@ export default function ProjectPage({ params }: Params) {
                 </dl>
             </header>
 
-            <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-x-16 lg:grid-cols-[minmax(0,46rem)_11rem] lg:justify-between">
-                <div>
-                    <p className="font-display text-[1.6rem] font-medium leading-[1.2] tracking-tight sm:text-[1.9rem]">{project.tagline}</p>
+            <div className="mt-12 max-w-[46rem]">
+                <p className="font-display text-[1.6rem] font-normal leading-[1.2] tracking-tight sm:text-[1.9rem]">{project.tagline}</p>
 
-                    {(project.image || project.demo) && (
-                        <div className="mt-10">
-                            <DemoPanel project={project} />
-                        </div>
-                    )}
-
-                    <div className="mt-14 space-y-14">
-                        {sections.map((section, i) => (
-                            <div key={section.id} className="space-y-14">
-                                <section id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24">
-                                    <h2 id={`${section.id}-title`} className={heading}>{section.title.toLowerCase()}</h2>
-                                    <p className="max-w-[66ch] font-read text-[1.02rem] leading-[1.75] text-foreground/85">{section.body}</p>
-                                </section>
-
-                                {i === 0 && diagram && (
-                                    <section id="system-design" aria-labelledby="system-design-title" className="scroll-mt-24">
-                                        <h2 id="system-design-title" className={heading}>system design</h2>
-                                        <SystemDiagram diagram={diagram} />
-                                    </section>
-                                )}
-                            </div>
-                        ))}
-
-                        {story && (
-                            <section id="story" aria-labelledby="story-title" className="scroll-mt-24">
-                                <h2 id="story-title" className={heading}>the story</h2>
-                                <div className="space-y-12">
-                                    {story.map((beat) => (
-                                        <div key={beat.title} className={beat.image?.pixel ? "grid items-start gap-x-8 gap-y-5 sm:grid-cols-[minmax(0,1fr)_13rem]" : "space-y-5"}>
-                                            <div>
-                                                <h3 className="font-display text-xl font-bold leading-snug">{beat.title}</h3>
-                                                <p className="mt-2 max-w-[62ch] font-read text-[1.02rem] leading-[1.75] text-foreground/85">{beat.body}</p>
-                                            </div>
-                                            {beat.image && (
-                                                <figure>
-                                                    <Image
-                                                        src={beat.image.src}
-                                                        alt={beat.image.alt}
-                                                        width={beat.image.width}
-                                                        height={beat.image.height}
-                                                        unoptimized={beat.image.pixel}
-                                                        sizes={beat.image.pixel ? "13rem" : "(min-width: 1024px) 46rem, 100vw"}
-                                                        className={`h-auto w-full border border-foreground ${beat.image.pixel ? "pixelated" : ""}`}
-                                                    />
-                                                    <figcaption className="mt-2 font-mono text-[11px] leading-snug text-foreground/55">{beat.image.caption}</figcaption>
-                                                </figure>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            </section>
-                        )}
+                {(project.image || project.demo) && (
+                    <div className="mt-10">
+                        <DemoPanel project={project} />
                     </div>
+                )}
 
-                    <nav aria-label="More projects" className="mt-16 grid grid-cols-3 items-end border-t border-foreground pt-6 font-mono text-xs">
-                        <Link href={`/projects/${prev.slug}`} className="group justify-self-start">
-                            <span className="flex items-center gap-1 text-foreground/50"><ArrowLeft aria-hidden className="h-3 w-3" /> previous</span>
-                            <span className="mt-1 block font-display text-lg font-bold leading-tight group-hover:underline underline-offset-4">{prev.title}</span>
-                        </Link>
-                        <Link href="/projects" className="justify-self-center pb-1 font-bold hover:underline underline-offset-4">All projects</Link>
-                        <Link href={`/projects/${next.slug}`} className="group justify-self-end text-right">
-                            <span className="flex items-center justify-end gap-1 text-foreground/50">next <ArrowRight aria-hidden className="h-3 w-3" /></span>
-                            <span className="mt-1 block font-display text-lg font-bold leading-tight group-hover:underline underline-offset-4">{next.title}</span>
-                        </Link>
-                    </nav>
+                <div className="mt-12 space-y-7">
+                    {blocks.map((block, i) => {
+                        if (block === "diagram") return diagram ? <div key="diagram" className="py-3"><SystemDiagram diagram={diagram} /></div> : null;
+                        if (typeof block === "string") return <p key={i} className={prose}>{block}</p>;
+                        return (
+                            <figure key={block.src} className={`py-3 ${block.height > block.width ? "max-w-[24rem]" : ""}`}>
+                                <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(min-width: 1024px) 46rem, 100vw" className="h-auto w-full border border-foreground" />
+                                {block.caption && <figcaption className="mt-2 font-mono text-[11px] text-foreground/55">{block.caption}</figcaption>}
+                            </figure>
+                        );
+                    })}
                 </div>
 
-                <aside className="hidden lg:block">
-                    <div className="sticky top-28">
-                        <OnThisPage items={toc} />
-                    </div>
-                </aside>
+                <nav aria-label="More projects" className="mt-16 grid grid-cols-3 items-end border-t border-foreground pt-6 font-mono text-xs">
+                    <Link href={`/projects/${prev.slug}`} className="group justify-self-start">
+                        <span className="flex items-center gap-1 text-foreground/50"><ArrowLeft aria-hidden className="h-3 w-3" /> previous</span>
+                        <span className="mt-1 block font-display text-lg font-bold leading-tight group-hover:underline underline-offset-4">{prev.title}</span>
+                    </Link>
+                    <Link href="/projects" className="justify-self-center pb-1 font-bold hover:underline underline-offset-4">All projects</Link>
+                    <Link href={`/projects/${next.slug}`} className="group justify-self-end text-right">
+                        <span className="flex items-center justify-end gap-1 text-foreground/50">next <ArrowRight aria-hidden className="h-3 w-3" /></span>
+                        <span className="mt-1 block font-display text-lg font-bold leading-tight group-hover:underline underline-offset-4">{next.title}</span>
+                    </Link>
+                </nav>
             </div>
         </article>
     );

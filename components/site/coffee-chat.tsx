@@ -94,7 +94,7 @@ export function CoffeeChat({ align = "left", className = "" }: { align?: "left" 
                                     aria-pressed={on}
                                     aria-label={d.label}
                                     onClick={() => { setDayKey(d.key); setSlot(null); }}
-                                    className={`h-8 border font-bold transition-colors ${on ? "border-foreground bg-foreground text-background" : "border-foreground/40 hover:border-foreground hover:bg-foreground/10"}`}
+                                    className={`h-8 border font-bold transition-colors ${on ? "border-foreground bg-foreground text-background" : "border-foreground/40 hover:border-foreground hover:bg-foreground hover:text-background"}`}
                                 >
                                     {d.day}
                                 </button>
@@ -116,7 +116,7 @@ export function CoffeeChat({ align = "left", className = "" }: { align?: "left" 
                                         type="button"
                                         aria-pressed={s === slot}
                                         onClick={() => setSlot(s)}
-                                        className={`border py-2 font-mono text-xs font-bold transition-colors ${s === slot ? "border-foreground bg-foreground text-background" : "border-foreground/40 hover:border-foreground hover:bg-foreground/10"}`}
+                                        className={`border py-2 font-mono text-xs font-bold transition-colors ${s === slot ? "border-foreground bg-foreground text-background" : "border-foreground/40 hover:border-foreground hover:bg-foreground hover:text-background"}`}
                                     >
                                         {formatSlot(s)}
                                     </button>

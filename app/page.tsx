@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Decode } from "@/components/site/decode";
 import { ElsewhereGate } from "@/components/site/elsewhere-gate";
+import { PixelPortrait } from "@/components/site/pixel-portrait";
 import { SectionHeading } from "@/components/site/entry-list";
 import { Rail } from "@/components/site/rail";
 import { SystemDiagram } from "@/components/site/system-diagram";
@@ -36,26 +35,14 @@ export default function Home() {
                         <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pb-16 lg:pt-12">
                             <SectionHeading id="about-title" title="About" path="~/about" />
 
-                            <div className="grid gap-x-9 gap-y-6 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
-                                <figure className="w-[9.5rem] self-start border border-foreground shadow-[4px_4px_0px_0px_hsl(var(--foreground))]">
-                                    <figcaption className="flex items-center justify-between bg-foreground px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-background">
-                                        <span>kesh.png</span>
-                                        <span aria-hidden>96 x 128</span>
-                                    </figcaption>
-                                    <Image
-                                        src="/images/kesh-portrait.png"
-                                        alt="Pixel portrait of Keshav Jindal"
-                                        width={96}
-                                        height={128}
-                                        priority
-                                        unoptimized
-                                        className="pixelated block h-auto w-full"
-                                    />
-                                </figure>
+                            <div className="grid gap-x-10 gap-y-7 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+                                <div className="max-w-[16rem] self-start border border-foreground">
+                                    <PixelPortrait src="/images/kesh-portrait.png" width={96} height={128} alt="Pixel portrait of Keshav Jindal" />
+                                </div>
 
                                 <div>
-                                    <p className="max-w-[34ch] font-display text-[1.35rem] font-normal leading-[1.25] tracking-tight sm:text-[1.6rem]">
-                                        <Decode text={identity.statement} />
+                                    <p className="max-w-[30ch] font-display text-[1.45rem] font-normal leading-[1.22] tracking-tight sm:text-[1.8rem]">
+                                        {identity.statement}
                                     </p>
                                     <p className="mt-4 flex items-center gap-2.5 font-mono text-xs text-foreground/65">
                                         <span aria-hidden className="h-2 w-2 shrink-0 bg-foreground motion-safe:animate-[k-blink_1.2s_steps(1)_infinite]" />

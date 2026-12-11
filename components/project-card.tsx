@@ -88,7 +88,7 @@ function Footer({ project }: { project: Project }) {
                     </>
                 )}
             </span>
-            <span className="flex items-center gap-1 text-foreground/70 group-hover:opacity-70 transition-colors">
+            <span className="flex items-center gap-1 text-foreground/70 group-hover:underline transition-colors">
                 <Info className="w-3.5 h-3.5" /> info
             </span>
         </div>

@@ -81,7 +81,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                                     ref={closeRef}
                                     onClick={onClose}
                                     aria-label="Close project details"
-                                    className="p-1 shrink-0 hover:bg-background/20 transition-colors text-background hover:opacity-70"
+                                    className="p-1 shrink-0 hover:bg-background/20 transition-colors text-background hover:underline"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>

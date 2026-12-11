@@ -35,7 +35,7 @@ export function ResearchToc({ items }: { items: [string, string][] }) {
                         key={id}
                         href={`#${id}`}
                         aria-current={active === id ? "location" : undefined}
-                        className={`flex items-center transition-colors ${active === id ? "text-foreground" : "text-foreground/50 hover:opacity-70"}`}
+                        className={`flex items-center transition-colors ${active === id ? "text-foreground" : "text-foreground/50 hover:underline"}`}
                     >
                         <span className={`mr-1.5 transition-transform ${active === id ? "text-current translate-x-0.5" : "text-current"}`}>❯</span>
                         {text}

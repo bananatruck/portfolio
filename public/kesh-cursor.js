@@ -1,6 +1,6 @@
 // KESH cursor: a small glass dot, in the manner of the iPadOS pointer.
 //   idle    a translucent dot that follows the pointer
-//   hover   over a control it lets go of the pointer and becomes a soft highlight
+//   hover   over a control it lets go of the pointer and becomes a square-cornered highlight
 //           around that control; over a large clickable area it only grows a little
 //   text    a thin bar over text fields
 //   press   it tightens
@@ -50,7 +50,7 @@ html.kc-on, html.kc-on * { cursor: none !important; }
       if (r.width && r.width <= MAX_W && r.height <= MAX_H) {
         // Let go of the pointer and wrap the control, leaning a little toward where the pointer is.
         snap = true;
-        w = r.width + 14; h = r.height + 10; radius = Math.min(10, h / 2);
+        w = r.width + 12; h = r.height + 8; radius = 0;
         cx = r.left + r.width / 2 + (x - (r.left + r.width / 2)) * 0.1;
         cy = r.top + r.height / 2 + (y - (r.top + r.height / 2)) * 0.1;
       } else { big = true; w = h = BIG; }

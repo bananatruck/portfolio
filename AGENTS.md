@@ -1,0 +1,35 @@
+# Rules for this repository
+
+## Project entries
+
+These rules cover every project on the site: the data in `lib/projects.ts`, the written entries in `lib/stories.ts`, and the pages under `/projects`.
+
+### Order
+- Projects are listed by how impressive and how complex they are, most first. The order of the array in `lib/projects.ts` is the order on the site.
+- A new project goes where it ranks, not at the end.
+- The home page shows only the six marked `featured`.
+
+### Writing
+- Write an entry as natural prose in short paragraphs. No section headings such as "The problem" or "How it works". It should not read like a hackathon submission form.
+- Keep it minimal. One idea per paragraph, two or three sentences. If a paragraph explains what the reader can already see in the demo, the diagram or a photo, cut it.
+- A photo or screenshot marks the start of a new point. Put it right after the paragraph it belongs to.
+- Tell the story of building it where there is one: why it exists, what happened, what shipped, how it ended.
+- First person, plain words, specific facts. Every number comes from the project's README or from Kesh.
+- No em dashes or en dashes. Do not name teammates; say "a team of three".
+
+### Images
+- Use photos and screenshots as they are, in colour. Do not pixelate or dither them unless Kesh asks for it for that image.
+- The pixel portrait on the home page is the one deliberate exception.
+
+### Diagrams
+- A project with a real system design gets one interactive diagram in `lib/diagrams.ts`, placed in the entry with the `"diagram"` marker.
+
+## Site design
+- Paper and ink only: no colour accent. Elsewhere is the one section that breaks the rules on purpose.
+- Sharp corners everywhere, including the cursor highlight.
+- Hover states: text links underline, bordered controls fill with ink. Nothing else.
+- Light theme by default; the dark theme is matte black.
+- Motion only answers the visitor: no loading screen, no text animation on load.
+
+## Commits
+- Plain imperative subject lines. No co-author lines and no mention of any AI tool in commits or files.

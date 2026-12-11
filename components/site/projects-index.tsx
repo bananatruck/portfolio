@@ -26,7 +26,7 @@ export function ProjectsIndex() {
                             type="button"
                             aria-pressed={on}
                             onClick={() => setFilter(chip.value)}
-                            className={`inline-flex items-center gap-2 border px-3 py-1.5 transition-colors ${on ? "border-foreground bg-foreground text-background" : "border-foreground/40 text-foreground/75 hover:border-foreground hover:text-foreground"}`}
+                            className={`inline-flex items-center gap-2 border px-3 py-1.5 transition-colors ${on ? "border-foreground bg-foreground text-background" : "border-foreground/40 text-foreground/75 hover:border-foreground hover:bg-foreground hover:text-background"}`}
                         >
                             {chip.label}
                             <span className={on ? "opacity-70" : "opacity-50"}>{chip.count}</span>

@@ -23,7 +23,7 @@ function renderInline(text: string): ReactNode[] {
                     key={i}
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="underline decoration-2 underline-offset-4 decoration-foreground hover:opacity-70 dark:hover:opacity-70"
+                    className="underline decoration-2 underline-offset-4 decoration-foreground hover:underline dark:hover:underline"
                 >
                     {label}
                 </a>

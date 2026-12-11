@@ -192,7 +192,7 @@ export function Hero() {
                             <Link
                                 href="https://www.linkedin.com/in/keshavjindal04/"
                                 target="_blank"
-                                className="inline-flex items-center justify-between px-1.5 py-0.5 bg-background text-foreground text-[9px] font-bold uppercase border border-foreground hover:border-foreground hover:opacity-70 transition-colors"
+                                className="inline-flex items-center justify-between px-1.5 py-0.5 bg-background text-foreground text-[9px] font-bold uppercase border border-foreground hover:border-foreground hover:underline transition-colors"
                             >
                                 <Linkedin className="w-2.5 h-2.5" />
                                 <span>LinkedIn</span>
@@ -225,7 +225,7 @@ export function Hero() {
                     <Link
                         href="https://www.linkedin.com/in/keshavjindal04/"
                         target="_blank"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-wider border border-foreground shadow-[2px_2px_0px_0px_hsl(var(--foreground))] hover:border-foreground hover:opacity-70 transition-all"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-wider border border-foreground shadow-[2px_2px_0px_0px_hsl(var(--foreground))] hover:border-foreground hover:underline transition-all"
                     >
                         <Linkedin className="w-3.5 h-3.5" />
                         <span>LinkedIn</span>
