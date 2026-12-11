@@ -114,7 +114,6 @@ export const projects: Project[] = [
         category: "Research",
         status: "In progress",
         tags: ["Python", "Research", "AI Agents", "LaTeX", "Validation"],
-        github: "https://github.com/bananatruck/gates",
         demo: "/research",
         demoLabel: "Read the research",
         image: "/project-previews/gates.webp",

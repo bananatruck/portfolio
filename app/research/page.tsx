@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Github, FileText, ExternalLink, Terminal } from "lucide-react";
+import { ArrowLeft, FileText, Terminal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CausalChain, GateCheck, GatePipeline, ResearchToc, TruncationDemo, type Gate } from "@/components/research-demos";
 
@@ -121,17 +121,14 @@ export default function ResearchPage() {
                         <p className="font-read text-sm sm:text-base leading-relaxed opacity-90">
                             The paper is under review. This page is the interim home for it, and the
                             link will land here the moment it clears. Until then, the system it
-                            describes is public and readable in full.
+                            describes is written up in full on its project page.
                         </p>
                         <a
-                            href="https://github.com/bananatruck/gates"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="/projects/gates"
                             className="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-widest border border-background hover:bg-background hover:text-foreground hover:border-foreground transition-colors"
                         >
-                            <Github className="w-3.5 h-3.5" />
-                            github.com/bananatruck/gates
-                            <ExternalLink className="w-3 h-3" />
+                            <Terminal className="w-3.5 h-3.5" />
+                            bananatruck.site/projects/gates
                         </a>
                     </div>
 
@@ -245,16 +242,14 @@ export default function ResearchPage() {
                     {/* Footer links */}
                     <div className="grid gap-3 sm:grid-cols-2">
                         <a
-                            href="https://github.com/bananatruck/gates"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="/projects/gates"
                             className="group manga-panel p-5"
                         >
                             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-foreground/50 mb-1.5">
-                                Source
+                                System design
                             </p>
                             <p className="font-display font-black uppercase tracking-wide text-lg leading-none flex items-center gap-2 group-hover:underline decoration-2 underline-offset-4">
-                                <Github className="w-4 h-4" /> G.A.T.E.S. repo
+                                <Terminal className="w-4 h-4" /> G.A.T.E.S. project page
                             </p>
                         </a>
 
