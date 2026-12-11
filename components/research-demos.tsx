@@ -110,9 +110,9 @@ export function TruncationDemo() {
 
 /* ---------- The literal check on record_result ---------- */
 const PRESETS: [string, string][] = [
-    ["computed variable", 'record_result("exp1.K2.test_acc", test_acc, unit="ratio")'],
-    ["typed number", 'record_result("exp1.K2.test_acc", 0.93, unit="ratio")'],
-    ["folded constant", 'record_result("exp1.K2.test_acc", 0.9 + 0.03, unit="ratio")'],
+    ["computed", 'record_result("exp1.K2.test_acc", test_acc, unit="ratio")'],
+    ["typed", 'record_result("exp1.K2.test_acc", 0.93, unit="ratio")'],
+    ["folded", 'record_result("exp1.K2.test_acc", 0.9 + 0.03, unit="ratio")'],
 ];
 
 // Splits a call's arguments on top-level commas, ignoring commas inside brackets and strings.

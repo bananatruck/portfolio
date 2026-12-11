@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, FileText, Terminal } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { CausalChain, GateCheck, ResearchToc, TruncationDemo } from "@/components/research-demos";
 import { SystemDiagram } from "@/components/site/system-diagram";
 import { diagrams } from "@/lib/diagrams";
@@ -32,12 +31,9 @@ const panel = "border border-foreground bg-background shadow-[3px_3px_0px_0px_hs
 
 function SectionHead({ title, tag }: { title: string; tag: string }) {
     return (
-        <div className="flex items-center justify-between mb-6 border-b-2 border-foreground pb-2">
-            <h2 className="text-2xl font-black font-display uppercase tracking-widest">
-                <span className="text-current mr-2">❯</span>
-                {title}
-            </h2>
-            <span className="font-mono text-xs font-bold text-foreground/60">--{tag}</span>
+        <div className="mb-6 flex items-end justify-between gap-4 border-b border-foreground pb-3">
+            <h2 className="font-display text-2xl font-bold uppercase leading-none tracking-tight sm:text-3xl">{title}</h2>
+            <span aria-hidden className="font-mono text-xs text-foreground/50">--{tag}</span>
         </div>
     );
 }
@@ -45,26 +41,22 @@ function SectionHead({ title, tag }: { title: string; tag: string }) {
 export default function ResearchPage() {
     return (
         <article className="relative pt-24 pb-20 sm:pt-28 bg-background text-foreground">
-            {/* The same dot grid as the home page sections */}
-            <div aria-hidden className="absolute inset-0 opacity-10 pointer-events-none dark:hidden" style={{ backgroundImage: "radial-gradient(#000 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
-            <div aria-hidden className="absolute inset-0 opacity-10 pointer-events-none hidden dark:block" style={{ backgroundImage: "radial-gradient(#f5f5f0 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
 
-            <div className="relative max-w-6xl mx-auto px-4 sm:px-8 lg:grid lg:grid-cols-[170px_minmax(0,1fr)] lg:gap-14">
+            <div className="relative mx-auto max-w-[70rem] px-5 sm:px-8 lg:grid lg:grid-cols-[170px_minmax(0,1fr)] lg:gap-14">
                 <ResearchToc items={SECTIONS} />
                 <div className="min-w-0 max-w-3xl">
                     <Link
                         href="/#projects"
-                        className="inline-flex items-center gap-2 mb-8 font-mono text-xs font-bold uppercase tracking-widest hover:underline decoration-2 underline-offset-4"
+                        className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs font-bold hover:underline underline-offset-4"
                     >
-                        <ArrowLeft className="w-3.5 h-3.5" /> Back
+                        <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> back
                     </Link>
 
                     {/* Header, in the same voice as the home page sections */}
                     <header className="mb-10">
-                        <Badge variant="default" className="mb-3 bg-foreground text-background hover:bg-foreground border-foreground font-mono uppercase">
-                            <span className="mr-2">●</span>
+                        <p className="mb-4 w-fit bg-foreground px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-background">
                             Research · currently active
-                        </Badge>
+                        </p>
                         <p className="mb-2 font-mono text-xs text-foreground/50">~/research</p>
                         <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                             <span className="border-b-3 border-foreground">Autonomous Research Agents</span>
@@ -93,7 +85,7 @@ export default function ResearchPage() {
                         <p className="font-mono text-[11px] font-bold uppercase tracking-widest opacity-70 mb-3">
                             <span className="text-current">❯</span> cat publication.status
                         </p>
-                        <p className="font-display text-xl sm:text-2xl font-black uppercase tracking-wide leading-tight mb-3">
+                        <p className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide leading-tight mb-3">
                             Coming soon, pending peer review
                         </p>
                         <p className="font-read text-sm sm:text-base leading-relaxed opacity-90">
@@ -103,10 +95,11 @@ export default function ResearchPage() {
                         </p>
                         <a
                             href="/projects/gates"
+                            aria-label="Project: the G.A.T.E.S. project page"
                             className="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-widest border border-background hover:bg-foreground hover:text-background transition-colors"
                         >
                             <Terminal className="w-3.5 h-3.5" />
-                            bananatruck.site/projects/gates
+                            project
                         </a>
                     </div>
 
@@ -157,7 +150,7 @@ export default function ResearchPage() {
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
                             {STATS.map((stat) => (
                                 <div key={stat.label} className={`${panel} p-4`}>
-                                    <p className="font-display text-2xl sm:text-3xl font-black tracking-tighter leading-none mb-1.5">
+                                    <p className="font-display text-2xl sm:text-3xl font-bold tracking-tighter leading-none mb-1.5">
                                         {stat.value}
                                     </p>
                                     <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide leading-snug text-foreground/60">
@@ -226,8 +219,8 @@ export default function ResearchPage() {
                             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-foreground/50 mb-1.5">
                                 System design
                             </p>
-                            <p className="font-display font-black uppercase tracking-wide text-lg leading-none flex items-center gap-2 group-hover:underline decoration-2 underline-offset-4">
-                                <Terminal className="w-4 h-4" /> G.A.T.E.S. project page
+                            <p className="font-display font-bold uppercase tracking-wide text-lg leading-none flex items-center gap-2 group-hover:underline decoration-2 underline-offset-4">
+                                <Terminal className="w-4 h-4" /> G.A.T.E.S.
                             </p>
                         </a>
 
@@ -235,7 +228,7 @@ export default function ResearchPage() {
                             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-foreground/50 mb-1.5">
                                 Paper
                             </p>
-                            <p className="font-display font-black uppercase tracking-wide text-lg leading-none flex items-center gap-2 text-foreground/50">
+                            <p className="font-display font-bold uppercase tracking-wide text-lg leading-none flex items-center gap-2 text-foreground/50">
                                 <FileText className="w-4 h-4" /> Pending review
                             </p>
                         </div>

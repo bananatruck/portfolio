@@ -15,19 +15,18 @@ export default function BlogIndexPage() {
 
     return (
         <section className="pt-24 pb-20 sm:pt-28 bg-background text-foreground">
-            <div className="max-w-3xl mx-auto px-4 sm:px-6">
+            <div className="mx-auto max-w-[70rem] px-5 sm:px-8 [&>*]:max-w-3xl">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-2 mb-8 font-mono text-xs font-bold uppercase tracking-widest hover:underline decoration-2 underline-offset-4"
+                    className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs font-bold hover:underline underline-offset-4"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" /> Home
+                    <ArrowLeft className="w-3.5 h-3.5" /> home
                 </Link>
 
                 <TerminalWindow title="~/blog" className="mb-10 [&>div:last-child]:p-5 sm:[&>div:last-child]:p-6">
                     <p className="text-xs text-foreground/60 mb-3">
                         <span className="text-current font-bold">kesh@site</span>:<span className="font-bold">~/blog</span>$ ls -t
                     </p>
-                    <p className="mb-2 font-mono text-xs text-foreground/50">~/blog</p>
                     <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                         Notes
                     </h1>

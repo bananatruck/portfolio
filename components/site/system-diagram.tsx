@@ -7,11 +7,11 @@ const CELL_W = 196, CELL_H = 108, NODE_W = 164, NODE_H = 62, PAD = 14;
 /** Room above the first row for a group's label. */
 const GROUP_TOP = 22, GROUP_X = 10, GROUP_BOTTOM = 10;
 
-type Walk = { id: string; label: string; steps: DiagramStep[]; edges?: DiagramEdge[]; absent?: string[] };
+type Walk = { id: string; label: string; button?: string; steps: DiagramStep[]; edges?: DiagramEdge[]; absent?: string[] };
 
 /** The main walk and any alternate scenarios, as one list of choices. */
 function walksOf(d: Diagram): Walk[] {
-    const main: Walk[] = d.steps.length ? [{ id: "main", label: d.walkLabel ?? "Walk through it", steps: d.steps }] : [];
+    const main: Walk[] = d.steps.length ? [{ id: "main", label: d.walkLabel ?? "Walk through it", button: d.walkButton ?? "walk", steps: d.steps }] : [];
     return [...main, ...(d.paths ?? []).filter((p: DiagramPath) => p.steps.length)];
 }
 
@@ -39,7 +39,7 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
     }
     const d = levels[levels.length - 1];
 
-    // Starting a walk swaps the buttons, so hand focus to "Next step" rather than lose it.
+    // Starting a walk swaps the buttons, so hand focus to "next" rather than lose it.
     useEffect(() => {
         if (started.current && walk) nextButton.current?.focus();
         started.current = false;
@@ -360,15 +360,15 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                     {node?.inner && (
-                        <button type="button" className={`${control} bg-foreground text-background hover:bg-background hover:text-foreground`} onClick={() => open(node.id)}>
-                            Look inside {node.label}
+                        <button type="button" className={`${control} bg-foreground text-background hover:bg-background hover:text-foreground`} onClick={() => open(node.id)} aria-label={`Look inside ${node.label}`}>
+                            inside
                         </button>
                     )}
                     {active ? (
                         <>
-                            <button type="button" className={control} onClick={() => go(step - 1)} disabled={step === 0}>Back</button>
-                            <button ref={nextButton} type="button" className={control} onClick={() => go(step + 1)} disabled={step === active.steps.length - 1}>Next step</button>
-                            <button type="button" className={`${control} border-transparent underline underline-offset-4`} onClick={() => setWalk(null)}>Show everything</button>
+                            <button type="button" className={control} onClick={() => go(step - 1)} disabled={step === 0} aria-label="Back one step">back</button>
+                            <button ref={nextButton} type="button" className={control} onClick={() => go(step + 1)} disabled={step === active.steps.length - 1} aria-label="Next step">next</button>
+                            <button type="button" className={`${control} border-transparent underline underline-offset-4`} onClick={() => setWalk(null)} aria-label="Exit the walk and show everything">exit</button>
                         </>
                     ) : (
                         walks.map((w, i) => (
@@ -377,14 +377,15 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
                                 type="button"
                                 className={i === 0 && !node?.inner ? `${control} bg-foreground text-background hover:bg-background hover:text-foreground` : control}
                                 onClick={() => startWalk(w.id)}
+                                aria-label={w.button ? `${w.button}: ${w.label}` : undefined}
                             >
-                                {w.label}
+                                {w.button ?? w.label}
                             </button>
                         ))
                     )}
                     {levels.length > 1 && !active && (
-                        <button type="button" className={`${control} border-transparent underline underline-offset-4`} onClick={() => climb(levels.length - 2)}>
-                            Back to {levels[levels.length - 2].title ?? "overview"}
+                        <button type="button" className={`${control} border-transparent underline underline-offset-4`} onClick={() => climb(levels.length - 2)} aria-label={`Up: back to ${levels[levels.length - 2].title ?? "overview"}`}>
+                            up
                         </button>
                     )}
                 </div>

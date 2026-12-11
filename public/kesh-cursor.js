@@ -44,7 +44,7 @@ html.kc-on, html.kc-on * { cursor: none !important; }
   const paint = () => {
     frame = 0;
     let w = DOT, h = DOT, cx = x, cy = y, radius = 999, snap = false, big = false;
-    if (text) { w = 2; h = 22; radius = 2; }
+    if (text) { w = 2; h = 22; radius = 0; }
     else if (target && target.isConnected) {
       const r = target.getBoundingClientRect();
       if (r.width && r.width <= MAX_W && r.height <= MAX_H) {

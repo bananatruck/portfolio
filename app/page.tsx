@@ -14,8 +14,8 @@ import { projects } from "@/lib/projects";
 const SECTIONS = [
     { id: "about", label: "About" },
     { id: "projects", label: "Projects" },
-    { id: "blog", label: "Blog" },
     { id: "research", label: "Research" },
+    { id: "blog", label: "Blog" },
 ];
 
 const more = "inline-flex items-center gap-1.5 font-mono text-xs font-bold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground";
@@ -49,9 +49,9 @@ export default function Home() {
                                         {identity.availability}
                                     </p>
                                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                        <Link href="/story" className="paper-button">Read my story</Link>
-                                        <Link href="/projects" className={more}>
-                                            All {projects.length} projects <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                                        <Link href="/story" aria-label="Devlog: read my story" className="paper-button">devlog</Link>
+                                        <Link href="/projects" aria-label={`All ${projects.length} projects`} className={more}>
+                                            projects <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                                         </Link>
                                     </div>
                                 </div>
@@ -61,7 +61,7 @@ export default function Home() {
                                 <summary className="flex cursor-pointer list-none items-baseline gap-4 font-mono text-xs [&::-webkit-details-marker]:hidden">
                                     <span className="font-bold">skills</span>
                                     <span className="min-w-0 flex-1 truncate text-foreground/60 group-open:invisible">{headline}</span>
-                                    <span className="shrink-0 underline underline-offset-4 group-open:hidden">show all</span>
+                                    <span className="shrink-0 underline underline-offset-4 group-open:hidden">show</span>
                                     <span className="hidden shrink-0 underline underline-offset-4 group-open:inline">hide</span>
                                 </summary>
                                 <dl className="mt-5 grid gap-x-10 gap-y-4 pb-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,7 +85,19 @@ export default function Home() {
                             </div>
 
                             <div className="mt-14 flex justify-center">
-                                <Link href="/projects" className="paper-button">See all {projects.length} projects</Link>
+                                <Link href="/projects" aria-label={`See all ${projects.length} projects`} className="paper-button">all</Link>
+                            </div>
+                        </section>
+
+                        <section id="research" aria-labelledby="research-title" className="scroll-mt-20 pb-24">
+                            <SectionHeading id="research-title" title="Research" path="~/research" />
+                            <p className="max-w-[60ch] font-display text-xl font-normal leading-snug tracking-tight sm:text-2xl">
+                                Research agents regularly report numbers their experiments never produced. G.A.T.E.S. stops a number at the door unless it traces back to a run.
+                            </p>
+                            <p className="mb-8 mt-4 font-mono text-xs text-foreground/60">Research Assistant at CSULB. Paper pending peer review.</p>
+                            <SystemDiagram diagram={diagrams.gates} />
+                            <div className="mt-8">
+                                <Link href="/research" aria-label="Writeup: read the research" className="paper-button">writeup</Link>
                             </div>
                         </section>
 
@@ -105,19 +117,7 @@ export default function Home() {
                                 ))}
                             </ul>
                             <div className="mt-6">
-                                <Link href="/blog" className={more}>All notes <ArrowRight aria-hidden className="h-3.5 w-3.5" /></Link>
-                            </div>
-                        </section>
-
-                        <section id="research" aria-labelledby="research-title" className="scroll-mt-20 pb-24">
-                            <SectionHeading id="research-title" title="Research" path="~/research" />
-                            <p className="max-w-[60ch] font-display text-xl font-normal leading-snug tracking-tight sm:text-2xl">
-                                Research agents regularly report numbers their experiments never produced. G.A.T.E.S. stops a number at the door unless it traces back to a run.
-                            </p>
-                            <p className="mb-8 mt-4 font-mono text-xs text-foreground/60">Research Assistant at CSULB. Paper pending peer review.</p>
-                            <SystemDiagram diagram={diagrams.gates} />
-                            <div className="mt-8">
-                                <Link href="/research" className="paper-button">Read the research</Link>
+                                <Link href="/blog" aria-label="All notes" className={more}>notes <ArrowRight aria-hidden className="h-3.5 w-3.5" /></Link>
                             </div>
                         </section>
                     </div>

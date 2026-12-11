@@ -67,12 +67,12 @@ export default function BlogPostPage({ params }: Params) {
 
     return (
         <article className="pt-24 pb-20 sm:pt-28 bg-background text-foreground">
-            <div className="max-w-3xl mx-auto px-4 sm:px-6">
+            <div className="mx-auto max-w-[70rem] px-5 sm:px-8 [&>*]:max-w-3xl">
                 <Link
                     href="/blog"
-                    className="inline-flex items-center gap-2 mb-8 font-mono text-xs font-bold uppercase tracking-widest hover:underline decoration-2 underline-offset-4"
+                    className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs font-bold hover:underline underline-offset-4"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" /> All notes
+                    <ArrowLeft className="w-3.5 h-3.5" /> notes
                 </Link>
 
                 <header className="border border-foreground bg-background p-5 sm:p-8 shadow-[4px_4px_0px_0px_hsl(var(--foreground))] mb-10 sm:mb-12">

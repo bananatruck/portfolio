@@ -23,7 +23,7 @@ export default function StoryPage() {
     return (
         <article className="mx-auto max-w-[70rem] px-5 pb-24 pt-24 sm:px-8 sm:pt-28">
             <Link href="/" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold hover:underline underline-offset-4">
-                <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> Home
+                <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> home
             </Link>
 
             <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-16 lg:grid-cols-[minmax(0,44rem)_11rem] lg:justify-between">
@@ -32,7 +32,7 @@ export default function StoryPage() {
                         <p className="font-mono text-xs text-foreground/50">~/story</p>
                         <h1 className="mt-2 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">My story</h1>
 
-                        <p className="mt-10 font-display text-[1.6rem] font-medium leading-[1.2] tracking-tight sm:text-[1.9rem]">{story.lead}</p>
+                        <p className="mt-10 font-display text-[1.6rem] font-normal leading-[1.2] tracking-tight sm:text-[1.9rem]">{story.lead}</p>
 
                         <div className="mt-8 space-y-5 font-read text-[1.02rem] leading-[1.75] text-foreground/85">
                             {story.paragraphs.map((p) => (
@@ -41,8 +41,8 @@ export default function StoryPage() {
                         </div>
 
                         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs font-bold">
-                            <Link href="/blog/pokemon-rom-hacks" className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">The ROM hacks that got me here</Link>
-                            <Link href="/#elsewhere" className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">The whole path, year by year</Link>
+                            <Link href="/blog/pokemon-rom-hacks" aria-label="Origins: the ROM hacks that got me here" className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">origins</Link>
+                            <Link href="/#elsewhere" aria-label="Timeline: the whole path, year by year" className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">timeline</Link>
                         </div>
                     </section>
 

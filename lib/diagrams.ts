@@ -45,6 +45,8 @@ export type DiagramPath = {
     edges?: DiagramEdge[];
     /** Parts that are not there in this scenario. */
     absent?: string[];
+    /** One word for the scenario's button; the label stays as its description. */
+    button?: string;
 };
 
 export type Diagram = {
@@ -60,6 +62,8 @@ export type Diagram = {
     steps: DiagramStep[];
     /** What the main walk is called on its button. */
     walkLabel?: string;
+    /** One word for the main walk's button. */
+    walkButton?: string;
     paths?: DiagramPath[];
 };
 
@@ -164,6 +168,7 @@ const GATE_1: Diagram = {
         { from: "literal", to: "next" },
     ],
     walkLabel: "Walk a clean run",
+    walkButton: "clean",
     steps: [
         { nodes: ["static"], text: "The agent submits its experiment code. The static tier rejects broken code before any compute is spent." },
         { nodes: ["runtime", "api"], text: "The runtime tier runs the code in a fresh process with an empty namespace. The experiment declares each result through record_result." },
@@ -175,6 +180,7 @@ const GATE_1: Diagram = {
         {
             id: "typed",
             label: "A typed number",
+            button: "typed",
             steps: [
                 { nodes: ["static", "runtime", "api"], text: "The code calls record_result(\"exp1.K2.test_acc\", 0.93, unit=\"ratio\"). It is valid code, and it runs." },
                 { nodes: ["hash", "record"], text: "The run is hashed like any other." },
@@ -378,6 +384,7 @@ const GATES: Diagram = {
         { from: "g3", to: "paper" },
     ],
     walkLabel: "Walk the design",
+    walkButton: "walk",
     steps: [
         { nodes: ["agent", "run"], text: "The agent plans an experiment and its code runs." },
         { nodes: ["g1"], text: "Gate 1 rejects broken code before any compute is spent, runs it in a fresh process, and checks that the source that ran is the source that was submitted." },
@@ -390,6 +397,7 @@ const GATES: Diagram = {
         {
             id: "no-gates",
             label: "A crashed run, no gates",
+            button: "ungated",
             absent: ["g1", "g2", "g3", "record"],
             edges: [{ from: "writer", to: "paper", label: "unchecked" }],
             steps: [
@@ -404,6 +412,7 @@ const GATES: Diagram = {
         {
             id: "gates",
             label: "The same run, with the gates",
+            button: "gated",
             steps: [
                 { nodes: ["agent"], text: "The same experiment, raising NameError on every attempt." },
                 { nodes: ["run", "slice"], text: "It crashes, and the scaffold still cuts its output at 1,000 characters." },

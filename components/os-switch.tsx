@@ -41,7 +41,7 @@ export function OsSwitch() {
             aria-label="K. Switch to KESH_OS, the desktop version of this site"
             className="group shrink-0 inline-flex items-end py-1 font-display text-xl sm:text-2xl font-bold tracking-tight leading-none text-foreground"
         >
-            K<span aria-hidden className="ml-[3px] mb-[3px] w-[6px] h-[6px] rounded-full bg-current animate-[k-blink_1s_steps(1)_infinite]" />
+            K<span aria-hidden className="ml-[3px] mb-[3px] w-[6px] h-[6px] bg-current animate-[k-blink_1s_steps(1)_infinite]" />
         </button>
     );
 }

@@ -6,9 +6,6 @@ import { ArrowRight, ExternalLink, Play, Terminal, X } from "lucide-react";
 import { isInternalLink, type Project } from "@/lib/projects";
 import { ProjectPreview } from "@/components/project-card";
 
-const button =
-    "inline-flex items-center justify-center gap-2 border border-foreground px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_hsl(var(--foreground))] transition-colors";
-
 /** The screenshot, swapped for the live demo in an iframe when the site allows it. */
 export function DemoPanel({ project }: { project: Project }) {
     const [running, setRunning] = useState(false);
@@ -20,9 +17,9 @@ export function DemoPanel({ project }: { project: Project }) {
             {/* Window bar */}
             <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2.5 border-b border-foreground font-mono text-[11px] font-bold">
                 <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="w-2.5 h-2.5 rounded-full border border-foreground" />
-                    <span className="w-2.5 h-2.5 rounded-full border border-foreground bg-foreground" />
-                    <span className="w-2.5 h-2.5 rounded-full border border-foreground" />
+                    <span className="w-2.5 h-2.5 border border-foreground" />
+                    <span className="w-2.5 h-2.5 border border-foreground bg-foreground" />
+                    <span className="w-2.5 h-2.5 border border-foreground" />
                 </div>
                 <div className="flex items-center gap-1.5 min-w-0 text-foreground/70">
                     <Terminal className="w-3.5 h-3.5 text-current shrink-0" />
@@ -77,24 +74,24 @@ export function DemoPanel({ project }: { project: Project }) {
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 px-3 sm:px-4 py-3 border-t border-foreground">
                     {canEmbed &&
                         (running ? (
-                            <button type="button" onClick={() => setRunning(false)} className={`${button} bg-background hover:bg-foreground hover:text-background`}>
-                                <X className="w-4 h-4" /> Back to screenshot
+                            <button type="button" onClick={() => setRunning(false)} aria-label="Stop the demo and show the screenshot" className="paper-button">
+                                <X className="w-4 h-4" /> stop
                             </button>
                         ) : (
-                            <button type="button" onClick={() => setRunning(true)} className={`${button} bg-foreground text-background hover:bg-background hover:text-foreground hover:border-foreground`}>
-                                <Play className="w-4 h-4" /> Run the demo here
+                            <button type="button" onClick={() => setRunning(true)} aria-label="Run the demo on this page" className="ink-button">
+                                <Play className="w-4 h-4" /> run
                             </button>
                         ))}
                     {isInternalLink(project.demo) ? (
-                        <Link href={project.demo} className={`${button} bg-foreground text-background hover:bg-background hover:text-foreground hover:border-foreground`}>
-                            <ArrowRight className="w-4 h-4" /> {project.demoLabel ?? "Open"}
+                        <Link href={project.demo} className="ink-button">
+                            <ArrowRight className="w-4 h-4" /> {project.demoLabel ?? "open"}
                         </Link>
                     ) : (
-                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`${button} bg-background hover:bg-foreground hover:text-background`}>
-                            <ExternalLink className="w-4 h-4" /> Open in new tab
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="Open the demo in a new tab" className="paper-button">
+                            <ExternalLink className="w-4 h-4" /> open
                         </a>
                     )}
-                    {project.demoLabel === "Simulated demo" && (
+                    {project.demoLabel === "simulation" && (
                         <span className="font-mono text-[11px] text-foreground/60 sm:ml-auto">The hosted demo runs in simulated mode.</span>
                     )}
                 </div>

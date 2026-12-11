@@ -53,10 +53,11 @@ export function CoffeeChat({ align = "left", className = "" }: { align?: "left" 
                 type="button"
                 aria-expanded={open}
                 aria-controls={panelId}
+                aria-label="Coffee chat: book a time"
                 onClick={() => setOpen((v) => !v)}
                 className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold text-foreground underline decoration-foreground/30 decoration-dashed underline-offset-4 hover:decoration-foreground hover:decoration-solid"
             >
-                Coffee chat?
+                coffee
                 <ChevronDown aria-hidden className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
             </button>
 
@@ -70,7 +71,7 @@ export function CoffeeChat({ align = "left", className = "" }: { align?: "left" 
                     <div className="flex items-center justify-between border-b border-foreground pb-2 font-mono text-xs font-bold">
                         <span>Coffee chat</span>
                         <button type="button" onClick={() => { setOpen(false); trigger.current?.focus(); }} className="text-foreground/60 hover:underline underline-offset-4">
-                            Close
+                            close
                         </button>
                     </div>
 
@@ -126,9 +127,9 @@ export function CoffeeChat({ align = "left", className = "" }: { align?: "left" 
                     )}
 
                     {day && slot ? (
-                        <a href={chatMailto(identity.email, day, slot)} className="ink-button mt-4 w-full">
+                        <a href={chatMailto(identity.email, day, slot)} aria-label="Email Kesh this time" className="ink-button mt-4 w-full">
                             <Mail aria-hidden className="h-3.5 w-3.5" />
-                            Email Kesh this time
+                            email
                         </a>
                     ) : (
                         <p className="mt-4 border border-dashed border-foreground/30 px-3 py-2.5 text-center font-mono text-[11px] text-foreground/50">

@@ -75,7 +75,7 @@ function Block({ block }: { block: PostBlock }) {
                 <figure className="border border-foreground bg-background shadow-[3px_3px_0px_0px_hsl(var(--foreground))]">
                     <div className="flex items-center justify-between px-3 py-1.5 border-b border-foreground font-mono text-[10px] font-bold uppercase tracking-widest select-none">
                         <span className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-current" aria-hidden />
+                            <span className="w-2 h-2 bg-current" aria-hidden />
                             {block.lang ?? "text"}
                         </span>
                         {block.caption ? <span className="text-foreground/60 normal-case tracking-normal">{block.caption}</span> : null}

@@ -10,19 +10,19 @@ const icon = "grid h-9 w-9 place-items-center border border-background/40 hover:
 /** The footer is the drawing itself: the links sit in the ink of the tree line. */
 export function Footer() {
     return (
-        <footer className="relative h-[24rem] w-full overflow-hidden bg-background sm:h-[27rem]">
-            <Image src="/footer-mountains.webp" alt="" fill sizes="100vw" className="object-cover object-[center_75%] mix-blend-multiply dark:mix-blend-screen dark:invert" />
+        <footer className="relative h-[31rem] w-full overflow-hidden bg-background sm:h-[27rem]">
+            <Image src="/footer-mountains.webp" alt="" fill sizes="100vw" className="object-cover object-[center_100%] sm:object-[center_75%] mix-blend-multiply dark:mix-blend-screen dark:invert" />
             <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-background to-transparent" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-foreground via-foreground/85 to-transparent" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[19rem] bg-gradient-to-t sm:h-56 from-foreground via-foreground/85 to-transparent" />
 
-            <div className="absolute inset-x-0 bottom-0 pb-24 text-background sm:pb-9">
+            <div className="absolute inset-x-0 bottom-0 pb-12 text-background sm:pb-9">
                 <div className="mx-auto flex max-w-[70rem] flex-wrap items-end justify-between gap-x-10 gap-y-6 px-5 sm:px-8">
                     <div>
                         <p className="font-display text-2xl font-bold uppercase leading-none tracking-tight">{identity.short}</p>
                         <LocalTime className="mt-2 block font-mono text-xs opacity-70" />
                     </div>
 
-                    <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-wider">
+                    <nav aria-label="Footer" className="grid w-full grid-cols-3 gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-wider sm:flex sm:w-auto sm:flex-wrap sm:gap-y-2">
                         <Link href="/#about" className={link}>About</Link>
                         <Link href="/projects" className={link}>Projects</Link>
                         <Link href="/research" className={link}>Research</Link>

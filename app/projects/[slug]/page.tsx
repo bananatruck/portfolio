@@ -44,11 +44,11 @@ export default function ProjectPage({ params }: Params) {
     const next = projects[(index + 1) % projects.length];
     const award = awardLine(project);
 
-    const links: { href: string; label: string; internal?: boolean }[] = [];
-    if (project.demo) links.push({ href: project.demo, label: project.demoLabel ?? "Live demo", internal: isInternalLink(project.demo) });
-    if (project.github) links.push({ href: project.github, label: "Source on GitHub" });
-    if (project.devpost) links.push({ href: project.devpost, label: "Devpost" });
-    if (project.eventUrl) links.push({ href: project.eventUrl, label: "Event page" });
+    const links: { href: string; label: string; aria: string; internal?: boolean }[] = [];
+    if (project.demo) links.push({ href: project.demo, label: project.demoLabel ?? "demo", aria: `${project.demoLabel ?? "demo"}: ${project.title} live demo`, internal: isInternalLink(project.demo) });
+    if (project.github) links.push({ href: project.github, label: "source", aria: `${project.title} source on GitHub` });
+    if (project.devpost) links.push({ href: project.devpost, label: "devpost", aria: `${project.title} on Devpost` });
+    if (project.eventUrl) links.push({ href: project.eventUrl, label: "event", aria: `event page${project.event ? ` for ${project.event}` : ""}` });
 
     const diagram = diagrams[project.slug];
     // A written entry if the project has one; otherwise its description and notes as plain paragraphs.
@@ -60,7 +60,7 @@ export default function ProjectPage({ params }: Params) {
     return (
         <article className="mx-auto max-w-[70rem] px-5 pb-24 pt-24 sm:px-8 sm:pt-28">
             <Link href="/projects" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold hover:underline underline-offset-4">
-                <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> All projects
+                <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> projects
             </Link>
 
             <header className="mt-10">
@@ -97,9 +97,9 @@ export default function ProjectPage({ params }: Params) {
                             {links.length === 0 && <span className="text-foreground/60">Private for now</span>}
                             {links.map((l) =>
                                 l.internal ? (
-                                    <Link key={l.href} href={l.href} className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">{l.label}</Link>
+                                    <Link key={l.href} href={l.href} aria-label={l.aria} className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">{l.label}</Link>
                                 ) : (
-                                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">
+                                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.aria} className="inline-flex items-center gap-0.5 underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">
                                         {l.label}
                                         <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
                                     </a>
@@ -137,7 +137,7 @@ export default function ProjectPage({ params }: Params) {
                         <span className="flex items-center gap-1 text-foreground/50"><ArrowLeft aria-hidden className="h-3 w-3" /> previous</span>
                         <span className="mt-1 block font-display text-lg font-bold leading-tight group-hover:underline underline-offset-4">{prev.title}</span>
                     </Link>
-                    <Link href="/projects" className="justify-self-center pb-1 font-bold hover:underline underline-offset-4">All projects</Link>
+                    <Link href="/projects" aria-label="All projects" className="justify-self-center pb-1 font-bold hover:underline underline-offset-4">all</Link>
                     <Link href={`/projects/${next.slug}`} className="group justify-self-end text-right">
                         <span className="flex items-center justify-end gap-1 text-foreground/50">next <ArrowRight aria-hidden className="h-3 w-3" /></span>
                         <span className="mt-1 block font-display text-lg font-bold leading-tight group-hover:underline underline-offset-4">{next.title}</span>

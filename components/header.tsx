@@ -8,9 +8,9 @@ import { OsSwitch } from "./os-switch";
 
 const navItems = [
     { name: 'projects', href: '#projects', isDownload: false },
-    { name: 'story', href: '/story', isDownload: false },
     { name: 'research', href: '/research', isDownload: false },
     { name: 'blog', href: '/blog', isDownload: false },
+    { name: 'story', href: '/story', isDownload: false },
     { name: 'resume', href: '/keshav-jindal-resume.pdf', isDownload: true },
 ];
 
