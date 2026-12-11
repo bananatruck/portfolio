@@ -22,6 +22,8 @@ function walksOf(d: Diagram): Walk[] {
  */
 export function SystemDiagram({ diagram }: { diagram: Diagram }) {
     const uid = useId().replace(/:/g, "");
+    const [hover, setHover] = useState(false);
+    const [still, setStill] = useState(true);
     const [trail, setTrail] = useState<string[]>([]);
     const [selected, setSelected] = useState<string | null>(null);
     const [walk, setWalk] = useState<{ id: string; step: number } | null>(null);
@@ -44,6 +46,15 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
         if (started.current && walk) nextButton.current?.focus();
         started.current = false;
     }, [walk]);
+
+    // Tokens never move under reduced motion; until this is known, assume they should not.
+    useEffect(() => {
+        const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const sync = () => setStill(q.matches);
+        sync();
+        q.addEventListener("change", sync);
+        return () => q.removeEventListener("change", sync);
+    }, []);
 
     useEffect(() => {
         if (moved.current) stage.current?.focus();
@@ -143,11 +154,14 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
         }
     }
 
-    const control = "border border-foreground px-3 py-1.5 font-mono text-xs transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-30";
+    const base = "border border-foreground px-3 py-1.5 font-mono text-xs transition-colors disabled:pointer-events-none disabled:opacity-30";
+    const control = `${base} hover:bg-foreground hover:text-background`;
+    // The lead button starts in ink and turns to paper on hover; its hover classes must not meet the plain ones.
+    const lead = `${base} bg-foreground text-background hover:bg-background hover:text-foreground`;
     const arrow = `arrow-${uid}`, tone = `tone-${uid}`;
 
     return (
-        <figure onKeyDown={onKey} className="border border-foreground bg-background shadow-[4px_4px_0px_0px_hsl(var(--foreground))]">
+        <figure onKeyDown={onKey} onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)} onPointerLeave={() => setHover(false)} className="border border-foreground bg-background shadow-[4px_4px_0px_0px_hsl(var(--foreground))]">
             {(levels.length > 1 || hasStatus || hasInner) && (
                 <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-foreground px-4 py-2.5 font-mono text-[11px] sm:px-5">
                     <nav aria-label="Diagram level" className="flex flex-wrap items-center gap-1.5">
@@ -312,6 +326,17 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
                             </g>
                         );
                     })}
+                    {!still &&
+                        edges.map((edge, i) => {
+                            // Drawn above the parts, so a token is seen leaving one box and entering the next.
+                            // A token travels along an edge while its step is shown in a walk, or along every
+                            // lit edge while the figure is hovered. Nothing moves on load.
+                            const a = byId[edge.from], b = byId[edge.to];
+                            if (!edge.token || !a || !b) return null;
+                            const live = active ? current.has(b.id) && reached.has(a.id) : hover && !selected;
+                            if (!live) return null;
+                            return <Token key={`${edge.from}-${edge.to}-${step}`} path={route(a, b).d} label={edge.token} delay={active ? 0 : (i % 4) * 0.35} />;
+                        })}
                 </svg>
             </div>
             <p aria-hidden className="border-t border-foreground/25 px-4 py-1.5 font-mono text-[10px] text-foreground/55 sm:hidden">scroll the diagram sideways</p>
@@ -360,7 +385,7 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                     {node?.inner && (
-                        <button type="button" className={`${control} bg-foreground text-background hover:bg-background hover:text-foreground`} onClick={() => open(node.id)} aria-label={`Look inside ${node.label}`}>
+                        <button type="button" className={lead} onClick={() => open(node.id)} aria-label={`Look inside ${node.label}`}>
                             inside
                         </button>
                     )}
@@ -375,7 +400,7 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
                             <button
                                 key={w.id}
                                 type="button"
-                                className={i === 0 && !node?.inner ? `${control} bg-foreground text-background hover:bg-background hover:text-foreground` : control}
+                                className={i === 0 && !node?.inner ? lead : control}
                                 onClick={() => startWalk(w.id)}
                                 aria-label={w.button ? `${w.button}: ${w.label}` : undefined}
                             >
@@ -391,5 +416,32 @@ export function SystemDiagram({ diagram }: { diagram: Diagram }) {
                 </div>
             </figcaption>
         </figure>
+    );
+}
+
+/**
+ * A small labelled packet of data riding along an edge: ink box, paper text, square corners.
+ * It fades in at the start of the wire, travels to the end, fades out and waits before going again.
+ */
+function Token({ path, label, delay }: { path: string; label: string; delay: number }) {
+    const motion = useRef<SVGAnimateMotionElement>(null);
+    const fade = useRef<SVGAnimateElement>(null);
+    useEffect(() => {
+        const t = window.setTimeout(() => {
+            motion.current?.beginElement();
+            fade.current?.beginElement();
+        }, delay * 1000);
+        return () => window.clearTimeout(t);
+    }, [delay]);
+    const w = label.length * 6.2 + 10;
+    return (
+        <g aria-hidden className="pointer-events-none" opacity={0}>
+            <rect x={-w / 2} y={-8.5} width={w} height={17} strokeWidth={1.5} className="fill-foreground stroke-background" />
+            <text y={3.6} textAnchor="middle" fontSize="10.5" className="fill-background font-mono">
+                {label}
+            </text>
+            <animateMotion ref={motion} begin="indefinite" dur="1.8s" repeatCount="indefinite" path={path} calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7;1" />
+            <animate ref={fade} attributeName="opacity" begin="indefinite" dur="1.8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.64;0.72;1" />
+        </g>
     );
 }

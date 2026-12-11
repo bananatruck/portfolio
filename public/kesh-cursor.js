@@ -1,91 +1,166 @@
-// KESH cursor: a small glass dot, in the manner of the iPadOS pointer.
-//   idle    a translucent dot that follows the pointer
-//   hover   over a control it lets go of the pointer and becomes a square-cornered highlight
-//           around that control; over a large clickable area it only grows a little
+// KESH cursor: one small mark that turns into the control under it.
+//   idle    a 10px dot that inverts what is under it, with a faint ink rim so it still shows on mid-grey
+//   control it fills the control's box exactly and takes the control's own corners (round on round,
+//           square on square); no outline of its own, so the control keeps its single border
+//   self    a control that already fills itself on hover gets no fill; the mark shrinks to a 4px dot
+//   large   clickable areas bigger than a small card (over 340 by 80 px in area): the dot only grows a little
 //   text    a thin bar over text fields
-//   press   it tightens
-// One fixed element, one style write per frame. It inverts whatever is under it, so it shows on paper and on ink alike.
+//   press   the fill gets a little stronger and the dot a little smaller
+// Position, size and corners move together on one easing, so nothing lags behind anything else.
 (() => {
   if (window.__keshCursor || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   window.__keshCursor = true;
 
   const CLICKABLE = 'a[href], button:not(:disabled), [role="button"], [role="tab"], [role="menuitem"], [role="switch"], summary, label[for], select, input[type="range"], input[type="checkbox"], input[type="radio"], .cursor-pointer, [data-app]';
   const TEXT = 'input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]';
-  const DOT = 14, BIG = 30, MAX_W = 340, MAX_H = 76;
+  const DOT = 10, BIG = 16, SELF = 4, MAX_W = 340, MAX_H = 120, MAX_AREA = 340 * 80, TAU = 55; // TAU: easing time constant in ms
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const style = document.createElement('style');
   style.textContent = `
 html.kc-on, html.kc-on * { cursor: none !important; }
-.kc { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; box-sizing: border-box;
-  width: ${DOT}px; height: ${DOT}px; border-radius: 999px; opacity: 0; will-change: transform, width, height;
-  /* White in difference mode: dark on paper, light on ink, so it reads on every surface. */
-  mix-blend-mode: difference; background: rgba(255,255,255,.92); border: 1px solid transparent;
-  transition: opacity .15s, width .18s cubic-bezier(.2,.9,.3,1), height .18s cubic-bezier(.2,.9,.3,1), border-radius .18s, background-color .18s, border-color .18s; }
+.kc, .kc-rim { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; box-sizing: border-box;
+  width: ${DOT}px; height: ${DOT}px; border-radius: ${DOT / 2}px; opacity: 0; will-change: transform, width, height; transition: opacity .12s linear; }
+/* White in difference mode: ink on paper, paper on ink. */
+.kc { mix-blend-mode: difference; background: #fff; }
+/* Difference alone vanishes on 50 percent grey, so a non-blended ink rim sits just outside the dot.
+   On paper it merges with the dark dot, on ink it disappears, on grey it outlines the dot. */
+.kc-rim { box-shadow: 0 0 0 1.5px rgba(0,0,0,.6); }
 .kc.is-on { opacity: 1; }
-.kc.is-snap { transition: opacity .15s, transform .16s cubic-bezier(.2,.9,.3,1), width .18s cubic-bezier(.2,.9,.3,1), height .18s cubic-bezier(.2,.9,.3,1), border-radius .18s, background-color .18s, border-color .18s;
-  background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.55); }
-.kc.is-big { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.6); }
-.kc.is-text { border-radius: 0; background: rgba(255,255,255,.92); border-color: transparent; }
-.kc.is-down { background: rgba(255,255,255,.4); }
+.kc-rim.is-on { opacity: 1; }
+.kc.is-on.is-fill { opacity: .94; }
+.kc.is-on.is-fill.is-down { opacity: 1; }
 .kc.is-busy { animation: kc-busy 1s ease-in-out infinite; }
 @keyframes kc-busy { 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .kc, .kc.is-snap { transition: opacity .15s; } .kc.is-busy { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .kc.is-busy { animation: none; } }
 `;
   document.head.append(style);
 
+  const rim = document.createElement('div');
   const el = document.createElement('div');
+  rim.className = 'kc-rim';
   el.className = 'kc';
-  el.setAttribute('aria-hidden', 'true');
-  (document.body || document.documentElement).append(el);
+  for (const n of [rim, el]) n.setAttribute('aria-hidden', 'true');
+  (document.body || document.documentElement).append(rim, el);
   document.documentElement.classList.add('kc-on');
 
-  let x = -100, y = -100, target = null, text = false, down = false, frame = 0;
-
-  const paint = () => {
-    frame = 0;
-    let w = DOT, h = DOT, cx = x, cy = y, radius = 999, snap = false, big = false;
-    if (text) { w = 2; h = 22; radius = 0; }
-    else if (target && target.isConnected) {
-      const r = target.getBoundingClientRect();
-      if (r.width && r.width <= MAX_W && r.height <= MAX_H) {
-        // Let go of the pointer and wrap the control, leaning a little toward where the pointer is.
-        snap = true;
-        w = r.width + 12; h = r.height + 8; radius = 0;
-        cx = r.left + r.width / 2 + (x - (r.left + r.width / 2)) * 0.1;
-        cy = r.top + r.height / 2 + (y - (r.top + r.height / 2)) * 0.1;
-      } else { big = true; w = h = BIG; }
+  // Selectors whose :hover rule paints a background (or an SVG fill), on the control or inside it. Those controls already fill themselves, and a
+  // difference fill on top would invert their fill back, so the cursor leaves them alone.
+  // A control can also opt in or out by hand with data-cursor="self" or data-cursor="fill".
+  let selfFill = null;
+  const collect = rules => {
+    for (const r of rules) {
+      if (r.cssRules && !(r instanceof CSSStyleRule)) { collect(r.cssRules); continue; }
+      if (!(r instanceof CSSStyleRule) || !r.selectorText.includes(':hover')) continue;
+      const s = r.style;
+      if (!s.backgroundColor && !s.background && !s.backgroundImage && !s.fill) continue;
+      for (const part of r.selectorText.split(',')) {
+        if (!part.includes(':hover')) continue;
+        const sel = part.replace(/:hover/g, '').trim();
+        try { document.querySelector(sel); selfFill.push(sel); } catch { /* not a usable selector */ }
+      }
     }
-    if (down) { w -= snap ? 4 : 3; h -= snap ? 4 : 3; }
-    el.classList.toggle('is-snap', snap);
-    el.classList.toggle('is-big', big);
-    el.classList.toggle('is-text', text);
+  };
+  const scan = () => {
+    selfFill = [];
+    for (const sheet of document.styleSheets) { try { collect(sheet.cssRules); } catch { /* cross-origin sheet */ } }
+  };
+  const fillsItself = t => {
+    const own = t.closest('[data-cursor]')?.getAttribute('data-cursor');
+    if (own === 'self') return true;
+    if (own === 'fill') return false;
+    if (!selfFill) scan();
+    return selfFill.some(sel => { try { return t.matches(sel) || !!t.querySelector(sel); } catch { return false; } });
+  };
+
+  // A corner radius in px, so a circle and a square interpolate in step with the size.
+  const corner = (v, w, h) => {
+    const n = parseFloat(v) || 0;
+    const px = v.trim().endsWith('%') ? (n / 100) * Math.min(w, h) : n;
+    return Math.min(px, w / 2, h / 2);
+  };
+
+  let px = -100, py = -100, target = null, self = false, text = false, down = false, on = false;
+  // Current and goal geometry: centre, size and four corners.
+  const cur = { x: -100, y: -100, w: DOT, h: DOT, r: [DOT / 2, DOT / 2, DOT / 2, DOT / 2] };
+  let frame = 0, last = 0;
+
+  const goal = () => {
+    if (text) return { mode: 'text', x: px, y: py, w: 2, h: 20, r: [0, 0, 0, 0] };
+    if (target && target.isConnected) {
+      const b = target.getBoundingClientRect();
+      if (self) return { mode: 'self', x: px, y: py, w: SELF, h: SELF, r: [SELF / 2, SELF / 2, SELF / 2, SELF / 2] };
+      if (b.width && b.width <= MAX_W && b.height <= MAX_H && b.width * b.height <= MAX_AREA) {
+        const cs = getComputedStyle(target);
+        const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(v => corner(v, b.width, b.height));
+        return { mode: 'fill', x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, r };
+      }
+      const s = down ? BIG - 3 : BIG;
+      return { mode: 'big', x: px, y: py, w: s, h: s, r: [s / 2, s / 2, s / 2, s / 2] };
+    }
+    const s = down ? DOT - 2 : DOT;
+    return { mode: 'idle', x: px, y: py, w: s, h: s, r: [s / 2, s / 2, s / 2, s / 2] };
+  };
+
+  const paint = now => {
+    frame = 0;
+    const g = goal();
+    const dt = last ? Math.min(now - last, 64) : 16;
+    last = now;
+    // One easing for every property. While the shape is settled on the pointer, the centre follows it exactly.
+    const k = still.matches ? 1 : 1 - Math.exp(-dt / TAU);
+    const settled = g.mode !== 'fill' && Math.abs(cur.w - g.w) < 0.5 && Math.abs(cur.h - g.h) < 0.5;
+    const step = (a, b) => a + (b - a) * k;
+    cur.x = settled ? g.x : step(cur.x, g.x);
+    cur.y = settled ? g.y : step(cur.y, g.y);
+    cur.w = step(cur.w, g.w);
+    cur.h = step(cur.h, g.h);
+    cur.r = cur.r.map((r, i) => step(r, g.r[i]));
+
+    const fill = g.mode === 'fill';
+    el.classList.toggle('is-on', on);
+    el.classList.toggle('is-fill', fill);
     el.classList.toggle('is-down', down);
-    el.style.width = w + 'px';
-    el.style.height = h + 'px';
-    el.style.borderRadius = radius + 'px';
-    el.style.transform = `translate3d(${cx - w / 2}px, ${cy - h / 2}px, 0)`;
+    // The rim belongs to the small mark only; a filled control keeps its own single border.
+    rim.classList.toggle('is-on', on && g.mode !== 'fill' && g.mode !== 'self' && cur.w <= BIG + 2 && cur.h <= 22);
+
+    const t = `translate3d(${cur.x - cur.w / 2}px, ${cur.y - cur.h / 2}px, 0)`;
+    const br = cur.r.map(r => r.toFixed(2) + 'px').join(' ');
+    for (const n of [el, rim]) {
+      n.style.width = cur.w + 'px';
+      n.style.height = cur.h + 'px';
+      n.style.borderRadius = br;
+      n.style.transform = t;
+    }
+
+    const moving = Math.abs(cur.x - g.x) > 0.3 || Math.abs(cur.y - g.y) > 0.3 || Math.abs(cur.w - g.w) > 0.3 || Math.abs(cur.h - g.h) > 0.3 || cur.r.some((r, i) => Math.abs(r - g.r[i]) > 0.3);
+    if (moving) schedule(); else last = 0;
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
   const setBusy = on => el.classList.toggle('is-busy', on);
 
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    x = e.clientX; y = e.clientY;
-    el.classList.add('is-on');
+    if (!on) { cur.x = e.clientX; cur.y = e.clientY; }
+    px = e.clientX; py = e.clientY; on = true;
     schedule();
   }, { passive: true });
   addEventListener('pointerover', e => {
     const t = e.target instanceof Element ? e.target : null;
     text = !!t?.closest(TEXT);
     target = text ? null : t?.closest(CLICKABLE) || null;
+    self = !!target && fillsItself(target);
     schedule();
   }, { passive: true });
   addEventListener('pointerdown', () => { down = true; schedule(); }, { passive: true });
   addEventListener('pointerup', () => { down = false; schedule(); }, { passive: true });
   addEventListener('scroll', schedule, { passive: true, capture: true });
   addEventListener('resize', schedule, { passive: true });
-  document.addEventListener('pointerout', e => { if (!e.relatedTarget) el.classList.remove('is-on'); });
-  addEventListener('blur', () => el.classList.remove('is-on'));
+  const hide = () => { on = false; schedule(); };
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) hide(); });
+  addEventListener('blur', hide);
+  // Stylesheets arrive late on client-side navigation; read them again when the page changes.
+  new MutationObserver(() => { selfFill = null; }).observe(document.head, { childList: true });
 
   // A same-origin link click breathes until the next page takes over.
   document.addEventListener('click', e => {
@@ -100,5 +175,5 @@ html.kc-on, html.kc-on * { cursor: none !important; }
   addEventListener('pageshow', () => setBusy(false));
 
   // The fullscreen element is the only thing painted, so the cursor has to live inside it.
-  document.addEventListener('fullscreenchange', () => (document.fullscreenElement || document.body).append(el));
+  document.addEventListener('fullscreenchange', () => (document.fullscreenElement || document.body).append(rim, el));
 })();

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ElsewhereGate } from "@/components/site/elsewhere-gate";
+import { Elsewhere } from "@/components/site/elsewhere-gate";
 import { PixelPortrait } from "@/components/site/pixel-portrait";
 import { SectionHeading } from "@/components/site/entry-list";
 import { Rail } from "@/components/site/rail";
@@ -124,7 +124,7 @@ export default function Home() {
                 </div>
             </div>
 
-            <ElsewhereGate />
+            <Elsewhere />
         </>
     );
 }

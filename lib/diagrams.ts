@@ -24,7 +24,8 @@ export type DiagramNode = {
     inner?: Diagram;
 };
 
-export type DiagramEdge = { from: string; to: string; label?: string };
+/** `token` names the data that travels along the edge, shown moving during a walk or on hover. */
+export type DiagramEdge = { from: string; to: string; label?: string; token?: string };
 
 /** A labelled box drawn around a block of cells, for lanes and subsystems. */
 export type DiagramGroup = { label: string; col: number; row: number; cols: number; rows: number };
@@ -372,16 +373,16 @@ const GATES: Diagram = {
         },
     ],
     edges: [
-        { from: "agent", to: "run" },
-        { from: "run", to: "slice" },
-        { from: "slice", to: "reward" },
-        { from: "reward", to: "writer" },
-        { from: "run", to: "g1", label: "source" },
-        { from: "g1", to: "record", label: "hash" },
-        { from: "g1", to: "g2", label: "traced" },
-        { from: "g2", to: "g3" },
-        { from: "writer", to: "g3", label: "draft" },
-        { from: "g3", to: "paper" },
+        { from: "agent", to: "run", token: "code" },
+        { from: "run", to: "slice", token: "output" },
+        { from: "slice", to: "reward", token: "slice" },
+        { from: "reward", to: "writer", token: "score" },
+        { from: "run", to: "g1", label: "source", token: "result" },
+        { from: "g1", to: "record", label: "hash", token: "run hash" },
+        { from: "g1", to: "g2", label: "traced", token: "claim" },
+        { from: "g2", to: "g3", token: "claim" },
+        { from: "writer", to: "g3", label: "draft", token: "draft" },
+        { from: "g3", to: "paper", token: "claim" },
     ],
     walkLabel: "Walk the design",
     walkButton: "walk",
@@ -399,7 +400,7 @@ const GATES: Diagram = {
             label: "A crashed run, no gates",
             button: "ungated",
             absent: ["g1", "g2", "g3", "record"],
-            edges: [{ from: "writer", to: "paper", label: "unchecked" }],
+            edges: [{ from: "writer", to: "paper", label: "unchecked", token: "table" }],
             steps: [
                 { nodes: ["agent"], text: "The agent writes an experiment. In the audited scaffold, it raised NameError on every attempt." },
                 { nodes: ["run"], text: "The run crashes. The crash marker is appended after the program's own output." },
@@ -439,14 +440,14 @@ export const diagrams: Record<string, Diagram> = {
             { id: "pack", label: "Board Pack", note: "drills down", col: 4, row: 2, detail: "Every number drills down to its journal lines, the Proposal behind them and the agent debate that produced it." },
         ],
         edges: [
-            { from: "feed", to: "workers" },
-            { from: "workers", to: "proposal" },
-            { from: "proposal", to: "redteam" },
-            { from: "redteam", to: "advisor" },
-            { from: "advisor", to: "ledger", label: "under $10,000" },
-            { from: "advisor", to: "cfo", label: "$10,000+" },
-            { from: "cfo", to: "ledger" },
-            { from: "ledger", to: "pack" },
+            { from: "feed", to: "workers", token: "bank line" },
+            { from: "workers", to: "proposal", token: "entry" },
+            { from: "proposal", to: "redteam", token: "proposal" },
+            { from: "redteam", to: "advisor", token: "critique" },
+            { from: "advisor", to: "ledger", label: "under $10,000", token: "ruling" },
+            { from: "advisor", to: "cfo", label: "$10,000+", token: "ruling" },
+            { from: "cfo", to: "ledger", token: "confirm" },
+            { from: "ledger", to: "pack", token: "lines" },
         ],
         steps: [
             { nodes: ["feed"], text: "Bank lines and invoices arrive. The feed can only add raw records." },
