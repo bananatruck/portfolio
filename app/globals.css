@@ -286,6 +286,8 @@ html { --kc-accent: hsl(var(--foreground)); }
 .rise > *:nth-child(4) { animation-delay: 0.18s; }
 .rise > *:nth-child(5) { animation-delay: 0.24s; }
 .rise > *:nth-child(6) { animation-delay: 0.3s; }
+/* Perf and transitions: the load sequence plays on the first load only, never inside a page transition (page-transitions.tsx sets the flag). */
+html[data-navigated] .rise > * { animation: none; }
 .page-wipe { animation: wipe 0.55s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
 .panel-in { transform-origin: top; animation: panel-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
