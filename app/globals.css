@@ -307,3 +307,28 @@ html { --kc-accent: hsl(var(--foreground)); }
 ::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: auto; }
 /* Where the browser has View Transitions, the panel wipe is not needed: it is the fallback only. */
 @supports (view-transition-name: none) { .page-wipe { animation: none; } }
+
+/* Footer: one strip of a drawing with no edge. It takes the colour of whatever sits above it
+   (the page, or Elsewhere, which is always the opposite of the page) and the drawing is shown
+   as drawn on dark and inverted on light, so its sky always melts into that colour. */
+.site-footer { --f-bg: hsl(var(--background)); --f-ink: hsl(var(--foreground)); --f-invert: 1; background: var(--f-bg); color: var(--f-ink); }
+.dark .site-footer { --f-invert: 0; }
+body:has(.elsewhere) .site-footer { --f-bg: rgb(15 17 16); --f-ink: rgb(238 234 226); --f-invert: 0; }
+.dark body:has(.elsewhere) .site-footer { --f-bg: rgb(238 234 226); --f-ink: rgb(8 10 8); --f-invert: 1; }
+.site-footer-art { filter: invert(var(--f-invert)); opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%, #000 52%, transparent 88%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 42%, #000 52%, transparent 88%); }
+/* Elsewhere's dot screen carries on for a moment and thins out, so the texture does not stop on a line. */
+.site-footer-dots { display: none; }
+body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; background-image: radial-gradient(var(--f-ink) 0.8px, transparent 0.9px); background-size: 7px 7px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 55%); mask-image: linear-gradient(to bottom, #000, transparent 55%); }
+.site-footer .f-icon { border: 1px solid color-mix(in srgb, var(--f-ink) 40%, transparent); }
+.site-footer .f-icon:hover { background: var(--f-ink); color: var(--f-bg); }
+
+/* Skills beside the portrait: the list opens by growing its row, so nothing jumps. */
+.skills-panel { grid-template-rows: 0fr; transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.skills-panel.is-open { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) { .skills-panel { transition: none; } }
+
+/* Cards that stay on screen when the projects filter changes slide to their new place. */
+::view-transition-group(.vt-card) { animation-duration: 420ms; }

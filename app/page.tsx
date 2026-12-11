@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Elsewhere } from "@/components/site/elsewhere-gate";
 import { PixelPortrait } from "@/components/site/pixel-portrait";
 import { SectionHeading } from "@/components/site/entry-list";
+import { SkillsPeek } from "@/components/site/skills-peek";
 import { Rail } from "@/components/site/rail";
 import { SystemDiagram } from "@/components/site/system-diagram";
 import { WorkCard } from "@/components/site/work-card";
@@ -54,25 +55,10 @@ export default function Home() {
                                             projects <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                                         </Link>
                                     </div>
+                                    <SkillsPeek groups={skills} headline={headline} />
                                 </div>
                             </div>
 
-                            <details className="group mt-8 border-y border-foreground/25 py-3">
-                                <summary className="flex cursor-pointer list-none items-baseline gap-4 font-mono text-xs [&::-webkit-details-marker]:hidden">
-                                    <span className="font-bold">skills</span>
-                                    <span className="min-w-0 flex-1 truncate text-foreground/60 group-open:invisible">{headline}</span>
-                                    <span className="shrink-0 underline underline-offset-4 group-open:hidden">show</span>
-                                    <span className="hidden shrink-0 underline underline-offset-4 group-open:inline">hide</span>
-                                </summary>
-                                <dl className="mt-5 grid gap-x-10 gap-y-4 pb-2 sm:grid-cols-2 lg:grid-cols-3">
-                                    {skills.map((group) => (
-                                        <div key={group.label}>
-                                            <dt className="font-mono text-[11px] text-foreground/55">{group.label}</dt>
-                                            <dd className="mt-1 font-read text-sm leading-relaxed">{group.items.join(", ")}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                            </details>
                         </section>
 
                         <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 pb-24">

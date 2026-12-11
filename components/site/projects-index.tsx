@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CATEGORIES, findProject, projects, type Project, type ProjectCategory } from "@/lib/projects";
@@ -56,6 +57,7 @@ function filterFromInput(text: string): Filter | undefined {
 export function ProjectsIndex() {
     const router = useRouter();
     const [filter, setFilter] = useState<Filter>(ALL);
+    const gridRef = useRef<HTMLDivElement>(null);
     const [input, setInput] = useState("");
     const [output, setOutput] = useState(`${projects.length} projects`);
     const [history, setHistory] = useState<string[]>([]);
@@ -80,9 +82,40 @@ export function ProjectsIndex() {
         return () => window.removeEventListener("keydown", onKey);
     }, []);
 
+    // A filter change runs in a view transition: cards that stay slide to their new place,
+    // cards that leave fade out and new ones fade in. Without the API it simply swaps.
     const apply = (next: Filter) => {
-        setFilter(next);
-        setOutput(describe(next, projects.filter((p) => matches(p, next)).length));
+        const update = () => {
+            setFilter(next);
+            setOutput(describe(next, projects.filter((p) => matches(p, next)).length));
+        };
+        const start = (document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } }).startViewTransition?.bind(document);
+        if (!start || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
+        const named: HTMLElement[] = [];
+        const name = () => {
+            gridRef.current?.querySelectorAll<HTMLElement>("a.work-card").forEach((card) => {
+                const r = card.getBoundingClientRect();
+                const slug = card.getAttribute("href")?.split("/").pop();
+                if (!slug || r.bottom < 0 || r.top > window.innerHeight) return;
+                card.style.viewTransitionName = `vt-card-${slug}`;
+                card.style.setProperty("view-transition-class", "vt-card");
+                named.push(card);
+            });
+        };
+        const clear = () => {
+            named.forEach((card) => {
+                card.style.viewTransitionName = "";
+                card.style.removeProperty("view-transition-class");
+            });
+            named.length = 0;
+        };
+        name();
+        const transition = start(() => {
+            flushSync(update);
+            clear();
+            name();
+        });
+        transition.finished.catch(() => {}).finally(clear);
     };
 
     const onType = (text: string) => {
@@ -205,7 +238,7 @@ export function ProjectsIndex() {
                 </p>
             </form>
 
-            <div className="mt-8 grid gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div ref={gridRef} className="mt-8 grid gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 {shown.map((project, i) => (
                     <WorkCard key={project.slug} project={project} priority={i < 3} />
                 ))}

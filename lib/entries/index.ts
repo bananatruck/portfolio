@@ -1,37 +1,55 @@
 // One file per project, named by slug. This list is the only place an entry is registered.
 import type { EntryBlock } from "./types";
 import agentPassport from "./agent-passport";
+import agentReceipts from "./agent-receipts";
 import almanack from "./almanack";
 import barter from "./barter";
 import binItRight from "./bin-it-right";
+import claimGraph from "./claim-graph";
+import clankerTracker from "./clanker-tracker";
 import csulbTracker from "./csulb-tracker";
+import cyno from "./cyno";
 import devflowAgent from "./devflow-agent";
 import docweave from "./docweave";
 import employmentmaxxing from "./employmentmaxxing";
 import fablefrog from "./fablefrog";
+import gates from "./gates";
 import hubris from "./hubris";
 import jmGlobalLogistics from "./jm-global-logistics";
+import keshBoy from "./kesh-boy";
+import keshOs from "./kesh-os";
 import launchguard from "./launchguard";
 import luyten from "./luyten";
+import nervtop from "./nervtop";
 import nijello from "./nijello";
 import piiRouter from "./pii-router";
 import quickBits from "./quick-bits";
+import showMeWhere from "./show-me-where";
 
 export const entries: Record<string, EntryBlock[]> = {
     "agent-passport": agentPassport,
+    "agent-receipts": agentReceipts,
     almanack,
     barter,
     "bin-it-right": binItRight,
+    "claim-graph": claimGraph,
+    "clanker-tracker": clankerTracker,
     "csulb-tracker": csulbTracker,
+    cyno,
     "devflow-agent": devflowAgent,
     docweave,
     employmentmaxxing,
     fablefrog,
+    gates,
     hubris,
     "jm-global-logistics": jmGlobalLogistics,
+    "kesh-boy": keshBoy,
+    "kesh-os": keshOs,
     launchguard,
     luyten,
+    nervtop,
     nijello,
     "pii-router": piiRouter,
     "quick-bits": quickBits,
+    "show-me-where": showMeWhere,
 };

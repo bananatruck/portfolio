@@ -5,20 +5,21 @@ import { identity } from "@/lib/profile";
 import { LocalTime } from "@/components/site/local-time";
 
 const link = "hover:underline underline-offset-4";
-const icon = "grid h-9 w-9 place-items-center border border-[#f5f5f0]/40 hover:bg-[#f5f5f0] hover:text-black";
 
-/** The footer is the drawing itself: you look down at the boots, and the links sit in the black of the trousers. */
+/**
+ * The footer is a strip of one drawing that fades out of whatever is above it and back into the
+ * page, so there is no edge. Its colours follow the theme (see .site-footer in globals.css).
+ */
 export function Footer() {
     return (
-        <footer className="relative h-[25rem] w-full overflow-hidden bg-background sm:h-[21rem]">
-            <Image src="/images/contact.webp" alt="" fill sizes="100vw" className="object-cover object-[24%_30%] sm:object-[center_38%] mix-blend-multiply dark:mix-blend-normal" />
-            <div aria-hidden className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[16rem] bg-gradient-to-t from-black via-black/80 to-transparent sm:h-36" />
+        <footer className="site-footer relative h-[17rem] w-full overflow-hidden sm:h-[14rem]">
+            <div aria-hidden className="site-footer-dots absolute inset-0" />
+            <Image src="/footer-summit.webp" alt="" fill sizes="100vw" className="site-footer-art object-cover object-[68%_41%]" />
 
-            <div className="absolute inset-x-0 bottom-0 pb-10 text-[#f5f5f0] sm:pb-7">
-                <div className="mx-auto flex max-w-[70rem] flex-wrap items-end justify-between gap-x-10 gap-y-6 px-5 sm:px-8">
+            <div className="absolute inset-x-0 bottom-0 pb-7 sm:pb-6">
+                <div className="mx-auto flex max-w-[70rem] flex-wrap items-end justify-between gap-x-10 gap-y-5 px-5 sm:px-8">
                     <div>
-                        <p className="font-name text-[1.75rem] font-normal leading-none">{identity.short}</p>
+                        <p className="font-name text-[1.5rem] font-normal leading-none">{identity.short}</p>
                         <LocalTime className="mt-2 block font-mono text-xs opacity-70" />
                     </div>
 
@@ -33,9 +34,9 @@ export function Footer() {
 
                     <div className="flex items-center gap-4">
                         <div className="flex gap-1">
-                            <a href={`mailto:${identity.email}`} aria-label="Email" className={icon}><Mail aria-hidden className="h-4 w-4" /></a>
-                            <a href={identity.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={icon}><Github aria-hidden className="h-4 w-4" /></a>
-                            <a href={identity.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={icon}><Linkedin aria-hidden className="h-4 w-4" /></a>
+                            <a href={`mailto:${identity.email}`} aria-label="Email" className="f-icon grid h-9 w-9 place-items-center"><Mail aria-hidden className="h-4 w-4" /></a>
+                            <a href={identity.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="f-icon grid h-9 w-9 place-items-center"><Github aria-hidden className="h-4 w-4" /></a>
+                            <a href={identity.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="f-icon grid h-9 w-9 place-items-center"><Linkedin aria-hidden className="h-4 w-4" /></a>
                         </div>
                         <p className="font-mono text-[11px] opacity-70">© {new Date().getFullYear()}</p>
                     </div>

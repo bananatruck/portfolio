@@ -473,6 +473,8 @@ const unsorted: Project[] = [
     },
     {
         slug: "claim-graph",
+        image: "/project-previews/claim-graph.webp",
+        imageAlt: "Terminal output of claim-graph audit listing unsupported claims",
         complexity: 62,
         title: "Claim Graph",
         tagline: "Finds the claims in a research agent's draft that rest on nothing, a superseded experiment, or a number the run never produced.",
@@ -565,6 +567,8 @@ const unsorted: Project[] = [
     },
     {
         slug: "agent-receipts",
+        image: "/project-previews/agent-receipts.webp",
+        imageAlt: "Terminal output of agent-receipts checking two statements against a repository",
         complexity: 60,
         title: "agent-receipts",
         tagline: "Checks a coding agent's report against local Git evidence and command logs: confirmed, contradicted or not checkable.",
