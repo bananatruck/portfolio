@@ -19,6 +19,26 @@ export function awardLine(project: Project): string | undefined {
     return project.event ? `Winner / ${project.event}` : project.award;
 }
 
+/** A 7 by 7 pixel star, drawn as runs of squares so it stays crisp at any size. */
+const STAR = ["...#...", "..###..", "#######", ".#####.", "..###..", ".##.##.", ".#...#."];
+
+/**
+ * Featured work: a square ink tile with a paper star, and the award (when there is one)
+ * set directly beside it as one strip.
+ */
+export function FeaturedMark({ award, className = "" }: { award?: string; className?: string }) {
+    return (
+        <span className={`flex items-stretch bg-foreground text-background ${className}`}>
+            <span role="img" aria-label="Featured" className="grid w-[22px] shrink-0 place-items-center self-stretch py-1">
+                <svg aria-hidden viewBox="0 0 7 7" width="14" height="14" shapeRendering="crispEdges" fill="currentColor">
+                    {STAR.flatMap((row, y) => row.split("").map((c, x) => (c === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" /> : null)))}
+                </svg>
+            </span>
+            {award && <span className="border-l border-background/40 px-2 py-1 font-mono text-[10px] font-bold uppercase leading-[14px] tracking-wider">{award}</span>}
+        </span>
+    );
+}
+
 /** The picture slot. Projects without a screenshot get a typeset cover instead of an empty box. */
 export function WorkCover({ project, sizes, priority }: { project: Project; sizes: string; priority?: boolean }) {
     if (project.image) {
@@ -38,8 +58,10 @@ export function WorkCard({ project, sizes = "(min-width: 1024px) 30vw, (min-widt
         <Link href={`/projects/${project.slug}`} className="work-card">
             <div className="work-frame relative aspect-[16/10] overflow-hidden border border-foreground bg-background">
                 <WorkCover project={project} sizes={sizes} priority={priority} />
-                {award && (
-                    <span className="absolute left-0 top-0 bg-foreground px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-background">{award}</span>
+                {project.featured ? (
+                    <FeaturedMark award={award} className="absolute left-0 top-0 z-[2]" />
+                ) : (
+                    award && <span className="absolute left-0 top-0 z-[2] bg-foreground px-2 py-1 font-mono text-[10px] font-bold uppercase leading-[14px] tracking-wider text-background">{award}</span>
                 )}
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-3 border-b border-foreground pb-1.5">

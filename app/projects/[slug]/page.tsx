@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SystemDiagram } from "@/components/site/system-diagram";
-import { StatusMark, awardLine } from "@/components/site/work-card";
+import { FeaturedMark, StatusMark, awardLine } from "@/components/site/work-card";
 import { diagrams } from "@/lib/diagrams";
 import { getProject, isInternalLink, projects } from "@/lib/projects";
 import { entries, type EntryBlock } from "@/lib/stories";
@@ -64,7 +64,11 @@ export default function ProjectPage({ params }: Params) {
             </Link>
 
             <header className="mt-10">
-                {award && <p className="mb-4 w-fit bg-foreground px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-background">{project.award}</p>}
+                {project.featured ? (
+                    <FeaturedMark award={project.award} className="mb-4 w-fit" />
+                ) : (
+                    award && <p className="mb-4 w-fit bg-foreground px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-background">{project.award}</p>
+                )}
                 <p className="font-mono text-xs text-foreground/50">~/projects/{project.slug}</p>
                 <h1 className="mt-2 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">{project.title}</h1>
 

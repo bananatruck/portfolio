@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import { CATEGORIES, findProject, projects, type Project, type ProjectCategory } from "@/lib/projects";
 import { WorkCard } from "./work-card";
 
-type Filter = { kind: "all" } | { kind: "category"; value: ProjectCategory } | { kind: "tag"; value: string };
+type Filter = { kind: "all" } | { kind: "featured" } | { kind: "category"; value: ProjectCategory } | { kind: "tag"; value: string };
 
 const ALL: Filter = { kind: "all" };
 
 /** Pages the command line can jump to by name. */
 const PAGES: Record<string, string> = { whoami: "/about", blog: "/blog", research: "/research", story: "/story" };
 
-const HELP = "ls, filter <category|tag>, open <name>, cat <name>, clear, whoami, blog, research, story";
+const HELP = "ls, filter <category|tag|featured>, open <name>, cat <name>, clear, whoami, blog, research, story";
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, "-");
 
@@ -21,6 +21,7 @@ function parseFilter(word: string): Filter | undefined {
     const w = norm(word);
     if (!w) return undefined;
     if (w === "all") return ALL;
+    if (w === "featured" || w === "starred" || w === "star") return { kind: "featured" };
     const category = CATEGORIES.find((c) => norm(c.label) === w || norm(c.value) === w)?.value;
     if (category) return { kind: "category", value: category };
     const tag = projects.flatMap((p) => p.tags).find((t) => norm(t) === w);
@@ -29,6 +30,7 @@ function parseFilter(word: string): Filter | undefined {
 
 function matches(project: Project, filter: Filter): boolean {
     if (filter.kind === "all") return true;
+    if (filter.kind === "featured") return !!project.featured;
     if (filter.kind === "category") return project.category === filter.value;
     return project.tags.some((t) => norm(t) === norm(filter.value));
 }
@@ -36,6 +38,7 @@ function matches(project: Project, filter: Filter): boolean {
 function describe(filter: Filter, count: number): string {
     const n = `${count} ${count === 1 ? "project" : "projects"}`;
     if (filter.kind === "all") return n;
+    if (filter.kind === "featured") return `${n} featured`;
     if (filter.kind === "category") return `${n} in ${CATEGORIES.find((c) => c.value === filter.value)?.label.toLowerCase() ?? filter.value}`;
     return `${n} tagged ${filter.value}`;
 }
@@ -151,7 +154,10 @@ export function ProjectsIndex() {
         }
     };
 
-    const same = (a: Filter, b: Filter) => a.kind === b.kind && (a.kind === "all" || (b.kind !== "all" && a.value === b.value));
+    const same = (a: Filter, b: Filter) => {
+        if (a.kind === "all" || a.kind === "featured" || b.kind === "all" || b.kind === "featured") return a.kind === b.kind;
+        return a.kind === b.kind && a.value === b.value;
+    };
 
     return (
         <>
