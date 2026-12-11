@@ -27,7 +27,8 @@ export default function BlogIndexPage() {
                     <p className="text-xs text-foreground/60 mb-3">
                         <span className="text-current font-bold">kesh@site</span>:<span className="font-bold">~/blog</span>$ ls -t
                     </p>
-                    <h1 className="text-3xl sm:text-4xl font-black font-display uppercase tracking-tighter leading-none mb-3">
+                    <p className="mb-2 font-mono text-xs text-foreground/50">~/blog</p>
+                    <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                         Notes
                     </h1>
                     <p className="font-read text-sm sm:text-base leading-relaxed text-foreground/80">

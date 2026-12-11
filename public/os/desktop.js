@@ -50,7 +50,7 @@ const THEMES = [['Terminal', 0, 0], ['Dune', 1, 4], ['Glacier', 2, 1], ['Neon', 
 const cursorAccent = c => (c ? document.documentElement.style.setProperty('--kc-accent', c) : document.documentElement.style.removeProperty('--kc-accent'));
 
 function loadSettings() {
-  const base = { wallpaper: 0, accent: 0, widgets: true, icons: true, clock24: false, seconds: false, brightness: 100, night: false, wifi: true, dnd: false, motion: true, dock: 'm' };
+  const base = { wallpaper: 0, accent: 5, widgets: true, icons: true, clock24: false, seconds: false, brightness: 100, night: false, wifi: true, dnd: false, motion: true, dock: 'm' };
   try { return { ...base, ...JSON.parse(localStorage.getItem('kesh_os:settings') || '{}') }; } catch { return base; }
 }
 

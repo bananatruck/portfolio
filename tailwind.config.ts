@@ -53,6 +53,14 @@ const config: Config = {
                 // Reading text: paragraphs, one-liners and the blog. Same family as the display headings.
                 read: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
             },
+            // The site reads lighter than Tailwind's defaults: "bold" is semibold and "black" is bold.
+            fontWeight: {
+                medium: "500",
+                semibold: "500",
+                bold: "600",
+                extrabold: "600",
+                black: "700",
+            },
             backgroundImage: {
                 "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
                 "gradient-conic":

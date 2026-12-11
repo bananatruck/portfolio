@@ -4,13 +4,13 @@ import { ThemeProvider } from "next-themes";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
-        // storageKey is versioned so devices holding an older saved "light"
-        // preference fall back to the dark default on their next visit.
+        // storageKey is versioned so devices holding an older saved "dark"
+        // preference fall back to the light default on their next visit.
         <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="light"
             enableSystem={false}
-            storageKey="theme-dark-default"
+            storageKey="theme-light-default"
         >
             {children}
         </ThemeProvider>

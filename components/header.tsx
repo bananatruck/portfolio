@@ -10,6 +10,7 @@ const navItems = [
     { name: 'projects', href: '#projects', isDownload: false },
     { name: 'story', href: '/story', isDownload: false },
     { name: 'research', href: '/research', isDownload: false },
+    { name: 'blog', href: '/blog', isDownload: false },
     { name: 'resume', href: '/keshav-jindal-resume.pdf', isDownload: true },
 ];
 
@@ -28,7 +29,7 @@ export function Header() {
                 </div>
 
                 {/* Terminal-style Navigation */}
-                <div className="flex items-center gap-2.5 sm:gap-6 font-mono text-[11px] sm:text-sm min-w-0">
+                <div className="flex items-center gap-2 sm:gap-6 font-mono text-[10px] sm:text-sm min-w-0">
                     {navItems.map((item) => {
                         if (item.isDownload) {
                             return (

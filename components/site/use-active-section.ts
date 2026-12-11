@@ -20,7 +20,7 @@ export function useActiveSection(ids: string[]): string {
             // At the very bottom the last section wins, even if it is short.
             if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
                 const last = [...list].reverse().find((id) => document.getElementById(id));
-                if (last && last !== "elsewhere") current = last;
+                if (last) current = last;
             }
             setActive(current);
         };

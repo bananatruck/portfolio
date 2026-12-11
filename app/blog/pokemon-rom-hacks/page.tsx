@@ -159,7 +159,7 @@ function searchUrl(query: string) {
 
 export default function PokemonRomHacksPage() {
     return (
-        <article className="py-12 sm:py-16 bg-background text-foreground">
+        <article className="pt-24 pb-20 sm:pt-28 bg-background text-foreground">
             <div className="max-w-3xl mx-auto px-4 sm:px-6">
                 <Link
                     href="/#about"
@@ -172,7 +172,8 @@ export default function PokemonRomHacksPage() {
                     <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-foreground/60 mb-3">
                         Field Notes
                     </p>
-                    <h1 className="text-3xl sm:text-5xl font-black font-display uppercase tracking-tighter leading-none mb-4">
+                    <p className="mb-2 font-mono text-xs text-foreground/50">~/blog/pokemon-rom-hacks</p>
+                    <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                         Pokemon ROM Hacks
                     </h1>
                     <p className="font-read text-sm sm:text-base leading-relaxed text-foreground/85">

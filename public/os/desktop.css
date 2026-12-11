@@ -1,5 +1,5 @@
 /* ============ 03 / KESH_OS ============ */
-.stage-desktop { --accent:#15ca91; --top:32px; --glass:rgba(12,16,14,.55); --glass-line:rgba(241,240,233,.14);
+.stage-desktop { --accent:#e8e8e2; --top:32px; --glass:rgba(12,16,14,.55); --glass-line:rgba(241,240,233,.14);
   position:relative; height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); min-height:min(600px, 100dvh); overflow:hidden; background:#070a08; user-select:none; }
 .stage-desktop.is-night::after { content:''; position:absolute; inset:0; z-index:95; pointer-events:none; background:rgba(255,150,40,.12); mix-blend-mode:multiply; }
 .os-shade { position:absolute; inset:0; z-index:94; pointer-events:none; }

@@ -1,6 +1,7 @@
 // Every project on the site lives here: the projects section, the modal,
 // the terminal commands and the /projects/<slug> info pages all read this list.
 // Copy is taken from each project's README. Keep it factual.
+// The order is deliberate: most complex and most complete first.
 
 export type ProjectCategory = "Hackathon" | "Research" | "Tool" | "Web" | "App";
 
@@ -26,7 +27,7 @@ export type Project = {
     /** Hackathon or challenge the project was built for. */
     event?: string;
     eventUrl?: string;
-    /** For example "with Lucas Hoang and Erik Nguyen". */
+    /** For example "a team of three". */
     team?: string;
     tags: string[];
     github?: string;
@@ -63,7 +64,7 @@ export const projects: Project[] = [
         status: "Live",
         award: "Winner, SpacetimeDB sponsor track",
         event: "Cal Hacks 13.0",
-        team: "with Lucas Hoang and Erik Nguyen",
+        team: "a team of three",
         tags: ["SpacetimeDB", "SvelteKit", "TypeScript", "Tailwind CSS", "Multi-agent", "MCP"],
         github: "https://github.com/3nvyx/luyten",
         demo: "https://3nvyx.github.io/luyten/",
@@ -98,8 +99,8 @@ export const projects: Project[] = [
                 body: "1,085 tests pass across the workspace, 156 of them for the ledger engine alone. CI runs every database gate and refusal against a real SpacetimeDB on every pull request, so an agent that is jailbroken, hallucinates or ignores its instructions is shown to get a refusal.",
             },
             {
-                title: "Cal Hacks 13.0",
-                body: "A team build with Lucas Hoang and Erik Nguyen at Cal Hacks 13.0 in October 2026, where it won the SpacetimeDB sponsor track. The demo runs end to end with zero API keys: scripted agents drive the real accounting engines through the same identities and reducers as live ones.",
+                title: "The demo",
+                body: "The demo runs end to end with zero API keys: scripted agents drive the real accounting engines through the same identities and reducers as live ones. A full close against live models cost $4.92.",
             },
         ],
     },
@@ -139,41 +140,38 @@ export const projects: Project[] = [
         ],
     },
     {
-        slug: "kesh-os",
-        title: "KESH_OS",
-        tagline: "This portfolio, rebuilt as a desktop that boots in the browser, with windows you can drag, resize and snap.",
+        slug: "launchguard",
+        title: "LaunchGuard",
+        tagline: "Audit a repo, test it in a rootless sandbox and get a deployment pull request you can review.",
         description:
-            "KESH_OS is the desktop version of this site. Projects, the Elsewhere shelves, music, a terminal and a Game Boy Advance open as windows on a desktop with a top bar and a dock. It is plain HTML, CSS and JavaScript with no framework and no build step, and it also ships as a standalone template anyone can fill with their own work.",
+            "Local-first deployment intelligence platform. Audits security with Trivy and OSV-Scanner, simulates rootless Podman OCI sandboxes, and generates reviewable PRs. Verified 40/40 fixture suite.",
         year: "2026",
-        category: "Web",
-        status: "Live",
-        tags: ["JavaScript", "HTML", "CSS", "ES modules", "No build step"],
-        github: "https://github.com/bananatruck/webos_portfolio",
-        demo: "/os",
-        demoLabel: "Boot KESH_OS",
-        image: "/project-previews/kesh-os.webp",
-        imageAlt: "The KESH_OS desktop: a top bar, a dock and desktop icons over an ink mountain wallpaper",
+        category: "Tool",
+        status: "In progress",
+        tags: ["Rust", "Podman", "OCI", "Security", "Trivy", "Tauri"],
+        github: "https://github.com/bananatruck/launchguard",
+        demo: "https://bananatruck.github.io/launchguard/",
+        demoLabel: "Visit site",
+        image: "/project-previews/launchguard.webp",
+        imageAlt: "The LaunchGuard site: ship with proof, not guesswork, next to a terminal running launchguard audit",
+        embeddable: true,
         featured: true,
         sections: [
             {
-                title: "The idea",
-                body: "A portfolio is usually a page you scroll. I wanted one you could use: the same projects and the same interests, but as files, apps and windows. The K. mark in the corner of this site is the power switch. Press it and the page collapses like a CRT switching off, down to one dot, and the desktop boots from that dot.",
+                title: "The problem",
+                body: "Getting an unfinished project online means knowing how it builds, what its dependencies expose and whether it actually runs, ideally without executing unknown code on your own machine or handing a service your credentials up front.",
             },
             {
-                title: "What is on the desktop",
-                body: "PROJECT.EXE, a Files app with a case file per project, a terminal, the Elsewhere shelves, the KESH_BOY console, a music player, Scribble, a calculator, a system monitor, a camera, the resume, mail and settings. Research and the blog open as windows that frame the real pages of this site. Settings cover wallpapers, the dock, brightness, night mode and motion.",
+                title: "What it does",
+                body: "LaunchGuard inspects a local repository or GitHub URL, works out how the project is built, normalizes Trivy and OSV-Scanner findings into one schema, tests it in an isolated environment, can use a local model through Ollama to explain failures, and generates a reviewable deployment pull request. That pull request is the most privileged thing it ever produces.",
             },
             {
-                title: "How it is built",
-                body: "Around 190 KB of hand-written JavaScript and CSS served as static files, loaded as ES modules. There is no framework, no bundler and nothing to install. The window manager handles dragging, resizing and snapping, the top bar and dock follow GNOME, and the window buttons follow macOS, all in the site's paper and ink. Every fact it shows comes from one data file.",
+                title: "How it works",
+                body: "A Rust engine drives both the CLI and a Tauri desktop app through the same typed events. Every stage writes a typed, versioned record, and nothing that changes the world happens without an approval bound to a content digest. Builds run through rootless Podman (Podman Machine on macOS and Windows) in a staged workspace, and credentials are asked for once, at publication.",
             },
             {
-                title: "A template, not only a page",
-                body: "The desktop is also published on its own as webos_portfolio. It ships with my content as a worked example and none of my media. You change three files: a config with the system name and login, a data file with your profile and projects, and the page title.",
-            },
-            {
-                title: "Things I kept honest",
-                body: "It respects reduced motion, the windows work with a keyboard, and the framed pages only load when the host site allows framing. If you set no website in the config, the page windows and the log out button hide instead of breaking.",
+                title: "Status",
+                body: "Phases 1 and 2 audit and plan only: they report what trusted scanners found and what LaunchGuard proposes to run, and never claim a project is secure. V1 targets React/Vite, Next.js, FastAPI and Rust Axum projects, with Cloudflare Pages and Render configuration.",
             },
         ],
     },
@@ -217,38 +215,105 @@ export const projects: Project[] = [
         ],
     },
     {
-        slug: "launchguard",
-        title: "LaunchGuard",
-        tagline: "Audit a repo, test it in a rootless sandbox and get a deployment pull request you can review.",
+        slug: "docweave",
+        title: "DocWeave",
+        tagline: "A policy-aware, distributed documentation crawler in Go with crash-safe PostgreSQL work leases.",
         description:
-            "Local-first deployment intelligence platform. Audits security with Trivy and OSV-Scanner, simulates rootless Podman OCI sandboxes, and generates reviewable PRs. Verified 40/40 fixture suite.",
+            "Policy-aware, distributed documentation crawler in Go with PostgreSQL SKIP LOCKED lease work queues for crash recovery, host rate limiting, and Grafana observability. It honors robots.txt, identifies itself and stays inside explicit host boundaries.",
         year: "2026",
         category: "Tool",
-        status: "In progress",
-        tags: ["Rust", "Podman", "OCI", "Security", "Trivy", "Tauri"],
-        github: "https://github.com/bananatruck/launchguard",
-        demo: "https://bananatruck.github.io/launchguard/",
+        status: "Prototype",
+        tags: ["Go", "PostgreSQL", "Prometheus", "Grafana", "Docker", "SSE"],
+        github: "https://github.com/bananatruck/docweave",
+        demo: "https://bananatruck.github.io/docweave/",
         demoLabel: "Visit site",
-        image: "/project-previews/launchguard.webp",
-        imageAlt: "The LaunchGuard site: ship with proof, not guesswork, next to a terminal running launchguard audit",
+        image: "/project-previews/docweave.webp",
+        imageAlt: "The DocWeave site: distributed crawling with a conscience",
         embeddable: true,
-        featured: true,
         sections: [
             {
-                title: "The problem",
-                body: "Getting an unfinished project online means knowing how it builds, what its dependencies expose and whether it actually runs, ideally without executing unknown code on your own machine or handing a service your credentials up front.",
-            },
-            {
                 title: "What it does",
-                body: "LaunchGuard inspects a local repository or GitHub URL, works out how the project is built, normalizes Trivy and OSV-Scanner findings into one schema, tests it in an isolated environment, can use a local model through Ollama to explain failures, and generates a reviewable deployment pull request. That pull request is the most privileged thing it ever produces.",
+                body: "Multiple stateless workers coordinate through a durable PostgreSQL frontier, enforce host-wide crawl delays, recover expired leases, suppress duplicate URLs and keep each distinct content version for change detection. It is a crawler, not a scraping-evasion toolkit.",
             },
             {
                 title: "How it works",
-                body: "A Rust engine drives both the CLI and a Tauri desktop app through the same typed events. Every stage writes a typed, versioned record, and nothing that changes the world happens without an approval bound to a content digest. Builds run through rootless Podman (Podman Machine on macOS and Windows) in a staged workspace, and credentials are asked for once, at publication.",
+                body: "PostgreSQL SKIP LOCKED leases give at-least-once delivery without an extra queue service. Workers share a host limits table, so adding replicas cannot multiply request rates. DNS and redirect validation guard against SSRF and DNS rebinding, and normalized URL hashes plus content hashes make ingestion idempotent.",
             },
             {
-                title: "Status",
-                body: "Phases 1 and 2 audit and plan only: they report what trusted scanners found and what LaunchGuard proposes to run, and never claim a project is secure. V1 targets React/Vite, Next.js, FastAPI and Rust Axum projects, with Cloudflare Pages and Render configuration.",
+                title: "Observability",
+                body: "Structured JSON logs, Prometheus metrics, a provisioned Grafana dashboard, readiness checks and live crawl progress over server-sent events. Docker Compose brings up the whole stack.",
+            },
+        ],
+    },
+    {
+        slug: "nijello",
+        title: "Nijello",
+        tagline: "An evolved bot for the Cal Hacks 13.0 ScrabbleBot arena, trained on about 17 million simulated matches in one night.",
+        description:
+            "Nijello plays sealed-bid letter auctions: six bots bid coins for tiles and race to spell high-scoring words. Its 48 strategy weights were evolved over about 17 million simulated matches on one NVIDIA DGX Spark, against statistical profiles of every competitive bot on the live server. A new strategy reaches the live bot only after it beats the current one on replays of its own real matches.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Released",
+        event: "Cal Hacks 13.0",
+        eventUrl: "https://scrabblebot.spacetimedb.com/",
+        team: "a team project",
+        tags: ["Evolution strategies", "CMA-ES", "Simulation", "SpacetimeDB", "Game AI"],
+        github: "https://github.com/bananatruck/scrabblebot-evo",
+        sections: [
+            {
+                title: "A simulator checked against reality",
+                body: "Most bots are tuned in a simulator and hoped to transfer. We replayed Nijello's real matches in ours and found it predicted 99% wins where reality said 31%. So we profiled every live bot's bidding with censored regression, since a losing bid is only known to be below the price paid, and calibrated until replays reproduced live prices, top bids and Nijello's own win rate. Only then did we train against it.",
+            },
+            {
+                title: "Evolution at scale",
+                body: "Training uses CMA-ES with common random numbers, a hall of fame of past champions, and peaks that must be confirmed on 3,000 fresh matches. An anagram-signature trie made a full match take 1 to 3 ms, which is what let 17 million training matches fit in one night.",
+            },
+            {
+                title: "Look-ahead in the endgame",
+                body: "The evolved policy decides in 0.2 ms and has most of a second to spare. In the last 12 auctions Nijello bids at once, then plays the rest of the match out hundreds of times against the actual opponents' profiles and replaces its bid when a candidate is clearly better. On replays of 67 real matches that raised the win rate from 63.4% to 69.8%.",
+            },
+            {
+                title: "Results",
+                body: "In the live arena on October 24, 2026, among 57 bots with three or more matches, Nijello peaked at 4th with a rating of 2145. It played 99 matches and won 34% of them, where a random seat at a six-bot table wins 17%, with an average place of 2.58.",
+            },
+        ],
+    },
+    {
+        slug: "kesh-os",
+        title: "KESH_OS",
+        tagline: "This portfolio, rebuilt as a desktop that boots in the browser, with windows you can drag, resize and snap.",
+        description:
+            "KESH_OS is the desktop version of this site. Projects, the Elsewhere shelves, music, a terminal and a Game Boy Advance open as windows on a desktop with a top bar and a dock. It is plain HTML, CSS and JavaScript with no framework and no build step, and it also ships as a standalone template anyone can fill with their own work.",
+        year: "2026",
+        category: "Web",
+        status: "Live",
+        tags: ["JavaScript", "HTML", "CSS", "ES modules", "No build step"],
+        github: "https://github.com/bananatruck/webos_portfolio",
+        demo: "/os",
+        demoLabel: "Boot KESH_OS",
+        image: "/project-previews/kesh-os.webp",
+        imageAlt: "The KESH_OS desktop: a top bar, a dock and desktop icons over an ink mountain wallpaper",
+        featured: true,
+        sections: [
+            {
+                title: "The idea",
+                body: "A portfolio is usually a page you scroll. I wanted one you could use: the same projects and the same interests, but as files, apps and windows. The K. mark in the corner of this site is the power switch. Press it and the page collapses like a CRT switching off, down to one dot, and the desktop boots from that dot.",
+            },
+            {
+                title: "What is on the desktop",
+                body: "PROJECT.EXE, a Files app with a case file per project, a terminal, the Elsewhere shelves, the KESH_BOY console, a music player, Scribble, a calculator, a system monitor, a camera, the resume, mail and settings. Research and the blog open as windows that frame the real pages of this site. Settings cover wallpapers, the dock, brightness, night mode and motion.",
+            },
+            {
+                title: "How it is built",
+                body: "Around 190 KB of hand-written JavaScript and CSS served as static files, loaded as ES modules. There is no framework, no bundler and nothing to install. The window manager handles dragging, resizing and snapping, the top bar and dock follow GNOME, and the window buttons follow macOS, all in the site's paper and ink. Every fact it shows comes from one data file.",
+            },
+            {
+                title: "A template, not only a page",
+                body: "The desktop is also published on its own as webos_portfolio. It ships with my content as a worked example and none of my media. You change three files: a config with the system name and login, a data file with your profile and projects, and the page title.",
+            },
+            {
+                title: "Things I kept honest",
+                body: "It respects reduced motion, the windows work with a keyboard, and the framed pages only load when the host site allows framing. If you set no website in the config, the page windows and the log out button hide instead of breaking.",
             },
         ],
     },
@@ -286,42 +351,6 @@ export const projects: Project[] = [
         ],
     },
     {
-        slug: "cyno",
-        title: "Cyno",
-        tagline: "What can I see tonight? A ranked list of visible objects with the reasoning, a sky chart and a night timeline.",
-        description:
-            "Cyno is the start of an agentic astronomy assistant. Milestone 1 is built: give it a latitude, longitude and date and it returns a ranked list of the objects you can actually see, with the reasoning behind every rank, a sky chart and a night timeline. It runs entirely in the browser with no keys, no server and no model calls.",
-        year: "2026",
-        category: "Web",
-        status: "Live",
-        tags: ["TypeScript", "React", "Vite", "Tailwind CSS", "Astronomy"],
-        github: "https://github.com/bananatruck/Cyno",
-        demo: "https://bananatruck.github.io/Cyno/",
-        demoLabel: "Open Cyno",
-        image: "/project-previews/cyno.webp",
-        imageAlt: "Cyno for Long Beach: a Go verdict, the sky chart and tonight's ranked targets",
-        embeddable: true,
-        featured: true,
-        sections: [
-            {
-                title: "The idea",
-                body: "An astronomy assistant that is useful because it knows where and when you are: what is actually observable given the Moon, cloud cover and light pollution, not just what is above the horizon. The first milestone is deliberately narrow, because a ranked list with the reasoning shown can be tested without any model in the loop.",
-            },
-            {
-                title: "What milestone 1 does",
-                body: "Pick a place, a date, your sky (city to dark site) and what you observe with. The verdict line says Go, Marginal or No-Go with the dark window and the Moon. The sky chart shows the dome above you, the night timeline is painted in the sky's real colour from sunset to sunrise, and every object in the ranked list opens to show the six factors behind its score. There is also a Red-Light Mode.",
-            },
-            {
-                title: "How it works",
-                body: "The observability engine is pure TypeScript, runs offline and is tested against USNO and JPL data. The web app is React and Vite, deployed to GitHub Pages from main. The exact ranking formula is written down in the spec.",
-            },
-            {
-                title: "What is next",
-                body: "The conversational assistant and notifications for eclipses, meteor showers, oppositions and ISS passes are designed but not built yet.",
-            },
-        ],
-    },
-    {
         slug: "agent-passport",
         title: "Agent Passport",
         tagline: "Review a partner site's AI agents once, and every visitor's browser checks they are still that exact version.",
@@ -339,7 +368,6 @@ export const projects: Project[] = [
         image: "/project-previews/agent-passport.webp",
         imageAlt: "The Tidewater Trip Desk demo with a Verified passport for the Harbor Ferry partner network",
         embeddable: true,
-        featured: true,
         sections: [
             {
                 title: "The problem",
@@ -356,37 +384,6 @@ export const projects: Project[] = [
             {
                 title: "The demo",
                 body: "Tidewater Trip Desk is itself an open agentic website. Its agent network links to three partner sites, and after one request they come back Verified, Changed and Refused. The Inspector shows why, including the hidden text it decoded.",
-            },
-        ],
-    },
-    {
-        slug: "csulb-tracker",
-        title: "CSULB Tracker",
-        tagline: "Check CSULB CS degree requirements, see what blocks each course and plan the last semesters.",
-        description:
-            "A static site that helps a CSULB Computer Science B.S. student check degree requirements, see what blocks each course, and plan the last semesters. It follows the 2026-27 catalog and covers the flowchart, electives, General Education (two patterns) and the graduation checklist. It is an unofficial helper, so the catalog and your ARR always win.",
-        year: "2026",
-        category: "Web",
-        status: "Live",
-        tags: ["JavaScript", "HTML", "CSS", "Static site"],
-        github: "https://github.com/bananatruck/CSULB-tracker",
-        demo: "https://bananatruck.github.io/CSULB-tracker/",
-        demoLabel: "Open the tracker",
-        image: "/project-previews/csulb-tracker.webp",
-        imageAlt: "The CSULB Tracker prerequisite flowchart, from math and science through the upper core",
-        embeddable: true,
-        sections: [
-            {
-                title: "What it covers",
-                body: "A prerequisite flowchart that shows which courses are open, in progress, completed or locked, electives by track (Software, Cyber, ML / AI), both General Education patterns, a semester planner, professors and the graduation checklist.",
-            },
-            {
-                title: "Where the data comes from",
-                body: "Degree rules and prerequisites come from the CSULB 2026-27 catalog and each course's catalog page, GE from the CSULB GE pages and approved-course lists, graduation rules from the catalog, professors from the CECS faculty pages, and ratings from dated RateMyProfessors snapshots, each with a link.",
-            },
-            {
-                title: "How it is built",
-                body: "No build step: plain HTML, CSS and JavaScript served as a static site, with tests run by Node's built-in test runner.",
             },
         ],
     },
@@ -427,6 +424,98 @@ export const projects: Project[] = [
         ],
     },
     {
+        slug: "cyno",
+        title: "Cyno",
+        tagline: "What can I see tonight? A ranked list of visible objects with the reasoning, a sky chart and a night timeline.",
+        description:
+            "Cyno is the start of an agentic astronomy assistant. Milestone 1 is built: give it a latitude, longitude and date and it returns a ranked list of the objects you can actually see, with the reasoning behind every rank, a sky chart and a night timeline. It runs entirely in the browser with no keys, no server and no model calls.",
+        year: "2026",
+        category: "Web",
+        status: "Live",
+        tags: ["TypeScript", "React", "Vite", "Tailwind CSS", "Astronomy"],
+        github: "https://github.com/bananatruck/Cyno",
+        demo: "https://bananatruck.github.io/Cyno/",
+        demoLabel: "Open Cyno",
+        image: "/project-previews/cyno.webp",
+        imageAlt: "Cyno for Long Beach: a Go verdict, the sky chart and tonight's ranked targets",
+        embeddable: true,
+        sections: [
+            {
+                title: "The idea",
+                body: "An astronomy assistant that is useful because it knows where and when you are: what is actually observable given the Moon, cloud cover and light pollution, not just what is above the horizon. The first milestone is deliberately narrow, because a ranked list with the reasoning shown can be tested without any model in the loop.",
+            },
+            {
+                title: "What milestone 1 does",
+                body: "Pick a place, a date, your sky (city to dark site) and what you observe with. The verdict line says Go, Marginal or No-Go with the dark window and the Moon. The sky chart shows the dome above you, the night timeline is painted in the sky's real colour from sunset to sunrise, and every object in the ranked list opens to show the six factors behind its score. There is also a Red-Light Mode.",
+            },
+            {
+                title: "How it works",
+                body: "The observability engine is pure TypeScript, runs offline and is tested against USNO and JPL data. The web app is React and Vite, deployed to GitHub Pages from main. The exact ranking formula is written down in the spec.",
+            },
+            {
+                title: "What is next",
+                body: "The conversational assistant and notifications for eclipses, meteor showers, oppositions and ISS passes are designed but not built yet.",
+            },
+        ],
+    },
+    {
+        slug: "claim-graph",
+        title: "Claim Graph",
+        tagline: "Finds the claims in a research agent's draft that rest on nothing, a superseded experiment, or a number the run never produced.",
+        description:
+            "AI research agents now run experiments and write the first draft of the paper, and some of that prose is not backed by anything they ran or read. Claim Graph reads the draft and the agent's run log into one graph and checks every claim against it: citations the bibliography never lists, runs that crashed, pilots a later experiment replaced, and numbers that do not match the run.",
+        year: "2026",
+        category: "Tool",
+        status: "Prototype",
+        tags: ["Rust", "Relate", "Cypher", "Graph database", "CLI"],
+        github: "https://github.com/bananatruck/claim-graph",
+        sections: [
+            {
+                title: "The problem",
+                body: "A draft can cite an experiment that never ran, a run that crashed, a citation missing from the bibliography, or an abstract that says 74.2% when the run produced 73.9%. The person who signs the paper has to catch these before a reviewer does.",
+            },
+            {
+                title: "What it checks",
+                body: "Claims link to sources, runs, experiments and numbers. A citation counts only if the bibliography lists it, a claim is supported only through a completed run, superseded experiments are followed to any depth, and every number in the text is walked back to the metric that produced it, or shown to have no source.",
+            },
+            {
+                title: "How it works",
+                body: "The draft (Markdown) and run log (JSON Lines) go into a single-file Relate graph store in one transaction, with Relate embedded as a Rust crate. Every answer is a Cypher query on the store, opened read-only. Which sentences count as claims is decided by one deterministic, replaceable function.",
+            },
+        ],
+    },
+    {
+        slug: "clanker-tracker",
+        title: "clanker.tracker",
+        tagline: "A local-first Chrome extension for job applications, wrapped in an idle RPG about being the villain.",
+        description:
+            "A local-first, open-source Chrome extension for people applying to a lot of jobs: parse your resume, scan it against the posting, fill the application, write a cover letter grounded in your evidence and log what you sent. It is wrapped in Clankerdom Deliverance, an idle RPG about being the villain.",
+        year: "2026",
+        category: "App",
+        status: "In progress",
+        tags: ["TypeScript", "React", "WXT", "Chrome Extension", "IndexedDB"],
+        github: "https://github.com/bananatruck/clanker.tracker",
+        demo: "https://bananatruck.github.io/clanker.tracker/",
+        demoLabel: "Visit site",
+        image: "/project-previews/clanker.webp",
+        imageAlt: "The clanker.tracker site with the Clankerdom Deliverance pixel art",
+        embeddable: true,
+        sections: [
+            {
+                title: "What it does",
+                body: "Seven tabs in a Chrome side panel: parse a PDF resume locally, scan it requirement by requirement against the job, fill any application form, write a cover letter, track what you sent and what it cost, and the Crusade, the game that makes you open it again tomorrow. Nothing is ever sent without your confirmation.",
+            },
+            {
+                title: "How it stays cheap",
+                body: "Form fields resolve through a five-tier chain, cheapest first: site selectors and autocomplete attributes, a memory of your accepted answers, a label matcher, fuzzy matching for typos, and only then one batched model call for whatever is left. You bring your own key, and it falls back to deterministic filling when the daily budget runs out.",
+            },
+            {
+                title: "Privacy",
+                body: "Your resume, answers, letters and history live in IndexedDB on your machine. There is no backend, no account and no telemetry, and the only network destination is the model provider whose key you supplied.",
+            },
+        ],
+    },
+    {
         slug: "show-me-where",
         title: "Show Me Where",
         tagline: "Checks each cited claim against its source and shows the exact source sentence behind every grade.",
@@ -459,32 +548,6 @@ export const projects: Project[] = [
         ],
     },
     {
-        slug: "claim-graph",
-        title: "Claim Graph",
-        tagline: "Finds the claims in a research agent's draft that rest on nothing, a superseded experiment, or a number the run never produced.",
-        description:
-            "AI research agents now run experiments and write the first draft of the paper, and some of that prose is not backed by anything they ran or read. Claim Graph reads the draft and the agent's run log into one graph and checks every claim against it: citations the bibliography never lists, runs that crashed, pilots a later experiment replaced, and numbers that do not match the run.",
-        year: "2026",
-        category: "Tool",
-        status: "Prototype",
-        tags: ["Rust", "Relate", "Cypher", "Graph database", "CLI"],
-        github: "https://github.com/bananatruck/claim-graph",
-        sections: [
-            {
-                title: "The problem",
-                body: "A draft can cite an experiment that never ran, a run that crashed, a citation missing from the bibliography, or an abstract that says 74.2% when the run produced 73.9%. The person who signs the paper has to catch these before a reviewer does.",
-            },
-            {
-                title: "What it checks",
-                body: "Claims link to sources, runs, experiments and numbers. A citation counts only if the bibliography lists it, a claim is supported only through a completed run, superseded experiments are followed to any depth, and every number in the text is walked back to the metric that produced it, or shown to have no source.",
-            },
-            {
-                title: "How it works",
-                body: "The draft (Markdown) and run log (JSON Lines) go into a single-file Relate graph store in one transaction, with Relate embedded as a Rust crate. Every answer is a Cypher query on the store, opened read-only. Which sentences count as claims is decided by one deterministic, replaceable function.",
-            },
-        ],
-    },
-    {
         slug: "agent-receipts",
         title: "agent-receipts",
         tagline: "Checks a coding agent's report against local Git evidence and command logs: confirmed, contradicted or not checkable.",
@@ -507,6 +570,146 @@ export const projects: Project[] = [
             {
                 title: "Why it is strict",
                 body: "A crashed test binary contradicts even a matching assertion count, rename detection is not left to repository settings, and paths are literal. The point is that a report claiming success cannot pass on wording alone.",
+            },
+        ],
+    },
+    {
+        slug: "devflow-agent",
+        title: "DevFlow Agent",
+        tagline: "A LangGraph workflow agent: paste a feature request, get a branch, a patch and a test summary.",
+        description:
+            "A LangGraph developer-workflow agent that turns a feature request into a branch, a patch and a test summary. The graph runs plan, checklist, execute, validate and summary, with a retry path when validation fails. A FastAPI app wraps it and a Next.js dashboard sits over the same loop.",
+        year: "2026",
+        category: "Tool",
+        status: "In progress",
+        tags: ["Python", "LangGraph", "FastAPI", "Next.js", "DeepSeek", "Docker"],
+        github: "https://github.com/bananatruck/DevFlow",
+        sections: [
+            {
+                title: "What is implemented",
+                body: "The five-node LangGraph workflow with a retry and repair loop, tools for Git operations, repository inspection (Python's standard ast module) and a sandbox, LLM adapters for DeepSeek and Kimi, FastAPI routes and a Next.js dashboard shell.",
+            },
+            {
+                title: "Honest scope",
+                body: "The README describes the code that is in the tree, not the product planned around it. Earlier claims of tree-sitter, RAG, Redis and auth were removed because none of them are used by the workflow.",
+            },
+            {
+                title: "Status",
+                body: "Auth and RAG wait until the loop is demoable. CI runs the same pytest command as local development.",
+            },
+        ],
+    },
+    {
+        slug: "hubris",
+        title: "Hubris",
+        tagline: "A local-first tracker that turns what you meant to do this week and what you did into one honest score.",
+        description:
+            "Hubris is a local-first tracker for activities, habits and goals. It compares what you meant to do this week with what you did, and turns it into one score across Career, Health and Hobbies. The Chrome extension is working and tested; a mobile app is an Expo prototype.",
+        year: "2026",
+        category: "App",
+        status: "In progress",
+        tags: ["TypeScript", "React", "Chrome Extension", "IndexedDB", "Expo", "Turborepo"],
+        github: "https://github.com/bananatruck/Hubris",
+        demo: "https://bananatruck.github.io/Hubris/",
+        demoLabel: "Visit site",
+        image: "/project-previews/hubris.webp",
+        imageAlt: "The Hubris site: track everything that matters",
+        embeddable: true,
+        sections: [
+            {
+                title: "How the score works",
+                body: "Each activity has a weekly goal and an importance. An activity scores the share of its goal done this week, capped at 100, categories weigh activities by importance, and the overall score is 36% Career, 36% Health and 28% Hobbies. The weights live in one file as named constants, with hand-checked worked examples in the tests.",
+            },
+            {
+                title: "The extension",
+                body: "Today view with the score and one-tap logging, suggestions for what is worth doing next, an 8-week trend chart and a 12-week activity heatmap, full history, and a toolbar badge with this week's score. It also runs in Chrome's side panel.",
+            },
+            {
+                title: "Your data",
+                body: "Everything is stored in IndexedDB in your browser profile. The extension makes no network requests, has no analytics, and asks only for the side panel and alarms permissions.",
+            },
+        ],
+    },
+    {
+        slug: "employmentmaxxing",
+        title: "Employmentmaxxing",
+        tagline: "A self-hosted job tracker that pulls early-career listings from company career sources and drops dead links.",
+        description:
+            "A self-hosted job tracker for early-career roles. It collects listings straight from company career sources such as the Greenhouse and Lever APIs, checks every apply link and deactivates expired postings, scores each role against your resume with a 7-factor match score, and tracks applications on a Kanban board.",
+        year: "2026",
+        category: "Tool",
+        status: "Prototype",
+        tags: ["Python", "FastAPI", "SQLite", "APScheduler", "Gemini"],
+        github: "https://github.com/bananatruck/employmentmaxxing",
+        sections: [
+            {
+                title: "What it does",
+                body: "Scheduled scrapers pull internships, co-ops and new grad roles from official company career APIs and other sources, deduplicate them across sources, keep US and US-remote listings and drop senior roles. An async link checker marks expired postings inactive.",
+            },
+            {
+                title: "Matching and tracking",
+                body: "A deterministic 7-factor resume match engine, alongside the Gemini Flash API, rates each role against your background. Applications move across a six-stage Kanban board from Interested to Offer.",
+            },
+            {
+                title: "How it is built",
+                body: "FastAPI on Python with SQLite in WAL mode and APScheduler for background jobs; the frontend is plain HTML, CSS and JavaScript modules with Chart.js.",
+            },
+        ],
+    },
+    {
+        slug: "quick-bits",
+        title: "Quick Bits",
+        tagline: "A mobile app that trains attention with four short mini-games and keeps distracting apps locked until you do.",
+        description:
+            "Quick Bits is a mobile app for iOS and Android that trains attention with four short mini-games: Speed Read, Memory Games, Bomb Squad and River Run. Distracting apps stay locked until the player trains, and training earns minutes that unlock them for a while.",
+        year: "2026",
+        category: "App",
+        status: "In progress",
+        team: "with Team Megamind, CECS 491A senior project",
+        tags: ["iOS", "Android", "Mobile", "Games"],
+        sections: [
+            {
+                title: "The idea",
+                body: "Instead of only blocking distracting apps, Quick Bits makes the unlock something you earn: a few minutes of focused training buys a few minutes of the app.",
+            },
+            {
+                title: "The games",
+                body: "Speed Read, Memory Games, Bomb Squad and River Run, each short enough to play before opening the app you wanted.",
+            },
+            {
+                title: "Status",
+                body: "A team senior project in progress for CECS 491A at CSULB. The repository is private, so there are no public links yet.",
+            },
+        ],
+    },
+    {
+        slug: "csulb-tracker",
+        title: "CSULB Tracker",
+        tagline: "Check CSULB CS degree requirements, see what blocks each course and plan the last semesters.",
+        description:
+            "A static site that helps a CSULB Computer Science B.S. student check degree requirements, see what blocks each course, and plan the last semesters. It follows the 2026-27 catalog and covers the flowchart, electives, General Education (two patterns) and the graduation checklist. It is an unofficial helper, so the catalog and your ARR always win.",
+        year: "2026",
+        category: "Web",
+        status: "Live",
+        tags: ["JavaScript", "HTML", "CSS", "Static site"],
+        github: "https://github.com/bananatruck/CSULB-tracker",
+        demo: "https://bananatruck.github.io/CSULB-tracker/",
+        demoLabel: "Open the tracker",
+        image: "/project-previews/csulb-tracker.webp",
+        imageAlt: "The CSULB Tracker prerequisite flowchart, from math and science through the upper core",
+        embeddable: true,
+        sections: [
+            {
+                title: "What it covers",
+                body: "A prerequisite flowchart that shows which courses are open, in progress, completed or locked, electives by track (Software, Cyber, ML / AI), both General Education patterns, a semester planner, professors and the graduation checklist.",
+            },
+            {
+                title: "Where the data comes from",
+                body: "Degree rules and prerequisites come from the CSULB 2026-27 catalog and each course's catalog page, GE from the CSULB GE pages and approved-course lists, graduation rules from the catalog, professors from the CECS faculty pages, and ratings from dated RateMyProfessors snapshots, each with a link.",
+            },
+            {
+                title: "How it is built",
+                body: "No build step: plain HTML, CSS and JavaScript served as a static site, with tests run by Node's built-in test runner.",
             },
         ],
     },
@@ -544,99 +747,6 @@ export const projects: Project[] = [
         ],
     },
     {
-        slug: "clanker-tracker",
-        title: "clanker.tracker",
-        tagline: "A local-first Chrome extension for job applications, wrapped in an idle RPG about being the villain.",
-        description:
-            "A local-first, open-source Chrome extension for people applying to a lot of jobs: parse your resume, scan it against the posting, fill the application, write a cover letter grounded in your evidence and log what you sent. It is wrapped in Clankerdom Deliverance, an idle RPG about being the villain.",
-        year: "2026",
-        category: "App",
-        status: "In progress",
-        tags: ["TypeScript", "React", "WXT", "Chrome Extension", "IndexedDB"],
-        github: "https://github.com/bananatruck/clanker.tracker",
-        demo: "https://bananatruck.github.io/clanker.tracker/",
-        demoLabel: "Visit site",
-        image: "/project-previews/clanker.webp",
-        imageAlt: "The clanker.tracker site with the Clankerdom Deliverance pixel art",
-        embeddable: true,
-        sections: [
-            {
-                title: "What it does",
-                body: "Seven tabs in a Chrome side panel: parse a PDF resume locally, scan it requirement by requirement against the job, fill any application form, write a cover letter, track what you sent and what it cost, and the Crusade, the game that makes you open it again tomorrow. Nothing is ever sent without your confirmation.",
-            },
-            {
-                title: "How it stays cheap",
-                body: "Form fields resolve through a five-tier chain, cheapest first: site selectors and autocomplete attributes, a memory of your accepted answers, a label matcher, fuzzy matching for typos, and only then one batched model call for whatever is left. You bring your own key, and it falls back to deterministic filling when the daily budget runs out.",
-            },
-            {
-                title: "Privacy",
-                body: "Your resume, answers, letters and history live in IndexedDB on your machine. There is no backend, no account and no telemetry, and the only network destination is the model provider whose key you supplied.",
-            },
-        ],
-    },
-    {
-        slug: "docweave",
-        title: "DocWeave",
-        tagline: "A policy-aware, distributed documentation crawler in Go with crash-safe PostgreSQL work leases.",
-        description:
-            "Policy-aware, distributed documentation crawler in Go with PostgreSQL SKIP LOCKED lease work queues for crash recovery, host rate limiting, and Grafana observability. It honors robots.txt, identifies itself and stays inside explicit host boundaries.",
-        year: "2026",
-        category: "Tool",
-        status: "Prototype",
-        tags: ["Go", "PostgreSQL", "Prometheus", "Grafana", "Docker", "SSE"],
-        github: "https://github.com/bananatruck/docweave",
-        demo: "https://bananatruck.github.io/docweave/",
-        demoLabel: "Visit site",
-        image: "/project-previews/docweave.webp",
-        imageAlt: "The DocWeave site: distributed crawling with a conscience",
-        embeddable: true,
-        sections: [
-            {
-                title: "What it does",
-                body: "Multiple stateless workers coordinate through a durable PostgreSQL frontier, enforce host-wide crawl delays, recover expired leases, suppress duplicate URLs and keep each distinct content version for change detection. It is a crawler, not a scraping-evasion toolkit.",
-            },
-            {
-                title: "How it works",
-                body: "PostgreSQL SKIP LOCKED leases give at-least-once delivery without an extra queue service. Workers share a host limits table, so adding replicas cannot multiply request rates. DNS and redirect validation guard against SSRF and DNS rebinding, and normalized URL hashes plus content hashes make ingestion idempotent.",
-            },
-            {
-                title: "Observability",
-                body: "Structured JSON logs, Prometheus metrics, a provisioned Grafana dashboard, readiness checks and live crawl progress over server-sent events. Docker Compose brings up the whole stack.",
-            },
-        ],
-    },
-    {
-        slug: "hubris",
-        title: "Hubris",
-        tagline: "A local-first tracker that turns what you meant to do this week and what you did into one honest score.",
-        description:
-            "Hubris is a local-first tracker for activities, habits and goals. It compares what you meant to do this week with what you did, and turns it into one score across Career, Health and Hobbies. The Chrome extension is working and tested; a mobile app is an Expo prototype.",
-        year: "2026",
-        category: "App",
-        status: "In progress",
-        tags: ["TypeScript", "React", "Chrome Extension", "IndexedDB", "Expo", "Turborepo"],
-        github: "https://github.com/bananatruck/Hubris",
-        demo: "https://bananatruck.github.io/Hubris/",
-        demoLabel: "Visit site",
-        image: "/project-previews/hubris.webp",
-        imageAlt: "The Hubris site: track everything that matters",
-        embeddable: true,
-        sections: [
-            {
-                title: "How the score works",
-                body: "Each activity has a weekly goal and an importance. An activity scores the share of its goal done this week, capped at 100, categories weigh activities by importance, and the overall score is 36% Career, 36% Health and 28% Hobbies. The weights live in one file as named constants, with hand-checked worked examples in the tests.",
-            },
-            {
-                title: "The extension",
-                body: "Today view with the score and one-tap logging, suggestions for what is worth doing next, an 8-week trend chart and a 12-week activity heatmap, full history, and a toolbar badge with this week's score. It also runs in Chrome's side panel.",
-            },
-            {
-                title: "Your data",
-                body: "Everything is stored in IndexedDB in your browser profile. The extension makes no network requests, has no analytics, and asks only for the side panel and alarms permissions.",
-            },
-        ],
-    },
-    {
         slug: "almanack",
         title: "Almanack",
         tagline: "Log, rate, review and list film, television, anime, manga and books in one catalogue.",
@@ -664,58 +774,6 @@ export const projects: Project[] = [
             {
                 title: "Status",
                 body: "In development. The landing page is deployed; the app itself runs locally against your own Postgres database.",
-            },
-        ],
-    },
-    {
-        slug: "employmentmaxxing",
-        title: "Employmentmaxxing",
-        tagline: "A self-hosted job tracker that pulls early-career listings from company career sources and drops dead links.",
-        description:
-            "A self-hosted job tracker for early-career roles. It collects listings straight from company career sources such as the Greenhouse and Lever APIs, checks every apply link and deactivates expired postings, scores each role against your resume with a 7-factor match score, and tracks applications on a Kanban board.",
-        year: "2026",
-        category: "Tool",
-        status: "Prototype",
-        tags: ["Python", "FastAPI", "SQLite", "APScheduler", "Gemini"],
-        github: "https://github.com/bananatruck/employmentmaxxing",
-        sections: [
-            {
-                title: "What it does",
-                body: "Scheduled scrapers pull internships, co-ops and new grad roles from official company career APIs and other sources, deduplicate them across sources, keep US and US-remote listings and drop senior roles. An async link checker marks expired postings inactive.",
-            },
-            {
-                title: "Matching and tracking",
-                body: "A deterministic 7-factor resume match engine, alongside the Gemini Flash API, rates each role against your background. Applications move across a six-stage Kanban board from Interested to Offer.",
-            },
-            {
-                title: "How it is built",
-                body: "FastAPI on Python with SQLite in WAL mode and APScheduler for background jobs; the frontend is plain HTML, CSS and JavaScript modules with Chart.js.",
-            },
-        ],
-    },
-    {
-        slug: "devflow-agent",
-        title: "DevFlow Agent",
-        tagline: "A LangGraph workflow agent: paste a feature request, get a branch, a patch and a test summary.",
-        description:
-            "A LangGraph developer-workflow agent that turns a feature request into a branch, a patch and a test summary. The graph runs plan, checklist, execute, validate and summary, with a retry path when validation fails. A FastAPI app wraps it and a Next.js dashboard sits over the same loop.",
-        year: "2026",
-        category: "Tool",
-        status: "In progress",
-        tags: ["Python", "LangGraph", "FastAPI", "Next.js", "DeepSeek", "Docker"],
-        github: "https://github.com/bananatruck/DevFlow",
-        sections: [
-            {
-                title: "What is implemented",
-                body: "The five-node LangGraph workflow with a retry and repair loop, tools for Git operations, repository inspection (Python's standard ast module) and a sandbox, LLM adapters for DeepSeek and Kimi, FastAPI routes and a Next.js dashboard shell.",
-            },
-            {
-                title: "Honest scope",
-                body: "The README describes the code that is in the tree, not the product planned around it. Earlier claims of tree-sitter, RAG, Redis and auth were removed because none of them are used by the workflow.",
-            },
-            {
-                title: "Status",
-                body: "Auth and RAG wait until the loop is demoable. CI runs the same pytest command as local development.",
             },
         ],
     },
@@ -806,32 +864,6 @@ export const projects: Project[] = [
             {
                 title: "Status",
                 body: "The repository is an early snapshot of the project; the version that was built and demoed is written up on Devpost.",
-            },
-        ],
-    },
-    {
-        slug: "quick-bits",
-        title: "Quick Bits",
-        tagline: "A mobile app that trains attention with four short mini-games and keeps distracting apps locked until you do.",
-        description:
-            "Quick Bits is a mobile app for iOS and Android that trains attention with four short mini-games: Speed Read, Memory Games, Bomb Squad and River Run. Distracting apps stay locked until the player trains, and training earns minutes that unlock them for a while.",
-        year: "2026",
-        category: "App",
-        status: "In progress",
-        team: "with Team Megamind, CECS 491A senior project",
-        tags: ["iOS", "Android", "Mobile", "Games"],
-        sections: [
-            {
-                title: "The idea",
-                body: "Instead of only blocking distracting apps, Quick Bits makes the unlock something you earn: a few minutes of focused training buys a few minutes of the app.",
-            },
-            {
-                title: "The games",
-                body: "Speed Read, Memory Games, Bomb Squad and River Run, each short enough to play before opening the app you wanted.",
-            },
-            {
-                title: "Status",
-                body: "A team senior project in progress for CECS 491A at CSULB. The repository is private, so there are no public links yet.",
             },
         ],
     },

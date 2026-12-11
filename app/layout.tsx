@@ -14,7 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 const spaceGrotesk = Space_Grotesk({
     subsets: ["latin"],
-    weight: ["500", "600", "700"],
+    weight: ["300", "400", "500", "600", "700"],
     variable: "--font-display",
 });
 // Only the secret game uses this, so keep it out of the preload set — it's
@@ -46,7 +46,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="dark" suppressHydrationWarning>
+        <html lang="en" suppressHydrationWarning>
             <body className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${pressStart.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/20`}>
                 <LoadingScreen />
                 <Script src="/kesh-cursor.js" strategy="afterInteractive" />

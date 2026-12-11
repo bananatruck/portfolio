@@ -79,7 +79,8 @@ export default function BlogPostPage({ params }: Params) {
                     <p className="font-mono text-[11px] font-bold text-foreground/60 mb-3 break-all">
                         <span className="text-current">~/blog</span>/{post.slug}
                     </p>
-                    <h1 className="text-3xl sm:text-5xl font-black font-display uppercase tracking-tighter leading-none mb-4 break-words">
+                    <p className="mb-2 font-mono text-xs text-foreground/50">~/blog</p>
+                    <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                         {post.title}
                     </h1>
                     <p className="font-read text-sm sm:text-base leading-relaxed text-foreground/80 mb-5">{post.summary}</p>

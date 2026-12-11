@@ -26,7 +26,7 @@ export default function StoryPage() {
                 <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> Home
             </Link>
 
-            <div className="mt-10 grid gap-x-16 lg:grid-cols-[minmax(0,44rem)_11rem] lg:justify-between">
+            <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-16 lg:grid-cols-[minmax(0,44rem)_11rem] lg:justify-between">
                 <div>
                     <section id="story" className="scroll-mt-24 pb-20">
                         <p className="font-mono text-xs text-foreground/50">~/story</p>
