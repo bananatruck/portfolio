@@ -66,12 +66,17 @@ html.kc-on, html.kc-on * { cursor: none !important; }
     selfFill = [];
     for (const sheet of document.styleSheets) { try { collect(sheet.cssRules); } catch { /* cross-origin sheet */ } }
   };
+  // Answers are kept per element (and dropped with the rule list), so moving over the same controls costs nothing.
+  let known = new WeakMap();
   const fillsItself = t => {
     const own = t.closest('[data-cursor]')?.getAttribute('data-cursor');
     if (own === 'self') return true;
     if (own === 'fill') return false;
-    if (!selfFill) scan();
-    return selfFill.some(sel => { try { return t.matches(sel) || !!t.querySelector(sel); } catch { return false; } });
+    if (!selfFill) { scan(); known = new WeakMap(); }
+    if (known.has(t)) return known.get(t);
+    const v = selfFill.some(sel => { try { return t.matches(sel) || !!t.querySelector(sel); } catch { return false; } });
+    known.set(t, v);
+    return v;
   };
 
   // A corner radius in px, so a circle and a square interpolate in step with the size.
@@ -101,20 +106,30 @@ html.kc-on, html.kc-on * { cursor: none !important; }
   const cur = { x: -100, y: -100, w: DOT, h: DOT, r: [DOT / 2, DOT / 2, DOT / 2, DOT / 2] };
   let frame = 0, last = 0;
 
+  // A control's corners and whether it is a bare link are read once when the pointer reaches it,
+  // not on every frame: getComputedStyle on each frame forced a style pass while scrolling.
+  let shape = null;
+  const shapeOf = t => {
+    if (shape && shape.t === t) return shape;
+    const cs = getComputedStyle(t);
+    shape = { t, bare: isBare(cs), r: [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius] };
+    return shape;
+  };
+
   const goal = () => {
     if (text) return { mode: 'text', x: px, y: py, w: 2, h: 20, r: [0, 0, 0, 0] };
     if (target && target.isConnected) {
       const b = target.getBoundingClientRect();
       if (self) return { mode: 'self', x: px, y: py, w: SELF, h: SELF, r: [SELF / 2, SELF / 2, SELF / 2, SELF / 2] };
       if (b.width && b.width <= MAX_W && b.height <= MAX_H && b.width * b.height <= MAX_AREA) {
-        const cs = getComputedStyle(target);
-        if (isBare(cs)) {
+        const cs = shapeOf(target);
+        if (cs.bare) {
           // No border and no background: the box is whatever the layout gave the link, which is rarely
           // even around the words. Wrap the content instead, with one margin all round.
           const c = contentBox(target);
           if (c) return { mode: 'fill', x: c.left + c.width / 2, y: c.top + c.height / 2, w: c.width + PAD_X * 2, h: c.height + PAD_Y * 2, r: [0, 0, 0, 0] };
         }
-        const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(v => corner(v, b.width, b.height));
+        const r = cs.r.map(v => corner(v, b.width, b.height));
         return { mode: 'fill', x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, r };
       }
       const s = down ? BIG - 3 : BIG;
@@ -140,24 +155,26 @@ html.kc-on, html.kc-on * { cursor: none !important; }
     cur.r = cur.r.map((r, i) => step(r, g.r[i]));
 
     const fill = g.mode === 'fill';
-    el.classList.toggle('is-on', on);
-    el.classList.toggle('is-fill', fill);
-    el.classList.toggle('is-down', down);
+    // Classes and styles are written only when they change: every write, even of the same value,
+    // invalidated style for the blended mark and repainted what lies under it.
+    flag(el, 'is-on', on);
+    flag(el, 'is-fill', fill);
+    flag(el, 'is-down', down);
     // The rim belongs to the small mark only; a filled control keeps its own single border.
-    rim.classList.toggle('is-on', on && g.mode !== 'fill' && g.mode !== 'self' && cur.w <= BIG + 2 && cur.h <= 22);
+    flag(rim, 'is-on', on && g.mode !== 'fill' && g.mode !== 'self' && cur.w <= BIG + 2 && cur.h <= 22);
 
-    const t = `translate3d(${cur.x - cur.w / 2}px, ${cur.y - cur.h / 2}px, 0)`;
-    const br = cur.r.map(r => r.toFixed(2) + 'px').join(' ');
-    for (const n of [el, rim]) {
-      n.style.width = cur.w + 'px';
-      n.style.height = cur.h + 'px';
-      n.style.borderRadius = br;
-      n.style.transform = t;
-    }
+    const t = `translate3d(${(cur.x - cur.w / 2).toFixed(1)}px, ${(cur.y - cur.h / 2).toFixed(1)}px, 0)`;
+    const w = cur.w.toFixed(1) + 'px', h = cur.h.toFixed(1) + 'px';
+    const br = cur.r.map(r => r.toFixed(1) + 'px').join(' ');
+    if (t !== drawn.t) { drawn.t = t; el.style.transform = rim.style.transform = t; }
+    if (w !== drawn.w || h !== drawn.h) { drawn.w = w; drawn.h = h; el.style.width = rim.style.width = w; el.style.height = rim.style.height = h; }
+    if (br !== drawn.br) { drawn.br = br; el.style.borderRadius = rim.style.borderRadius = br; }
 
     const moving = Math.abs(cur.x - g.x) > 0.3 || Math.abs(cur.y - g.y) > 0.3 || Math.abs(cur.w - g.w) > 0.3 || Math.abs(cur.h - g.h) > 0.3 || cur.r.some((r, i) => Math.abs(r - g.r[i]) > 0.3);
     if (moving) schedule(); else last = 0;
   };
+  const drawn = { t: '', w: '', h: '', br: '' };
+  const flag = (n, c, v) => { if (n.classList.contains(c) !== v) n.classList.toggle(c, v); };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
   const setBusy = on => el.classList.toggle('is-busy', on);
 
@@ -170,13 +187,16 @@ html.kc-on, html.kc-on * { cursor: none !important; }
   addEventListener('pointerover', e => {
     const t = e.target instanceof Element ? e.target : null;
     text = !!t?.closest(TEXT);
-    target = text ? null : t?.closest(CLICKABLE) || null;
+    const next = text ? null : t?.closest(CLICKABLE) || null;
+    if (next === target && !text) return;
+    target = next;
     self = !!target && fillsItself(target);
     schedule();
   }, { passive: true });
   addEventListener('pointerdown', () => { down = true; schedule(); }, { passive: true });
   addEventListener('pointerup', () => { down = false; schedule(); }, { passive: true });
-  addEventListener('scroll', schedule, { passive: true, capture: true });
+  // Only a filled control moves with the page; the dot sits under the pointer, which does not scroll.
+  addEventListener('scroll', () => { if (target && !self) schedule(); }, { passive: true, capture: true });
   addEventListener('resize', schedule, { passive: true });
   const hide = () => { on = false; schedule(); };
   document.addEventListener('pointerout', e => { if (!e.relatedTarget) hide(); });
@@ -184,16 +204,26 @@ html.kc-on, html.kc-on * { cursor: none !important; }
   // Stylesheets arrive late on client-side navigation; read them again when the page changes.
   new MutationObserver(() => { selfFill = null; }).observe(document.head, { childList: true });
 
+  // Leaving a page: let go of the control at once and return to the dot, so the page transition's
+  // pictures never hold a filled box that the next page would show over whatever lies there.
+  const drop = () => {
+    target = null; self = false; text = false;
+    const g = goal();
+    cur.x = g.x; cur.y = g.y; cur.w = g.w; cur.h = g.h; cur.r = g.r.slice();
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    paint(performance.now());
+  };
+
   // A same-origin link click breathes until the next page takes over.
   document.addEventListener('click', e => {
     const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
     if (!a || a.target === '_blank' || a.hasAttribute('download') || e.metaKey || e.ctrlKey || e.shiftKey) return;
     try {
       const url = new URL(a.href, location.href);
-      if (url.origin === location.origin && url.pathname !== location.pathname) { setBusy(true); setTimeout(() => setBusy(false), 1500); }
+      if (url.origin === location.origin && url.pathname !== location.pathname) { setBusy(true); setTimeout(() => setBusy(false), 1500); drop(); }
     } catch { /* not a URL */ }
   });
-  addEventListener('popstate', () => setBusy(false));
+  addEventListener('popstate', () => { setBusy(false); drop(); });
   addEventListener('pageshow', () => setBusy(false));
 
   // The fullscreen element is the only thing painted, so the cursor has to live inside it.
