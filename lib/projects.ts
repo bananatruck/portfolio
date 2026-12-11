@@ -199,8 +199,8 @@ const unsorted: Project[] = [
         github: "https://github.com/bananatruck/portfolio",
         demo: "/#elsewhere",
         demoLabel: "find",
-        image: "/project-previews/kesh-boy.svg",
-        imageAlt: "Line drawing of a handheld console with a D-pad, two buttons and KESH_BOY on its screen",
+        image: "/project-previews/kesh-boy.webp",
+        imageAlt: "KESH_BOY console menu with three skins to choose from",
         sections: [
             {
                 title: "Why it exists",
@@ -409,6 +409,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "pii-router",
+        clip: "/project-previews/clips/pii-router.mp4",
         complexity: 70,
         title: "PII Router",
         tagline: "Gemini Nano strips personal data on the device, the cloud model sees only placeholders, and the real values come back on the device.",
