@@ -70,7 +70,9 @@ export default function ProjectPage({ params }: Params) {
                     award && <p className="mb-4 w-fit bg-foreground px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-background">{project.award}</p>
                 )}
                 <p className="font-mono text-xs text-foreground/50">~/projects/{project.slug}</p>
-                <h1 className="mt-2 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">{project.title}</h1>
+                <h1 className="mt-2 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">
+                    <span data-vt={`vt-title-${project.slug}`} className="inline-block">{project.title}</span>
+                </h1>
 
                 <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-y border-foreground py-6 sm:grid-cols-4">
                     <div>

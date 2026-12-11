@@ -16,7 +16,7 @@ export default function ProjectsPage() {
                     <Link href="/" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold hover:underline underline-offset-4">
                         <ArrowLeft aria-hidden className="h-3.5 w-3.5" /> home
                     </Link>
-                    <h1 className="mt-4 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">Projects</h1>
+                    <h1 data-vt="vt-projects" className="mt-4 w-fit font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">Projects</h1>
                 </div>
             </div>
 

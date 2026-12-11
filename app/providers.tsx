@@ -1,6 +1,7 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
+import { PageTransitions } from "@/components/site/page-transitions";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
@@ -12,6 +13,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             enableSystem={false}
             storageKey="theme-light-default"
         >
+            <PageTransitions />
             {children}
         </ThemeProvider>
     );

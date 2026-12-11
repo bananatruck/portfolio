@@ -30,7 +30,7 @@ export default function StoryPage() {
                 <div>
                     <section id="story" className="scroll-mt-24 pb-20">
                         <p className="font-mono text-xs text-foreground/50">~/story</p>
-                        <h1 className="mt-2 font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">My story</h1>
+                        <h1 data-vt="vt-story" className="mt-2 w-fit font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl">My story</h1>
 
                         <p className="mt-10 font-display text-[1.6rem] font-normal leading-[1.2] tracking-tight sm:text-[1.9rem]">{story.lead}</p>
 

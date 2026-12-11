@@ -30,3 +30,7 @@ kbd { display:inline-block; min-width:18px; padding:2px 5px; border:1px solid cu
 .nav-k { height:32px; padding:0 10px; border:1px solid #55554f; background:transparent; color:var(--green); font:800 11px var(--mono); }
 
 
+
+/* Entering and leaving the desktop crossfades with the site where the browser supports it. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

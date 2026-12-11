@@ -80,7 +80,7 @@ export default function BlogPostPage({ params }: Params) {
                         <span className="text-current">~/blog</span>/{post.slug}
                     </p>
                     <p className="mb-2 font-mono text-xs text-foreground/50">~/blog</p>
-                    <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
+                    <h1 data-vt={`vt-post-${post.slug}`} className="w-fit font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                         {post.title}
                     </h1>
                     <p className="font-read text-sm sm:text-base leading-relaxed text-foreground/80 mb-5">{post.summary}</p>

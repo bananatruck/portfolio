@@ -58,7 +58,7 @@ export default function ResearchPage() {
                             Research · currently active
                         </p>
                         <p className="mb-2 font-mono text-xs text-foreground/50">~/research</p>
-                        <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
+                        <h1 data-vt="vt-research" className="w-fit font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                             <span className="border-b-3 border-foreground">Autonomous Research Agents</span>
                         </h1>
                         <div className={`${panel} p-5 sm:p-6 mt-6`}>

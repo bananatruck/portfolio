@@ -28,7 +28,7 @@ export function EntryList({ entries }: { entries: Entry[] }) {
 export function SectionHeading({ title, path, id }: { title: string; path?: string; id?: string }) {
     return (
         <div className="mb-8 flex items-end justify-between gap-4 border-b border-foreground pb-3">
-            <h2 id={id} className="font-display text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl">{title}</h2>
+            <h2 id={id} data-vt={id ? `vt-${id.replace(/-title$/, "")}` : undefined} className="w-fit font-display text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl">{title}</h2>
             {path && <span aria-hidden className="font-mono text-xs text-foreground/50">{path}</span>}
         </div>
     );

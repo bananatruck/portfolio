@@ -39,12 +39,14 @@ export function DemoPanel({ project }: { project: Project }) {
                     className="block w-full h-[70vh] min-h-[420px] max-h-[760px] bg-white"
                 />
             ) : project.image ? (
-                <ProjectPreview
-                    project={project}
-                    priority
-                    sizes="(min-width: 1024px) 1100px, 100vw"
-                    className="aspect-[16/10] w-full"
-                />
+                <div data-vt={`vt-cover-${project.slug}`}>
+                    <ProjectPreview
+                        project={project}
+                        priority
+                        sizes="(min-width: 1024px) 1100px, 100vw"
+                        className="aspect-[16/10] w-full"
+                    />
+                </div>
             ) : (
                 // No screenshot: a short README in the terminal instead of a big empty frame.
                 <div className="bg-neutral-950 text-neutral-200 p-5 sm:p-8 font-mono bg-[radial-gradient(#ffffff14_1px,transparent_1.2px)] [background-size:6px_6px]">

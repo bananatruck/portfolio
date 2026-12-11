@@ -173,7 +173,7 @@ export default function PokemonRomHacksPage() {
                         Field Notes
                     </p>
                     <p className="mb-2 font-mono text-xs text-foreground/50">~/blog/pokemon-rom-hacks</p>
-                    <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
+                    <h1 data-vt="vt-post-pokemon-rom-hacks" className="w-fit font-display text-5xl font-bold uppercase leading-none tracking-tighter sm:text-6xl mb-4 break-words">
                         Pokemon ROM Hacks
                     </h1>
                     <p className="font-read text-sm sm:text-base leading-relaxed text-foreground/85">

@@ -56,7 +56,7 @@ export function WorkCard({ project, sizes = "(min-width: 1024px) 30vw, (min-widt
     const award = awardLine(project);
     return (
         <Link href={`/projects/${project.slug}`} className="work-card">
-            <div className="work-frame relative aspect-[16/10] overflow-hidden border border-foreground bg-background">
+            <div data-vt={`vt-cover-${project.slug}`} className="work-frame relative aspect-[16/10] overflow-hidden border border-foreground bg-background">
                 <WorkCover project={project} sizes={sizes} priority={priority} />
                 {project.featured ? (
                     <FeaturedMark award={award} className="absolute left-0 top-0 z-[2]" />
@@ -65,7 +65,7 @@ export function WorkCard({ project, sizes = "(min-width: 1024px) 30vw, (min-widt
                 )}
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-3 border-b border-foreground pb-1.5">
-                <h3 className="min-w-0 font-display text-lg font-bold leading-tight">
+                <h3 data-vt={`vt-title-${project.slug}`} className="min-w-0 font-display text-lg font-bold leading-tight">
                     <span className="work-title">{project.title}</span>
                 </h3>
                 <span className="shrink-0 font-mono text-[11px] text-foreground/60">
