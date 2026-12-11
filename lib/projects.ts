@@ -63,6 +63,7 @@ export const CATEGORIES: { label: string; value: ProjectCategory }[] = [
 const unsorted: Project[] = [
     {
         slug: "luyten",
+        clip: "/project-previews/clips/luyten.mp4",
         complexity: 98,
         title: "Luyten",
         tagline: "Finance agents close a startup's books but can only propose. An Advisor agent rules and the CFO confirms.",
@@ -114,6 +115,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "gates",
+        clip: "/project-previews/clips/gates.mp4",
         complexity: 96,
         title: "G.A.T.E.S.",
         tagline: "A validity layer that traces every number a research agent reports back to a hashed execution run.",
@@ -148,6 +150,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "launchguard",
+        clip: "/project-previews/clips/launchguard.mp4",
         complexity: 92,
         title: "LaunchGuard",
         tagline: "Audit a repo, test it in a rootless sandbox and get a deployment pull request you can review.",
@@ -223,6 +226,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "docweave",
+        clip: "/project-previews/clips/docweave.mp4",
         complexity: 88,
         title: "DocWeave",
         tagline: "A policy-aware, distributed documentation crawler in Go with crash-safe PostgreSQL work leases.",
@@ -255,6 +259,9 @@ const unsorted: Project[] = [
     },
     {
         slug: "nijello",
+        image: "/project-previews/nijello.webp",
+        imageAlt: "Nijello match viewer: six bots bidding for letter tiles",
+        clip: "/project-previews/clips/nijello.mp4",
         complexity: 85,
         title: "Nijello",
         tagline: "An evolved bot that reached 1st on the Cal Hacks 13.0 ScrabbleBot ladder, trained on about 17 million simulated matches in one night.",
@@ -329,6 +336,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "nervtop",
+        clip: "/project-previews/clips/nervtop.mp4",
         complexity: 78,
         title: "nervtop",
         tagline: "A command-center system monitor for the Linux terminal, where three status cells vote on the machine's health.",
@@ -362,6 +370,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "agent-passport",
+        clip: "/project-previews/clips/agent-passport.mp4",
         complexity: 68,
         title: "Agent Passport",
         tagline: "Review a partner site's AI agents once, and every visitor's browser checks they are still that exact version.",
@@ -437,6 +446,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "cyno",
+        clip: "/project-previews/clips/cyno.mp4",
         complexity: 56,
         title: "Cyno",
         tagline: "What can I see tonight? A ranked list of visible objects with the reasoning, a sky chart and a night timeline.",
@@ -473,6 +483,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "claim-graph",
+        clip: "/project-previews/clips/claim-graph.mp4",
         image: "/project-previews/claim-graph.webp",
         imageAlt: "Terminal output of claim-graph audit listing unsupported claims",
         complexity: 62,
@@ -502,6 +513,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "clanker-tracker",
+        clip: "/project-previews/clips/clanker-tracker.mp4",
         complexity: 52,
         title: "clanker.tracker",
         tagline: "A local-first Chrome extension for job applications, wrapped in an idle RPG about being the villain.",
@@ -534,6 +546,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "show-me-where",
+        clip: "/project-previews/clips/show-me-where.mp4",
         complexity: 58,
         title: "Show Me Where",
         tagline: "Checks each cited claim against its source and shows the exact source sentence behind every grade.",
@@ -567,6 +580,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "agent-receipts",
+        clip: "/project-previews/clips/agent-receipts.mp4",
         image: "/project-previews/agent-receipts.webp",
         imageAlt: "Terminal output of agent-receipts checking two statements against a repository",
         complexity: 60,
@@ -596,6 +610,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "devflow-agent",
+        clip: "/project-previews/clips/devflow-agent.mp4",
         image: "/project-previews/devflow-agent.webp",
         imageAlt: "DevFlow landing page: Turn a feature request into PR-ready code",
         complexity: 54,
@@ -625,6 +640,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "hubris",
+        clip: "/project-previews/clips/hubris.mp4",
         complexity: 48,
         title: "Hubris",
         tagline: "A local-first Chrome extension that scores what you did this week against what you meant to do.",
@@ -713,6 +729,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "csulb-tracker",
+        clip: "/project-previews/clips/csulb-tracker.mp4",
         complexity: 36,
         title: "CSULB Tracker",
         tagline: "Check CSULB CS degree requirements, see what blocks each course and plan the last semesters.",
@@ -745,6 +762,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "bin-it-right",
+        clip: "/project-previews/clips/bin-it-right.mp4",
         complexity: 34,
         title: "Bin It Right",
         tagline: "Which Long Beach cart does it go in? The City's own rule, quoted word for word, with its source.",
@@ -811,6 +829,7 @@ const unsorted: Project[] = [
     },
     {
         slug: "jm-global-logistics",
+        clip: "/project-previews/clips/jm-global-logistics.mp4",
         complexity: 26,
         title: "JM Global Logistics",
         tagline: "The production website for a freight logistics company, with quote and tracking flows.",
