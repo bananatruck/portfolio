@@ -10,12 +10,12 @@ const icon = "grid h-9 w-9 place-items-center border border-[#f5f5f0]/40 hover:b
 /** The footer is the drawing itself: you look down at the boots, and the links sit in the black of the trousers. */
 export function Footer() {
     return (
-        <footer className="relative h-[31rem] w-full overflow-hidden bg-background sm:h-[36rem]">
-            <Image src="/images/contact.webp" alt="" fill sizes="100vw" className="object-cover object-[24%_30%] sm:object-[center_32%] mix-blend-multiply dark:mix-blend-normal" />
-            <div aria-hidden className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-background to-transparent" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[17rem] bg-gradient-to-t from-black via-black/80 to-transparent sm:h-52" />
+        <footer className="relative h-[25rem] w-full overflow-hidden bg-background sm:h-[21rem]">
+            <Image src="/images/contact.webp" alt="" fill sizes="100vw" className="object-cover object-[24%_30%] sm:object-[center_38%] mix-blend-multiply dark:mix-blend-normal" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[16rem] bg-gradient-to-t from-black via-black/80 to-transparent sm:h-36" />
 
-            <div className="absolute inset-x-0 bottom-0 pb-12 text-[#f5f5f0] sm:pb-9">
+            <div className="absolute inset-x-0 bottom-0 pb-10 text-[#f5f5f0] sm:pb-7">
                 <div className="mx-auto flex max-w-[70rem] flex-wrap items-end justify-between gap-x-10 gap-y-6 px-5 sm:px-8">
                     <div>
                         <p className="font-name text-[1.75rem] font-normal leading-none">{identity.short}</p>

@@ -592,6 +592,8 @@ const unsorted: Project[] = [
     },
     {
         slug: "devflow-agent",
+        image: "/project-previews/devflow-agent.webp",
+        imageAlt: "DevFlow landing page: Turn a feature request into PR-ready code",
         complexity: 54,
         title: "DevFlow Agent",
         tagline: "A LangGraph workflow agent: paste a feature request, get a branch, a patch and a test summary.",
@@ -651,6 +653,8 @@ const unsorted: Project[] = [
     },
     {
         slug: "employmentmaxxing",
+        image: "/project-previews/employmentmaxxing.webp",
+        imageAlt: "Employmentmaxxing landing page with a sample job feed",
         complexity: 44,
         title: "Employmentmaxxing",
         tagline: "A self-hosted job tracker that pulls early-career listings from company career sources and drops dead links.",

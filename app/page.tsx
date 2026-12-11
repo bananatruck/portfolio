@@ -84,7 +84,7 @@ export default function Home() {
 
                             <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
                                 {featured.map((project, i) => (
-                                    <WorkCard key={project.slug} project={project} lead={i === 0 && featured.length % 2 === 1} sizes={i === 0 ? "(min-width: 1024px) 58rem, 100vw" : "(min-width: 1024px) 28rem, (min-width: 640px) 50vw, 100vw"} priority={i < 2} />
+                                    <WorkCard key={project.slug} project={project} sizes="(min-width: 1024px) 28rem, (min-width: 640px) 50vw, 100vw" priority={i < 2} />
                                 ))}
                             </div>
 
