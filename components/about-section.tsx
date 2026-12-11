@@ -30,7 +30,7 @@ const SHELVES: { key: string; label: string; icon: typeof Feather; items: Item[]
     {
         key: "film", label: "Film", icon: Clapperboard, items: [
             { title: "Dead Poets Society", sub: "1989", image: "/images/dead-poets-society.webp" },
-            { title: "Perfect Blue", sub: "1997", image: "/images/perfect-blue.webp" },
+            { title: "Vertigo", sub: "1958", image: "/images/vertigo.webp" },
             { title: "Good Will Hunting", sub: "1997", image: "/images/good-will-hunting.webp" },
             { title: "Dune: Part Two", sub: "2024", image: "/images/dune-2.webp" },
         ]
@@ -44,7 +44,7 @@ const SHELVES: { key: string; label: string; icon: typeof Feather; items: Item[]
             { title: "Orb: On the Movements of the Earth", sub: "2024", image: "/images/Orb.webp" },
             { title: "Vinland Saga", sub: "2019", image: "/images/Vinland-Saga.webp" },
             { title: "Neon Genesis Evangelion", sub: "1995", image: "/images/evangelion.webp" },
-            { title: "Hunter X Hunter", sub: "2011", image: "/images/hunter-x-hunter.webp" },
+            { title: "Land of the Lustrous", sub: "2017", image: "/images/land-of-the-lustrous.webp" },
         ]
     },
     {
