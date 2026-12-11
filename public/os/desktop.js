@@ -127,7 +127,7 @@ export function initDesktop(stage) {
     resume: { title: 'Resume.pdf', icon: 'pdf', w: 680, h: 640, build: resumeApp },
     scribble: { title: 'Scribble', icon: 'scribble', w: 760, h: 540, build: () => scribbleApp() },
     calc: { title: 'Calculator', icon: 'calc', w: 300, h: 440, build: () => calculatorApp() },
-    monitor: { title: 'System Monitor', icon: 'monitor', w: 760, h: 600, build: () => monitorApp({ bootedAt, windowCount: () => wins.size }) },
+    monitor: { title: 'System Monitor', icon: 'monitor', w: 760, h: 600, build: () => monitorApp({ bootedAt, windowCount: () => wins.size, windows: () => [...wins].map(([k, w]) => ({ title: w.el.querySelector('.win-title').textContent, kind: k.startsWith('case:') ? 'case file' : 'app', openedAt: w.openedAt })) }) },
     camera: { title: 'Camera', icon: 'camera', w: 720, h: 640, build: () => cameraApp({ sticker: '/garchomp.gif' }) },
     shortcuts: { title: 'Keyboard Shortcuts', icon: 'keys', w: 420, h: 440, build: shortcutsApp },
     contact: { title: 'Mail', icon: 'mail', w: 520, h: 470, build: contactApp }
@@ -180,7 +180,7 @@ export function initDesktop(stage) {
     const content = (opts.build || app.build)(el);
     body.append(content.el || content);
     layer.append(el);
-    const rec = { el, content, prev: null };
+    const rec = { el, content, prev: null, openedAt: Date.now() };
     wins.set(key, rec);
     el.addEventListener('pointerdown', () => focus(key));
     bar.addEventListener('dblclick', e => { if (!e.target.closest('button')) toggleMax(key); });

@@ -253,44 +253,38 @@
 .calc-key.is-op { color:var(--paper); background:#1a1a19; } .calc-key.is-eq { background:var(--paper); color:var(--ink); border-color:var(--paper); }
 .app-keys { height:100%; padding:16px; background:#060606; font:11px var(--mono); overflow:auto; }
 .mon-h { margin:0 0 8px; color:var(--mute); font:800 9px var(--mono); letter-spacing:.08em; }
-/* System monitor: a solid system app, built from the same parts as Settings and Calculator. */
-.app-monitor { min-height:100%; padding:16px; display:grid; gap:12px; align-content:start; background:#060606; color:var(--paper); font:11px var(--mono); }
-.mon-top { display:flex; align-items:center; gap:12px; padding-bottom:10px; border-bottom:4px solid var(--paper); }
-.mon-top b { font:900 18px var(--display); letter-spacing:.06em; text-transform:uppercase; }
-.mon-top .mon-up { margin-left:auto; color:var(--mute); font:700 10px var(--mono); }
-.mon-live { display:inline-flex; align-items:center; gap:6px; color:var(--accent); font:800 9px var(--mono); letter-spacing:.08em; }
-.mon-live i { width:6px; height:6px; background:var(--accent); }
-.mon-gauges { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; padding:0 2px 2px 0; }
-.mon-gauge,.mon-card { border:1px solid var(--paper); border-radius:0; background:var(--ink); box-shadow:2px 2px 0 0 var(--paper); }
-.mon-gauge { display:flex; align-items:center; gap:10px; padding:10px; }
-.mon-ring { flex:none; width:44px; height:44px; }
-.mon-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
-.mon-ring circle { fill:none; stroke-width:6; }
-.mon-ring-bg { stroke:#f1f0e914; }
-.mon-ring-fg { stroke:var(--accent); transition:stroke-dasharray .6s ease; }
-.mon-gauge-txt { display:grid; min-width:0; }
-.mon-gauge-txt em { color:var(--mute); font:800 8px var(--mono); font-style:normal; letter-spacing:.08em; }
-.mon-gauge-txt b { font:800 16px/1.25 var(--mono); }
-.mon-gauge-txt span { color:var(--mute); font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.mon-gauge.is-na b { color:var(--mute); }
-.mon-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; padding:0 2px 2px 0; }
-.mon-card { padding:10px 12px 12px; min-width:0; }
-.mon-card header { display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:9px; }
-.mon-card header em { padding:2px 7px; background:var(--paper); color:var(--ink); font:800 8.5px var(--mono); font-style:normal; letter-spacing:.08em; }
-.mon-card header span { color:var(--paper); white-space:nowrap; }
-.mon-card-wide { grid-column:span 2; }
-@container (max-width:520px) { .mon-card-wide { grid-column:auto; } }
-.mon-chart { display:block; width:100%; height:84px; }
-.mon-bars { display:grid; gap:7px; }
-.mon-bar { display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:8px; font-size:9.5px; }
-.mon-bar span { color:var(--mute); text-transform:uppercase; }
-.mon-bar i { height:6px; background:#f1f0e912; }
-.mon-bar i b { display:block; height:100%; background:var(--accent); transition:width .6s ease; }
-.mon-bar em { font-style:normal; }
-.mon-specs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:0; }
-.mon-specs dt { color:var(--mute); font:800 8px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
-.mon-specs dd { margin:2px 0 0; }
-.mon-note { margin:0; color:var(--mute); font:10px/1.5 var(--read); }
+/* System monitor: Activity Monitor's layout in ink, paper and the accent. A 44px toolbar (live mark,
+   five tabs in one segmented control, uptime), a sortable table with zebra rows, a summary panel
+   (readings, the last minute charted, readings) and one honest note. */
+.app-monitor { height:100%; display:flex; flex-direction:column; background:#0b0c0b; color:var(--paper); font:500 12px/16px var(--sans); }
+.am-bar { flex:none; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:var(--s3); height:44px; padding:0 var(--s4); border-bottom:1px solid #f1f0e91a; background:#121312; }
+.am-live { display:inline-flex; align-items:center; gap:var(--s2); color:var(--mute); font:600 11px/1 var(--sans); letter-spacing:.04em; text-transform:uppercase; }
+.am-live i { width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.am-up { justify-self:end; color:var(--mute); font:500 12px var(--sans); font-variant-numeric:tabular-nums; }
+.am-tabs { display:flex; gap:2px; padding:2px; border-radius:8px; background:#f1f0e914; }
+.am-tabs button { height:24px; padding:0 var(--s3); border:1px solid transparent; border-radius:var(--r-ctl); background:transparent; color:var(--paper); font:600 12px/1 var(--sans); }
+.am-tabs button.is-on { background:var(--paper); color:var(--ink); }
+.am-table { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#f1f0e933 transparent; }
+.am-table table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.am-table th { position:sticky; top:0; z-index:1; height:28px; padding:0; border-bottom:1px solid #f1f0e91a; background:#0b0c0b; text-align:left; }
+.am-table th button { width:100%; height:28px; display:flex; align-items:center; gap:var(--s1); padding:0 var(--s4); border:1px solid transparent; border-radius:0; background:transparent; color:var(--mute); font:600 11px/1 var(--sans); text-align:inherit; }
+.am-table th.is-num button { justify-content:flex-end; }
+.am-table th[aria-sort] button { color:var(--paper); }
+.am-table th i { font-style:normal; color:var(--accent); }
+.am-table td { height:28px; max-width:280px; padding:0 var(--s4); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.am-table tr:nth-child(even) td { background:#f1f0e908; }
+.am-table .is-num { text-align:right; }
+.am-table td.is-na,.am-read dd.is-na { color:var(--mute); }
+.am-sum { flex:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr); gap:var(--s5); padding:var(--s4); border-top:1px solid #f1f0e91a; background:#121312; }
+.am-read { display:grid; align-content:start; gap:var(--s2); margin:0; }
+.am-read div { display:flex; justify-content:space-between; gap:var(--s3); }
+.am-read dt { color:var(--mute); }
+.am-read dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+.am-graph { display:flex; flex-direction:column; gap:var(--s1); margin:0; min-width:0; }
+.am-chart-label { color:var(--mute); font:600 11px/16px var(--sans); text-align:center; }
+.am-chart { display:block; width:100%; height:72px; border-radius:var(--r-ctl); background:#0b0c0b; }
+.am-note { flex:none; margin:0; padding:var(--s2) var(--s4) var(--s3); background:#121312; color:var(--mute); font:500 11px/16px var(--sans); }
+@container (max-width:560px) { .am-sum { grid-template-columns:1fr 1fr; } .am-graph { grid-column:1 / -1; order:-1; } .am-bar { grid-template-columns:auto 1fr; } .am-up { display:none; } .am-tabs { overflow-x:auto; } }
 /* Camera */
 .app-camera { position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:12px; background:#060606; }
 .cam-box { position:relative; width:min(100cqw - 24px, (100cqh - 96px) * 4 / 3); aspect-ratio:4 / 3; border-radius:0; overflow:hidden; background:#0c0c0b; touch-action:none; }

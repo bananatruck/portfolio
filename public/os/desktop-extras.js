@@ -86,7 +86,7 @@ export function calculatorApp() {
 // Every number is read from this browser tab. Anything the browser does not expose stays null
 // and is shown as n/a; nothing is simulated.
 const HIST = 60;
-const stats = { fps: [], heap: [], blocked: [], now: {} };
+const stats = { fps: [], heap: [], blocked: [], batt: [], now: {} };
 const subs = new Set();
 const hasLongTasks = typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('longtask');
 let frames = 0, lastT = 0, raf = 0, timer = 0, longMs = 0, observer = null, battery = null, storage = null, slow = 0;
@@ -105,12 +105,14 @@ function sample() {
   frames = 0; longMs = 0; lastT = t;
   const mem = performance.memory, con = navigator.connection;
   push(stats.heap, mem ? mem.usedJSHeapSize / 1048576 : null);
+  push(stats.batt, battery ? battery.level * 100 : null);
   if (slow++ % 10 === 0) navigator.storage?.estimate?.().then(e => { storage = e; }).catch(() => {});
   stats.now = {
     fps: stats.fps.at(-1), peakFps: Math.max(60, ...stats.fps), blocked: stats.blocked.at(-1),
     heapUsed: mem ? mem.usedJSHeapSize / 1048576 : null, heapLimit: mem ? mem.jsHeapSizeLimit / 1048576 : null,
     storageUsed: storage ? storage.usage / 1048576 : null, storageQuota: storage ? storage.quota / 1048576 : null,
     battery: battery ? Math.round(battery.level * 100) : null, charging: battery?.charging ?? null,
+    chargeTime: battery?.chargingTime ?? null, dischargeTime: battery?.dischargingTime ?? null,
     net: con ? { type: con.effectiveType, down: con.downlink, rtt: con.rtt } : null, online: navigator.onLine,
     threads: navigator.hardwareConcurrency || null, deviceMemory: navigator.deviceMemory || null,
     dom: document.getElementsByTagName('*').length, resources: resources()
@@ -137,7 +139,7 @@ export function watchStats(fn) {
 
 const accentOf = el => getComputedStyle(el).getPropertyValue('--accent').trim() || '#e8e8e2';
 // A line or bar chart on a canvas sized to its box. Null points are gaps.
-function chart(canvas, data, { max, bars = false, grid = 3 } = {}) {
+function chart(canvas, data, { max, bars = false, grid = 3, fit = false } = {}) {
   const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, ht = canvas.clientHeight;
   if (!w || !ht) return;
   if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(ht * dpr); }
@@ -146,7 +148,8 @@ function chart(canvas, data, { max, bars = false, grid = 3 } = {}) {
   g.clearRect(0, 0, w, ht);
   g.strokeStyle = '#f1f0e914'; g.lineWidth = 1;
   for (let i = 1; i <= grid; i++) { const y = Math.round(ht * i / (grid + 1)) + .5; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-  const step = w / (HIST - 1), x0 = w - (data.length - 1) * step, y = v => ht - 2 - Math.min(v, max) / max * (ht - 6);
+  // fit spreads a short series across the width; otherwise the newest point sits at the right edge.
+  const step = fit ? w / data.length : w / (HIST - 1), x0 = fit ? step / 2 : w - (data.length - 1) * step, y = v => ht - 2 - Math.min(v, max) / max * (ht - 6);
   if (bars) {
     g.fillStyle = acc;
     data.forEach((v, i) => { if (v == null) return; g.globalAlpha = .35 + Math.min(v, max) / max * .65; const hh = Math.max(1, ht - 2 - y(v)); g.fillRect(x0 + i * step - step * .35, ht - 2 - hh, step * .7, hh); });
@@ -167,61 +170,97 @@ function chart(canvas, data, { max, bars = false, grid = 3 } = {}) {
   const [lx, ly] = pts.at(-1);
   g.fillStyle = acc; g.beginPath(); g.arc(lx - 1, ly, 2.5, 0, Math.PI * 2); g.fill();
 }
-// A ring gauge: pct 0-100, or null for "not exposed".
-function gauge(label) {
-  const C = 2 * Math.PI * 26;
-  const svg = h('div', { class: 'mon-ring', html: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="mon-ring-bg"/><circle cx="32" cy="32" r="26" class="mon-ring-fg" stroke-dasharray="0 ${C}"/></svg>` });
-  const value = h('b'), sub = h('span');
-  const el = h('div', { class: 'mon-gauge' }, svg, h('div', { class: 'mon-gauge-txt' }, h('em', {}, label), value, sub));
-  const fg = svg.querySelector('.mon-ring-fg');
-  return { el, set(pct, text, detail = '') {
-    el.classList.toggle('is-na', pct == null);
-    fg.setAttribute('stroke-dasharray', `${pct == null ? 0 : Math.max(0, Math.min(100, pct)) / 100 * C} ${C}`);
-    value.textContent = pct == null ? 'n/a' : text; sub.textContent = pct == null ? 'not exposed' : detail;
-  } };
-}
 const mb = v => (v >= 1024 ? `${(v / 1024).toFixed(1)} GB` : `${v.toFixed(0)} MB`);
 const kb = b => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
 const avg = a => { const v = a.filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
 
-/* ---------- System monitor: a translucent panel of live charts ---------- */
-export function monitorApp({ bootedAt, windowCount }) {
-  const up = h('span', { class: 'mon-up' });
-  const g = { fps: gauge('FRAME RATE'), cpu: gauge('MAIN THREAD'), heap: gauge('JS HEAP'), disk: gauge('STORAGE'), batt: gauge('BATTERY') };
-  const card = (title, canvas, legend) => h('section', { class: 'mon-card' }, h('header', {}, h('em', {}, title), legend), canvas);
-  const fpsC = h('canvas', { class: 'mon-chart' }), cpuC = h('canvas', { class: 'mon-chart' }), heapC = h('canvas', { class: 'mon-chart' });
-  const fpsL = h('span'), cpuL = h('span'), heapL = h('span');
-  const loads = h('div', { class: 'mon-bars' });
-  const specs = h('dl', { class: 'mon-specs' });
-  const el = h('div', { class: 'app-monitor' },
-    h('header', { class: 'mon-top' }, h('span', { class: 'mon-live' }, h('i'), 'LIVE'), h('b', {}, 'SYSTEM MONITOR'), up),
-    h('div', { class: 'mon-gauges' }, Object.values(g).map(x => x.el)),
-    h('div', { class: 'mon-grid' },
-      card('FPS / 60S', fpsC, h('span', { title: 'min / avg / max' }, fpsL)), card('MAIN THREAD / 60S', cpuC, cpuL), card('JS HEAP / 60S', heapC, heapL),
-      h('section', { class: 'mon-card' }, h('header', {}, h('em', {}, 'LOADED THIS SESSION')), loads),
-      h('section', { class: 'mon-card mon-card-wide' }, h('header', {}, h('em', {}, 'DEVICE')), specs)),
-    h('p', { class: 'mon-note' }, 'Live readings from this browser tab. Main thread is the share of each second spent in long tasks (over 50 ms). Anything the browser does not expose shows n/a.'));
-  const render = ({ fps, heap, blocked, now: n }) => {
-    const s = Math.floor((Date.now() - bootedAt) / 1000);
-    up.textContent = `UP ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    g.fps.set(n.fps / n.peakFps * 100, `${n.fps}`, `fps of ${n.peakFps}`);
-    g.cpu.set(n.blocked, `${n.blocked}%`, 'busy');
-    g.heap.set(n.heapUsed == null ? null : n.heapUsed / n.heapLimit * 100, n.heapUsed == null ? '' : mb(n.heapUsed), n.heapLimit == null ? '' : `of ${mb(n.heapLimit)}`);
-    g.disk.set(n.storageUsed == null ? null : n.storageUsed / n.storageQuota * 100, n.storageUsed == null ? '' : `${(n.storageUsed / n.storageQuota * 100).toFixed(2)}%`, n.storageQuota == null ? '' : `of ${mb(n.storageQuota)}`);
-    g.batt.set(n.battery, `${n.battery}%`, n.charging ? 'charging' : 'on battery');
-    const f = fps.filter(x => x != null);
-    fpsL.textContent = `${Math.min(...f)} / ${Math.round(avg(f))} / ${Math.max(...f)}`;
-    cpuL.textContent = n.blocked == null ? 'n/a here' : `avg ${Math.round(avg(blocked))}%`;
-    heapL.textContent = n.heapUsed == null ? 'n/a here' : mb(n.heapUsed);
-    chart(fpsC, fps, { max: n.peakFps });
-    chart(cpuC, blocked, { max: 100, bars: true });
-    chart(heapC, heap, { max: Math.max(...heap.filter(x => x != null), 1) * 1.25 });
-    const groups = Object.entries(n.resources), top = Math.max(...groups.map(([, [, b]]) => b), 1);
-    loads.replaceChildren(...groups.map(([k, [count, bytes]]) => h('div', { class: 'mon-bar' }, h('span', {}, k), h('i', {}, h('b', { style: `width:${bytes / top * 100}%` })), h('em', {}, `${count} / ${kb(bytes)}`))));
-    const spec = [['CPU threads', n.threads ?? 'n/a'], ['Device memory', n.deviceMemory ? `~${n.deviceMemory} GB` : 'n/a'], ['Screen', `${screen.width} x ${screen.height} @ ${devicePixelRatio}x`],
-      ['Network', n.online ? (n.net ? `${n.net.type}, ${n.net.down} Mb/s, ${n.net.rtt} ms` : 'online') : 'offline'], ['DOM nodes', n.dom.toLocaleString()], ['Windows open', windowCount()]];
-    specs.replaceChildren(...spec.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, String(v)))));
+/* ---------- System monitor: Activity Monitor's layout, in Kesh's colours ---------- */
+// A toolbar with five tabs, a sortable table, and a summary panel below (readings left, the last
+// minute charted in the middle, more readings right). Every number comes from this browser tab.
+// Where the browser gives nothing, the cell says "not reported"; nothing is estimated or simulated.
+const NR = 'not reported';
+const ago = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const fileName = url => { try { const u = new URL(url); return decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || u.host); } catch { return url; } };
+const KIND = t => t === 'img' || t === 'image' ? 'Image' : t === 'script' ? 'Script' : t === 'css' || t === 'link' ? 'Style' : t === 'fetch' || t === 'xmlhttprequest' ? 'Fetch' : t === 'video' || t === 'audio' ? 'Media' : 'Other';
+const bytes = b => (b == null ? NR : b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : b >= 1024 ? `${Math.round(b / 1024)} KB` : `${b} B`);
+const files = () => performance.getEntriesByType('resource').map(r => ({ name: fileName(r.name), kind: KIND(r.initiatorType), size: r.encodedBodySize || r.transferSize || 0, time: Math.round(r.duration), proto: r.nextHopProtocol || NR, cached: r.transferSize === 0 && r.encodedBodySize > 0 }));
+
+export function monitorApp({ bootedAt, windowCount, windows = () => [] }) {
+  let tab = 'CPU', sort = null, last = null;
+  const up = h('span', { class: 'am-up' });
+  const tabs = h('div', { class: 'am-tabs', role: 'tablist', 'aria-label': 'View' });
+  const thead = h('thead'), tbody = h('tbody');
+  const table = h('div', { class: 'am-table' }, h('table', {}, thead, tbody));
+  const left = h('dl', { class: 'am-read' }), right = h('dl', { class: 'am-read' });
+  const chartC = h('canvas', { class: 'am-chart' }), chartL = h('span', { class: 'am-chart-label' });
+  const summary = h('section', { class: 'am-sum' }, left, h('figure', { class: 'am-graph' }, chartL, chartC), right);
+  const note = h('p', { class: 'am-note' });
+  // Columns: [label, numeric?, format]. Rows hold raw values; the format runs at render time.
+  const VIEWS = {
+    CPU: n => ({
+      cols: [['Process'], ['Kind'], ['Open for', true, ago], ['Window', true]],
+      rows: [['kesh_os shell', 'system', Date.now() - bootedAt, 0], ...windows().map((w, i) => [w.title, w.kind, Date.now() - w.openedAt, i + 1])],
+      left: [['Frame rate', `${n.fps} fps`], ['Average', `${Math.round(avg(last.fps))} fps`], ['Lowest', `${Math.min(...last.fps.filter(x => x != null))} fps`]],
+      chart: ['Frame rate, last 60 s', last.fps, { max: n.peakFps }],
+      right: [['Main thread busy', n.blocked == null ? NR : `${n.blocked}%`], ['Busy, 60 s average', n.blocked == null ? NR : `${Math.round(avg(last.blocked))}%`], ['CPU threads', n.threads ?? NR]],
+      note: 'Processes are the windows open on this desktop. Main thread busy is the share of each second spent in long tasks (over 50 ms).'
+    }),
+    Memory: n => ({
+      cols: [['Kind'], ['Files', true], ['Size', true, bytes]],
+      rows: Object.entries(n.resources).map(([k, [count, size]]) => [k[0].toUpperCase() + k.slice(1), count, size]),
+      left: [['JS heap used', n.heapUsed == null ? NR : mb(n.heapUsed)], ['JS heap limit', n.heapLimit == null ? NR : mb(n.heapLimit)]],
+      chart: ['JS heap, last 60 s', last.heap, { max: Math.max(...last.heap.filter(x => x != null), 1) * 1.25 }],
+      right: [['Device memory', n.deviceMemory ? `about ${n.deviceMemory} GB` : NR], ['DOM nodes', n.dom.toLocaleString()]],
+      note: 'The browser reports the page\'s own JavaScript heap (Chrome only) and a rounded device memory. Other apps on your computer are not visible from a web page.'
+    }),
+    Energy: n => ({
+      cols: [['Reading'], ['Value']],
+      rows: [['Battery level', n.battery == null ? NR : `${n.battery}%`], ['Power source', n.charging == null ? NR : n.charging ? 'Charger' : 'Battery'],
+        ['Time to full', n.chargeTime == null || !isFinite(n.chargeTime) ? NR : ago(n.chargeTime * 1000)], ['Time to empty', n.dischargeTime == null || !isFinite(n.dischargeTime) ? NR : ago(n.dischargeTime * 1000)]],
+      left: [['Battery', n.battery == null ? NR : `${n.battery}%`], ['Power source', n.charging == null ? NR : n.charging ? 'Charger' : 'Battery']],
+      chart: ['Battery, last 60 s', last.batt, { max: 100 }],
+      right: [['Windows open', windowCount()], ['Uptime', ago(Date.now() - bootedAt)]],
+      note: 'Battery readings come from the Battery Status API, which only some browsers offer. Per-app energy use is not visible from a web page.'
+    }),
+    Disk: n => ({
+      cols: [['File'], ['Kind'], ['Size', true, bytes], ['Cached']],
+      rows: files().map(f => [f.name, f.kind, f.size, f.cached ? 'yes' : 'no']),
+      left: [['Storage used', n.storageUsed == null ? NR : mb(n.storageUsed)], ['Storage quota', n.storageQuota == null ? NR : mb(n.storageQuota)]],
+      chart: ['Loaded by kind', Object.values(n.resources).map(([, b]) => b / 1024), { max: Math.max(...Object.values(n.resources).map(([, b]) => b / 1024), 1), bars: true, fit: true }],
+      right: [['Files loaded', Object.values(n.resources).reduce((s, [c]) => s + c, 0)], ['Total size', bytes(Object.values(n.resources).reduce((s, [, b]) => s + b, 0))]],
+      note: 'Files are what this tab loaded this session; storage is this site\'s share of the browser\'s storage.'
+    }),
+    Network: n => ({
+      cols: [['File'], ['Protocol'], ['Time', true, v => `${v} ms`], ['Size', true, bytes]],
+      rows: files().map(f => [f.name, f.proto, f.time, f.size]),
+      left: [['Status', n.online ? 'Online' : 'Offline'], ['Connection', n.net?.type ?? NR]],
+      chart: ['Request time, slowest 60', files().map(f => f.time).sort((a, b) => b - a).slice(0, 60).reverse(), { max: Math.max(...files().map(f => f.time), 1), bars: true, fit: true }],
+      right: [['Downlink', n.net ? `${n.net.down} Mb/s` : NR], ['Round trip', n.net ? `${n.net.rtt} ms` : NR]],
+      note: 'Connection figures come from the Network Information API (an estimate the browser rounds); request times are measured per file.'
+    })
   };
+  const dl = (el, pairs) => el.replaceChildren(...pairs.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', { class: v === NR ? 'is-na' : null }, String(v)))));
+  const render = s => {
+    if (s) last = { fps: s.fps, heap: s.heap, blocked: s.blocked, batt: s.batt, now: s.now };
+    if (!last) return;
+    const n = last.now, v = VIEWS[tab](n);
+    up.textContent = `Up ${ago(Date.now() - bootedAt)}`;
+    for (const b of tabs.children) { const on = b.textContent === tab; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); }
+    if (!sort || sort[0] >= v.cols.length) sort = [v.cols.findIndex(c => c[1]) >= 0 ? v.cols.findIndex(c => c[1]) : 0, -1];
+    const [si, dir] = sort, num = v.cols[si][1];
+    const rows = [...v.rows].sort((a, b) => (num ? (a[si] - b[si]) : String(a[si]).localeCompare(String(b[si]))) * dir);
+    thead.replaceChildren(h('tr', {}, v.cols.map(([label, isNum], i) => h('th', { class: isNum ? 'is-num' : null, 'aria-sort': i === si ? (dir > 0 ? 'ascending' : 'descending') : null },
+      h('button', { type: 'button', onclick: () => { sort = [i, i === si ? -dir : (isNum ? -1 : 1)]; render(); } }, label, i === si ? h('i', { 'aria-hidden': 'true' }, dir > 0 ? '▴' : '▾') : '')))));
+    tbody.replaceChildren(...rows.map(r => h('tr', {}, r.map((val, i) => { const fmt = v.cols[i][2], txt = fmt ? fmt(val) : String(val); return h('td', { class: [v.cols[i][1] ? 'is-num' : '', txt === NR ? 'is-na' : ''].join(' ').trim() || null, title: i === 0 ? txt : null }, txt); }))));
+    dl(left, v.left); dl(right, v.right);
+    chartL.textContent = v.chart[0];
+    chart(chartC, v.chart[1], v.chart[2]);
+    note.textContent = `${v.note} Anything the browser does not give shows "${NR}".`;
+  };
+  for (const name of Object.keys(VIEWS)) tabs.append(h('button', { type: 'button', role: 'tab', onclick: () => { tab = name; sort = null; render(); } }, name));
+  const el = h('div', { class: 'app-monitor' },
+    h('header', { class: 'am-bar' }, h('span', { class: 'am-live' }, h('i'), 'Live'), tabs, up),
+    table, summary, note);
   const stop = watchStats(render);
   return { el, destroy: stop };
 }
