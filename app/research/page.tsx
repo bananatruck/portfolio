@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, FileText, Terminal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { CausalChain, GateCheck, GatePipeline, ResearchToc, TruncationDemo, type Gate } from "@/components/research-demos";
+import { CausalChain, GateCheck, ResearchToc, TruncationDemo } from "@/components/research-demos";
+import { SystemDiagram } from "@/components/site/system-diagram";
+import { diagrams } from "@/lib/diagrams";
 
 export const metadata: Metadata = {
     title: "Research - Kesh",
@@ -18,34 +20,10 @@ type Stat = {
 const STATS: Stat[] = [
     { value: "15", label: "reproducible agent-generated papers" },
     { value: "90%+", label: "causal chain integrity" },
-    { value: "25–35%", label: "lift in unsupported claim detection" },
+    { value: "25-35%", label: "lift in unsupported claim detection" },
     { value: "98%+", label: "fewer repeated undetected failures" },
     { value: "<10%", label: "false positive flag rate" },
     { value: "3 / 4", label: "arXiv baselines / reported research metrics" },
-];
-
-const GATES: Gate[] = [
-    {
-        id: "Gate 1",
-        name: "Execution validity",
-        question:
-            "Did this code actually run, and were the reported numbers produced by this run rather than inherited, hardcoded, or invented?",
-        status: "implemented",
-    },
-    {
-        id: "Gate 2",
-        name: "Source ↔ result coherence",
-        question:
-            "Are the measured results consistent with what the cited literature actually reports?",
-        status: "designed",
-    },
-    {
-        id: "Gate 3",
-        name: "Report validity",
-        question:
-            "Does every number and citation in the finished manuscript trace back to something that exists?",
-        status: "designed",
-    },
 ];
 
 const SECTIONS: [string, string][] = [["problem", "The problem"], ["gates", "G.A.T.E.S."], ["results", "Results"], ["how", "How it works"]];
@@ -84,7 +62,7 @@ export default function ResearchPage() {
                     {/* Header, in the same voice as the home page sections */}
                     <header className="mb-10">
                         <Badge variant="default" className="mb-3 bg-foreground text-background hover:bg-foreground border-foreground font-mono uppercase">
-                            <span className="mr-2 text-current animate-pulse">●</span>
+                            <span className="mr-2">●</span>
                             Research · currently active
                         </Badge>
                         <p className="mb-2 font-mono text-xs text-foreground/50">~/research</p>
@@ -125,7 +103,7 @@ export default function ResearchPage() {
                         </p>
                         <a
                             href="/projects/gates"
-                            className="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-widest border border-background hover:bg-background hover:text-foreground hover:border-foreground transition-colors"
+                            className="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-background text-foreground font-mono text-xs font-bold uppercase tracking-widest border border-background hover:bg-foreground hover:text-background transition-colors"
                         >
                             <Terminal className="w-3.5 h-3.5" />
                             bananatruck.site/projects/gates
@@ -170,7 +148,7 @@ export default function ResearchPage() {
                             allowed into a manuscript. Zero runtime dependencies, no host scaffold
                             imports: it drops into whatever environment the agent already runs in.
                         </p>
-                        <GatePipeline gates={GATES} />
+                        <SystemDiagram diagram={diagrams.gates} />
                     </section>
 
                     {/* Results */}
@@ -178,7 +156,7 @@ export default function ResearchPage() {
                         <SectionHead title="Results" tag="measured" />
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
                             {STATS.map((stat) => (
-                                <div key={stat.label} className="manga-panel p-4">
+                                <div key={stat.label} className={`${panel} p-4`}>
                                     <p className="font-display text-2xl sm:text-3xl font-black tracking-tighter leading-none mb-1.5">
                                         {stat.value}
                                     </p>
@@ -190,7 +168,7 @@ export default function ResearchPage() {
                         </div>
                         <div className="space-y-5 font-read text-sm sm:text-base leading-relaxed text-foreground/85 mb-6">
                             <p>
-                                Unsupported claim detection went up 25–35% against a live agent
+                                Unsupported claim detection went up 25-35% against a live agent
                                 scaffold, benchmarked against three published arXiv baselines and four
                                 reported research metrics. Repeated undetected failures, the same
                                 crash sailing through run after run, dropped by over 98%, while false
@@ -243,7 +221,7 @@ export default function ResearchPage() {
                     <div className="grid gap-3 sm:grid-cols-2">
                         <a
                             href="/projects/gates"
-                            className="group manga-panel p-5"
+                            className={`group ${panel} p-5`}
                         >
                             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-foreground/50 mb-1.5">
                                 System design
