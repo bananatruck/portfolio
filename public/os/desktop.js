@@ -300,7 +300,7 @@ export function initDesktop(stage) {
         h('span', { class: 'app-kicker' }, h('i', { class: 'live-dot' }), ' SYSTEM ONLINE // RESEARCH ASSISTANT @ CSULB'),
         h('p', { class: 'app-hi' }, "HI, I'M"),
         h('h1', {}, 'KESHAV', h('span', {}, 'JINDAL'), h('i', { class: 'caret', 'aria-hidden': 'true' })),
-        h('p', { class: 'app-role' }, 'FULL STACK ', h('b', {}, '+'), ' AI SYSTEMS ENGINEER'),
+        h('p', { class: 'app-role' }, 'FULL STACK AND SYSTEMS ENGINEER'),
         h('dl', {}, [['LOC', 'Long Beach, CA'], ['OS', 'Arch Linux'], ['NOW', 'CS undergrad, CSULB']].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))),
         h('div', { class: 'app-actions' },
           h('button', { type: 'button', class: 'btn btn-solid', onclick: () => openApp('files') }, 'OPEN PROJECTS →'),
@@ -385,7 +385,7 @@ export function initDesktop(stage) {
     const out = h('div', { class: 'app-term-log' });
     const inp = h('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Terminal command' });
     const say = (text, cls) => out.append(h('p', { class: cls }, text));
-    out.append(h('pre', { class: 'neofetch', html: `  ▄▄▄▄▄   <b>kesh</b>@kesh_os\n  █ ▸_█   ------------\n  █▄▄▄█   <b>role</b>   full stack + ai systems\n   ▀▀▀    <b>loc</b>    long beach, ca\n          <b>os</b>     arch linux\n          <b>repos</b>  ${Object.keys(PROJECTS).length} here, 9+ on github.com/bananatruck` }), h('p', { class: 'ok' }, 'Type help.'));
+    out.append(h('pre', { class: 'neofetch', html: `  ▄▄▄▄▄   <b>kesh</b>@kesh_os\n  █ ▸_█   ------------\n  █▄▄▄█   <b>role</b>   full stack and systems\n   ▀▀▀    <b>loc</b>    long beach, ca\n          <b>os</b>     arch linux\n          <b>repos</b>  ${Object.keys(PROJECTS).length} here, 9+ on github.com/bananatruck` }), h('p', { class: 'ok' }, 'Type help.'));
     const names = { projects: 'files', files: 'files', interests: 'interests', elsewhere: 'interests', music: 'music', games: 'arcade', emulator: 'arcade', pokemon: 'arcade', resume: 'resume', mail: 'contact', contact: 'contact', about: 'about', settings: 'settings', research: 'research', paper: 'research', blog: 'blog', romhacks: 'blog' };
     for (const k of Object.keys(PROJECTS)) names[k] = `case:${k}`;
     const form = h('form', { class: 'app-term-form', onsubmit: e => {
@@ -398,7 +398,7 @@ export function initDesktop(stage) {
       if (cmd === 'clear') out.replaceChildren();
       else if (cmd === 'help') say(`open <name> | ls | whoami | play | next | email | clear | shutdown. names: ${Object.keys(names).join(' ')}`, 'ok');
       else if (cmd === 'ls') say(Object.keys(PROJECTS).map(k => `${k}/`).join('  '), 'ok');
-      else if (cmd === 'whoami') say('keshav jindal / full stack + ai systems engineer / research assistant @ csulb', 'ok');
+      else if (cmd === 'whoami') say('keshav jindal / full stack and systems engineer / research assistant @ csulb', 'ok');
       else if (cmd === 'play' || cmd === 'pause') { player.toggle(); say(player.playing ? `now playing: ${player.track.title} / ${player.track.artist}` : 'paused', 'ok'); }
       else if (cmd === 'next') { player.next(); say(`next: ${player.track.title}`, 'ok'); }
       else if (cmd === 'email') { copyEmail(); say('email copied', 'ok'); }
@@ -498,7 +498,7 @@ export function initDesktop(stage) {
       h('button', { type: 'button', onclick: () => player.next(), 'aria-label': 'Next' }, glyph('<path d="M10 3h2v10h-2zM3 3v10l6.5-5z"/>'))),
     h('div', { class: 'w-bar' }, h('i')));
   const wStatus = h('section', { class: 'widget w-status' }, wHead('Currently'),
-    h('ul', {}, h('li', {}, h('i', { class: 'w-dot' }), 'Research assistant @ CSULB'), h('li', {}, h('i', { class: 'w-dot' }), 'G.A.T.E.S. Gate 1 measured live'), h('li', {}, h('i', { class: 'w-dot is-open' }), 'LaunchGuard in development')));
+    h('ul', {}, h('li', {}, h('i', { class: 'w-dot' }), 'Research assistant @ CSULB'), h('li', {}, h('i', { class: 'w-dot' }), 'G.A.T.E.S. all three gates built'), h('li', {}, h('i', { class: 'w-dot is-open' }), 'LaunchGuard in development')));
   const wMon = monitorWidget(wHead('System', 'monitor'));
   widgets.append(wCal, wMonth, wMon.el, wNow, wStatus);
 

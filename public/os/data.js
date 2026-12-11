@@ -34,7 +34,7 @@ export const PROJECTS = {
   },
   gates: {
     key: 'gates', n: '03', title: 'G.A.T.E.S.', kind: 'RESEARCH', stack: ['Python', 'pytest', 'Ollama'],
-    status: 'Gate 1 measured on a live scaffold. Gates 2 and 3 evaluated offline. Benchmark run planned, not yet run.',
+    status: 'All three gates built. Gate 1 measured on a live scaffold, gates 2 and 3 evaluated offline. Benchmark run planned, not yet run.',
     url: 'https://portfolio-liart-three-33.vercel.app/research', host: 'portfolio/research',
     source: 'https://github.com/bananatruck/gates', image: '/project-previews/gates.webp',
     tagline: 'A portable validity layer for autonomous research agents.',
