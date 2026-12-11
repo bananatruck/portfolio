@@ -69,8 +69,8 @@ export type Diagram = {
 };
 
 // G.A.T.E.S. at two levels: the pipeline, and inside each gate. Facts come from the
-// research page and the project entry; gates 2 and 3 are designed, so their insides
-// show only what the design states.
+// research page and the project entry. All three gates are built: Gate 1 is measured on a
+// live scaffold, gates 2 and 3 are evaluated offline.
 
 const GATE_1: Diagram = {
     title: "Gate 1",
@@ -194,7 +194,7 @@ const GATE_1: Diagram = {
 
 const GATE_2: Diagram = {
     title: "Gate 2",
-    caption: "Inside Gate 2, source and result coherence. It is designed, not built yet: it will compare what the run measured with what the cited papers report.",
+    caption: "Inside Gate 2, source and result coherence. It is built and evaluated offline: it compares what the run measured with what the cited papers report.",
     cols: 3,
     rows: 2,
     groups: [{ label: "What it checks", col: 1, row: 0, cols: 1, rows: 1 }],
@@ -207,7 +207,7 @@ const GATE_2: Diagram = {
             note: "results vs. papers",
             col: 1,
             row: 0,
-            status: "designed",
+            status: "implemented",
             detail: "Are the measured results consistent with what the cited literature actually reports?",
         },
         { id: "next", label: "To Gate 3", note: "with the draft", col: 2, row: 0, detail: "The checked results go on to the writing agent, and its draft goes to Gate 3." },
@@ -219,14 +219,14 @@ const GATE_2: Diagram = {
     ],
     steps: [
         { nodes: ["results", "papers"], text: "Two inputs: the numbers this run measured, and the papers the draft cites." },
-        { nodes: ["check"], text: "Gate 2 asks whether they agree. This gate is designed, not built yet." },
+        { nodes: ["check"], text: "Gate 2 asks whether they agree. It is built and evaluated offline." },
         { nodes: ["next"], text: "What passes goes on toward Gate 3." },
     ],
 };
 
 const GATE_3: Diagram = {
     title: "Gate 3",
-    caption: "Inside Gate 3, report validity. It is designed, not built yet: every number and every citation in the finished manuscript has to trace back to something that exists.",
+    caption: "Inside Gate 3, report validity. It is built and evaluated offline: every number and every citation in the finished manuscript has to trace back to something that exists.",
     cols: 3,
     rows: 2,
     groups: [{ label: "What it checks", col: 1, row: 0, cols: 1, rows: 2 }],
@@ -238,7 +238,7 @@ const GATE_3: Diagram = {
             note: "to a hashed run",
             col: 1,
             row: 0,
-            status: "designed",
+            status: "implemented",
             detail: "Every number in the manuscript has to trace back to a hashed execution run.",
         },
         {
@@ -247,7 +247,7 @@ const GATE_3: Diagram = {
             note: "to a real source",
             col: 1,
             row: 1,
-            status: "designed",
+            status: "implemented",
             detail: "Every citation in the manuscript has to trace back to something that exists.",
         },
         { id: "out", label: "Manuscript", note: "only traced claims", col: 2, row: 0, detail: "What is left after every number and citation has been traced." },
@@ -260,7 +260,7 @@ const GATE_3: Diagram = {
     ],
     steps: [
         { nodes: ["draft"], text: "The writing agent hands over its draft." },
-        { nodes: ["numbers", "citations"], text: "Gate 3 traces every number to a hashed run and every citation to a real source. This gate is designed, not built yet." },
+        { nodes: ["numbers", "citations"], text: "Gate 3 traces every number to a hashed run and every citation to a real source. It is built and evaluated offline." },
         { nodes: ["out"], text: "Only a manuscript where everything traces gets through." },
     ],
 };
@@ -336,8 +336,8 @@ const GATES: Diagram = {
             note: "source and result",
             col: 2.5,
             row: 1,
-            status: "designed",
-            detail: "Are the measured results consistent with what the cited literature actually reports? Designed, not built yet.",
+            status: "implemented",
+            detail: "Are the measured results consistent with what the cited literature actually reports? Built and evaluated offline.",
             inner: GATE_2,
         },
         {
@@ -346,8 +346,8 @@ const GATES: Diagram = {
             note: "report validity",
             col: 4,
             row: 1,
-            status: "designed",
-            detail: "Does every number and citation in the finished manuscript trace back to something that exists? Designed, not built yet.",
+            status: "implemented",
+            detail: "Does every number and citation in the finished manuscript trace back to something that exists? Built and evaluated offline.",
             inner: GATE_3,
         },
         {
@@ -390,8 +390,8 @@ const GATES: Diagram = {
         { nodes: ["agent", "run"], text: "The agent plans an experiment and its code runs." },
         { nodes: ["g1"], text: "Gate 1 rejects broken code before any compute is spent, runs it in a fresh process, and checks that the source that ran is the source that was submitted." },
         { nodes: ["record"], text: "Each result is declared through record_result and tied to a hashed run record." },
-        { nodes: ["g2"], text: "Gate 2 checks the measured results against the literature the draft cites. It is designed, not built yet." },
-        { nodes: ["writer", "g3"], text: "The writing agent drafts the paper, and Gate 3 traces every number and citation in it back to something that exists. Also designed." },
+        { nodes: ["g2"], text: "Gate 2 checks the measured results against the literature the draft cites." },
+        { nodes: ["writer", "g3"], text: "The writing agent drafts the paper, and Gate 3 traces every number and citation in it back to something that exists." },
         { nodes: ["paper"], text: "Only what passed all three reaches the manuscript." },
     ],
     paths: [

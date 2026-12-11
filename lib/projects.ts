@@ -600,7 +600,7 @@ const unsorted: Project[] = [
         imageAlt: "DevFlow landing page: Turn a feature request into PR-ready code",
         complexity: 54,
         title: "DevFlow Agent",
-        tagline: "A LangGraph workflow agent: paste a feature request, get a branch, a patch and a test summary.",
+        tagline: "Paste a feature request and a five-step LangGraph run returns a branch, a patch and a test summary you can review.",
         description:
             "A LangGraph developer-workflow agent that turns a feature request into a branch, a patch and a test summary. The graph runs plan, checklist, execute, validate and summary, with a retry path when validation fails. A FastAPI app wraps it and a Next.js dashboard sits over the same loop.",
         year: "2026",
@@ -627,7 +627,7 @@ const unsorted: Project[] = [
         slug: "hubris",
         complexity: 48,
         title: "Hubris",
-        tagline: "A local-first tracker that turns what you meant to do this week and what you did into one honest score.",
+        tagline: "A local-first Chrome extension that scores what you did this week against what you meant to do.",
         description:
             "Hubris is a local-first tracker for activities, habits and goals. It compares what you meant to do this week with what you did, and turns it into one score across Career, Health and Hobbies. The Chrome extension is working and tested; a mobile app is an Expo prototype.",
         year: "2026",
@@ -781,7 +781,7 @@ const unsorted: Project[] = [
         slug: "almanack",
         complexity: 30,
         title: "Almanack",
-        tagline: "Log, rate, review and list film, television, anime, manga and books in one catalogue.",
+        tagline: "One catalogue to log, rate, review and list film, television, anime, manga and books, with a social feed.",
         description:
             "A social logging app for everything you watch and read. Film, television, anime, manga and books live in one catalogue, and each entry can be logged, rated, reviewed, collected into lists and followed by other people.",
         year: "2026",
@@ -844,7 +844,7 @@ const unsorted: Project[] = [
         slug: "barter",
         complexity: 22,
         title: "Barter",
-        tagline: "A social trading app: post items with photos, browse an infinite feed, search and save.",
+        tagline: "Post what you have, browse a feed of what others are giving away, and save the things worth coming back to.",
         description:
             "A social trading app built with React, TypeScript, Vite and Appwrite. Users sign up, post items with photos, browse an infinite feed, search, save posts and edit their profile.",
         year: "2024",
