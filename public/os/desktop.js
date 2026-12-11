@@ -575,14 +575,10 @@ export function initDesktop(stage) {
     q.addEventListener('input', render);
     q.addEventListener('keydown', e => { if (e.key === 'Enter') grid.querySelector('button')?.click(); if (e.key === 'Escape') closeMenus(); });
     render();
-    appGrid.replaceChildren(
-      h('div', { class: 'start-head' }, h('img', { src: PROFILE.avatar, alt: '' }), h('div', {}, h('b', {}, 'kesh'), h('span', {}, 'Keshav Jindal'))),
-      q, grid,
-      h('div', { class: 'start-foot' },
-        h('button', { type: 'button', onclick: () => openApp('settings') }, 'Settings'),
-        h('button', { type: 'button', onclick: lock }, 'Lock'),
-        h('button', { type: 'button', onclick: () => { closeMenus(); reboot(); } }, 'Restart'),
-        h('button', { type: 'button', onclick: shutdown }, 'Shut down')));
+    // Launchpad manner: the whole screen, blurred, with search on top and the apps in a centred grid.
+    // A click on empty space or Escape closes it; power options live in the system menu.
+    appGrid.replaceChildren(h('div', { class: 'start-search' }, q), grid);
+    appGrid.onclick = e => { if (!e.target.closest('button,input')) closeMenus(); };
     appGrid.dataset.from = from;
     appGrid.hidden = false;
     q.focus();
