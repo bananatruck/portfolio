@@ -3,33 +3,32 @@ import { h, link, player, musicApp, caseFile, interests, gameConsole, copyEmail,
 import { scribbleApp, calculatorApp, monitorApp, monitorWidget, cameraApp, shortcutsApp, SHORTCUTS, notifier, lockScreen, bootSplash } from './desktop-extras.js';
 
 // KESH_OS: a GNOME-style top bar and dock, macOS-style window buttons, the site's paper-and-ink look.
-// Monochrome icons: ink, paper and one green accent, in a near-square frame.
-const px = (paths, bg = '#080a09', fg = '#f1f0e9') => `<svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx=".9" fill="${bg}" stroke="${fg}"/>${paths}</svg>`;
-// bare(): a frameless line glyph, for icons that read better without the square.
-const bare = paths => `<svg viewBox="0 0 16 16" fill="none" stroke-linecap="square">${paths}</svg>`;
+// One icon style everywhere (desktop, dock, launcher, files): an ink tile with a one-unit paper
+// rule and a line glyph inside, drawn on the half-pixel grid of a 16-unit box so it stays crisp.
+const tile = (paths, solid = '') => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"><rect x=".5" y=".5" width="15" height="15" fill="#080a09"/>${paths}${solid && `<g fill="currentColor" stroke="none">${solid}</g>`}</svg>`;
 const ICON = {
-  exe: px('<rect x="1" y="1" width="14" height="3" fill="#f1f0e9"/><path d="M4 7h2v1H4zM6 8h1v1H6zM4 9h2v1H4zM8 10h4v1H8z" fill="currentColor"/>'),
-  term: px('<path d="M4 5l3 3-3 3M8 11h4" stroke="currentColor" stroke-width="1.4" fill="none"/>', '#050706'),
-  folder: '<svg viewBox="0 0 16 16"><path d="M1 4h5l1.5 1.5H15V14H1z" fill="#16352a" stroke="#f1f0e9"/><path d="M1 6.5h14" stroke="currentColor"/></svg>',
-  ink: px('<path d="M1 9h14M8 1v8" stroke="#080a08"/><path d="M3 3h3v4H3zM10 3h3v1h-3zM10 5h2v1h-2zM3 11h10v1H3zM3 13h6v1H3z" fill="#080a08"/>', '#f4f1e8', '#080a08'),
-  game: px('<rect x="4" y="4" width="8" height="5" fill="#1b201d"/><path d="M3 11h3M4.5 9.5v3" stroke="#080a08"/><circle cx="12" cy="11" r="1" fill="#080a08"/>', '#f4f1e8', '#080a08'),
-  music: px('<path d="M6 4h6v2H8v6H6z" fill="currentColor"/><rect x="4" y="10" width="3" height="3" fill="currentColor"/>'),
-  mail: bare('<path d="M1.5 3.5h13v9h-13z" stroke="#f1f0e9" stroke-width="1.1"/><path d="M1.8 3.8L8 9l6.2-5.2" stroke="currentColor" stroke-width="1.3"/>'),
-  pdf: px('<rect x="3" y="9" width="8" height="3" fill="currentColor"/><path d="M4 4h6M4 6h8" stroke="#080a09"/>', '#f1f0e9', '#080a09'),
-  case: px('<rect x="1" y="1" width="14" height="3" fill="#f1f0e9"/><rect x="3" y="6" width="5" height="6" fill="currentColor"/><path d="M9 6h4v1H9zM9 8h4v1H9zM9 10h3v1H9z" fill="#f1f0e9"/>', '#050706'),
-  gear: bare('<path d="M7 1.5h2l.4 1.9 1.3.6 1.7-1 1.4 1.4-1 1.7.6 1.3 1.9.4v2l-1.9.4-.6 1.3 1 1.7-1.4 1.4-1.7-1-1.3.6-.4 1.9H7l-.4-1.9-1.3-.6-1.7 1-1.4-1.4 1-1.7-.6-1.3L.8 9V7l1.9-.4.6-1.3-1-1.7 1.4-1.4 1.7 1 1.3-.6z" stroke="#f1f0e9" stroke-width="1" stroke-linejoin="round"/><circle cx="8" cy="8" r="2.1" stroke="currentColor" stroke-width="1.4"/>'),
-  image: px('<path d="M3 12l3-4 2 2 2-3 3 5z" fill="currentColor"/><circle cx="5.5" cy="5.5" r="1.2" fill="#f1f0e9"/>'),
-  research: bare('<path d="M3 1.5h6.5l3 3V14.5H3z" stroke="#f1f0e9" stroke-width="1.1"/><path d="M5 6h4M5 8.2h2.5" stroke="#f1f0e9" stroke-width="1.1"/><circle cx="9.6" cy="10" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M11.3 11.7l2.6 2.6" stroke="currentColor" stroke-width="1.5"/>'),
-  blog: px('<path d="M3.5 4h9M3.5 6.5h9M3.5 9h6" stroke="#f1f0e9"/><path d="M3.5 11.5h4" stroke="currentColor" stroke-width="1.4"/>'),
-  grid: '<svg viewBox="0 0 16 16"><g fill="#f1f0e9">' + [3, 7, 11].flatMap(y => [3, 7, 11].map(x => `<rect x="${x}" y="${y}" width="2" height="2"/>`)).join('') + '</g></svg>',
-  github: px('<path d="M8 3a5 5 0 00-1.6 9.7c.3 0 .4-.1.4-.3v-1c-1.4.3-1.7-.6-1.7-.6-.2-.6-.6-.8-.6-.8-.5-.3 0-.3 0-.3.5 0 .8.5.8.5.4.8 1.2.6 1.5.4 0-.3.2-.6.3-.7-1.1-.1-2.3-.6-2.3-2.5 0-.6.2-1 .5-1.4 0-.1-.2-.7.1-1.4 0 0 .4-.1 1.4.5a4.8 4.8 0 012.6 0c1-.6 1.4-.5 1.4-.5.3.7.1 1.3.1 1.4.3.4.5.8.5 1.4 0 1.9-1.2 2.4-2.3 2.5.2.2.3.5.3 1v1.5c0 .2.1.3.4.3A5 5 0 008 3z" fill="#f1f0e9"/>'),
-  scribble: px('<path d="M3.5 12c1.5-3 3-5 4.5-4s-1 3 .5 3.5S12 9 12.5 6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5l1.5 1.5" stroke="#f1f0e9"/>'),
-  calc: px('<rect x="3.5" y="3" width="9" height="3" fill="currentColor"/><path d="M4 8.5h2M7 8.5h2M10 8.5h2M4 11h2M7 11h2M10 11h2M4 13.2h2M7 13.2h2" stroke="#f1f0e9" stroke-width="1.2"/><path d="M10 13.2h2" stroke="currentColor" stroke-width="1.2"/>'),
-  monitor: px('<path d="M3 11l2.5-3 2 2 2.5-4 3 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 13h10" stroke="#f1f0e9"/>', '#050706'),
-  camera: bare('<path d="M1.5 4.5h3.2l1.3-2h4l1.3 2h3.2v9h-13z" stroke="#f1f0e9" stroke-width="1.1" stroke-linejoin="round"/><circle cx="8" cy="8.8" r="2.6" stroke="currentColor" stroke-width="1.4"/><path d="M12 6.4h.6" stroke="currentColor" stroke-width="1.2"/>'),
-  keys: px('<rect x="2.5" y="5" width="11" height="6" fill="none" stroke="#f1f0e9"/><path d="M4 7h1M6 7h1M8 7h1M10 7h1M5 9h6" stroke="currentColor" stroke-width="1.2"/>'),
-  lock: px('<rect x="4.5" y="7.5" width="7" height="5" fill="currentColor"/><path d="M6 7.5V6a2 2 0 014 0v1.5" fill="none" stroke="#f1f0e9" stroke-width="1.3"/>'),
-  linkedin: px('<path d="M4 7h2v5H4zM5 4.2a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM7.5 7h1.9v.7c.3-.5.9-.9 1.8-.9 1.5 0 1.8 1 1.8 2.2V12h-2V9.4c0-.6 0-1.3-.8-1.3s-.9.6-.9 1.3V12h-1.8z" fill="#f1f0e9"/>')
+  exe: tile('<path d="M.5 4.5h15M4.5 7.5l2 1.5-2 1.5M8 11.5h3.5"/>'),
+  term: tile('<path d="M4.5 5.5l3 2.5-3 2.5M8 11.5h3.5"/>'),
+  folder: tile('<path d="M3.5 5.5h3l1 1h5v5h-9z"/>'),
+  ink: tile('<path d="M3.5 3.5h9v9h-9zM3.5 8.5h9M8.5 3.5v5M6 3.5v5"/>'),
+  game: tile('<path d="M4.5 3.5h7v4h-7zM5.5 9.5v3M4 11h3"/>', '<rect x="10" y="10" width="2" height="2"/>'),
+  music: tile('<path d="M6.5 11V4.5h5V10"/>', '<rect x="4" y="10" width="3" height="2.5"/><rect x="9" y="9" width="3" height="2.5"/>'),
+  mail: tile('<path d="M3.5 4.5h9v7h-9zM3.5 4.5l4.5 4 4.5-4"/>'),
+  pdf: tile('<path d="M4.5 3.5h5l2 2v7h-7zM6 7.5h4M6 9.5h4"/>'),
+  case: tile('<path d="M4.5 3.5h7v9h-7zM6 6.5h4M6 8.5h4M6 10.5h2"/>'),
+  gear: tile('<path d="M3.5 5.5h9M3.5 8.5h9M3.5 11.5h9"/>', '<rect x="9" y="4" width="2" height="3"/><rect x="5" y="7" width="2" height="3"/><rect x="8" y="10" width="2" height="3"/>'),
+  image: tile('<path d="M3.5 3.5h9v9h-9zM3.5 11l3-3 2 2 1.5-1.5 2.5 2.5"/>', '<rect x="9" y="5" width="2" height="2"/>'),
+  research: tile('<path d="M9.5 9.5l3 3"/><circle cx="7" cy="7" r="3"/>'),
+  blog: tile('<path d="M4 4.5h8M4 6.5h8M4 8.5h8M4 10.5h5"/>'),
+  grid: tile('', '<rect x="4" y="4" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/><rect x="10" y="7" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="7" y="10" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/>'),
+  github: tile('', '<path d="M8 3a5 5 0 00-1.6 9.7c.3 0 .4-.1.4-.3v-1c-1.4.3-1.7-.6-1.7-.6-.2-.6-.6-.8-.6-.8-.5-.3 0-.3 0-.3.5 0 .8.5.8.5.4.8 1.2.6 1.5.4 0-.3.2-.6.3-.7-1.1-.1-2.3-.6-2.3-2.5 0-.6.2-1 .5-1.4 0-.1-.2-.7.1-1.4 0 0 .4-.1 1.4.5a4.8 4.8 0 012.6 0c1-.6 1.4-.5 1.4-.5.3.7.1 1.3.1 1.4.3.4.5.8.5 1.4 0 1.9-1.2 2.4-2.3 2.5.2.2.3.5.3 1v1.5c0 .2.1.3.4.3A5 5 0 008 3z"/>'),
+  scribble: tile('<path d="M4 11.5c1.5-3 3-5 4.5-4s-1 3 .5 3.5S11.5 9 12 4.5"/>'),
+  calc: tile('<path d="M4.5 3.5h7v2h-7z"/>', '<rect x="4" y="7" width="2" height="1.5"/><rect x="7" y="7" width="2" height="1.5"/><rect x="10" y="7" width="2" height="1.5"/><rect x="4" y="9.25" width="2" height="1.5"/><rect x="7" y="9.25" width="2" height="1.5"/><rect x="10" y="9.25" width="2" height="1.5"/><rect x="4" y="11.5" width="2" height="1.5"/><rect x="7" y="11.5" width="2" height="1.5"/><rect x="10" y="11.5" width="2" height="1.5"/>'),
+  monitor: tile('<path d="M3.5 10.5l2.5-3 2 2 2.5-4 2 2.5M3.5 12.5h9"/>'),
+  camera: tile('<path d="M3.5 5.5h2l1-1.5h3l1 1.5h2v6h-9z"/><circle cx="8" cy="8.5" r="1.75"/>'),
+  keys: tile('<path d="M3.5 4.5h9v7h-9zM6 10h4"/>', '<rect x="5" y="6" width="1.5" height="1.5"/><rect x="7.25" y="6" width="1.5" height="1.5"/><rect x="9.5" y="6" width="1.5" height="1.5"/>'),
+  lock: tile('<path d="M4.5 7.5h7v5h-7zM6 7.5V5.5a2 2 0 014 0v2"/>'),
+  linkedin: tile('', '<path d="M4 7h2v5H4zM5 4.2a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM7.5 7h1.9v.7c.3-.5.9-.9 1.8-.9 1.5 0 1.8 1 1.8 2.2V12h-2V9.4c0-.6 0-1.3-.8-1.3s-.9.6-.9 1.3V12h-1.8z"/>')
 };
 const icon = (k, cls = 'ic') => h('span', { class: cls, 'aria-hidden': 'true', html: ICON[k] });
 
@@ -423,7 +422,7 @@ export function initDesktop(stage) {
         h('p', { class: 'set-h' }, 'Accent'),
         h('div', { class: 'set-accents' }, ACCENTS.map(([name, c], i) => { const b = h('button', { type: 'button', title: name, 'aria-label': name, style: `--c:${c}`, onclick: () => setSetting('accent', i) }); onSettings(() => b.classList.toggle('is-on', settings.accent === i)); return b; }))
       ],
-      Desktop: () => [row('Desktop icons', toggle('icons')), row('Widgets', toggle('widgets'), 'System monitor, then calendar, now playing, currently, shelf'), row('Dock size', choice('dock', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]))],
+      Desktop: () => [row('Desktop icons', toggle('icons')), row('Widgets', toggle('widgets'), 'Clock, system, now playing and currently'), row('Dock size', choice('dock', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]))],
       Clock: () => [row('24-hour clock', toggle('clock24')), row('Show seconds', toggle('seconds'))],
       Display: () => [row('Brightness', slider('brightness')), row('Night light', toggle('night'), 'Warmer colours'), row('Animations', toggle('motion'), 'Window and menu transitions'), row('Full screen', h('button', { type: 'button', class: 'btn', onclick: toggleFullscreen }, 'Toggle'), 'Alt + U')],
       Sound: () => [row('Volume', vol()), row('Music', h('button', { type: 'button', class: 'btn', onclick: () => { player.analyser(); player.toggle(); } }, 'Play / pause'))],
@@ -471,22 +470,18 @@ export function initDesktop(stage) {
   }
 
   /* ---------- widgets ---------- */
+  // One panel, no scrolling: clock, system, now playing, currently. Each section is a heading row
+  // (label left, an Open button right when there is an app behind it) over a few compact lines.
+  // The calendar only shows on screens tall enough to hold it (see desktop.css).
+  const wHead = (label, app) => h('header', { class: 'w-head' }, h('span', { class: 'w-label' }, label), app && h('button', { type: 'button', class: 'w-open', onclick: () => openApp(app), 'aria-label': `Open ${APPS[app].title}` }, 'Open'));
   const wCal = h('section', { class: 'widget w-clock' }, h('b', { class: 'w-time' }), h('span', { class: 'w-date' }), h('div', { class: 'w-cal' }));
-  const viz = h('canvas', { class: 'w-viz', width: 220, height: 34 });
-  const wNow = h('section', { class: 'widget w-now' }, h('span', { class: 'w-label' }, 'NOW PLAYING'), h('b', { class: 'w-track' }), h('span', { class: 'w-artist' }),
-    h('div', { class: 'w-ctrls' }, h('button', { type: 'button', onclick: () => player.prev(), 'aria-label': 'Previous' }, '«'), h('button', { type: 'button', class: 'w-play', onclick: () => { player.analyser(); player.toggle(); }, 'aria-label': 'Play or pause' }), h('button', { type: 'button', onclick: () => player.next(), 'aria-label': 'Next' }, '»')),
-    h('div', { class: 'w-bar' }, h('i')), viz);
-  const wStatus = h('section', { class: 'widget w-status' }, h('span', { class: 'w-label' }, 'CURRENTLY'),
-    h('ul', {}, h('li', {}, h('i', { class: 'live-dot' }), 'Research assistant @ CSULB'), h('li', {}, h('i', { class: 'live-dot' }), 'G.A.T.E.S. Gate 1 measured live'), h('li', {}, h('i', { class: 'live-dot is-amber' }), 'LaunchGuard in development')));
-  const allItems = SHELVES.flatMap(s => s.items.map(it => ({ ...it, shelf: s.label })));
-  const coverImg = h('img', { alt: '', loading: 'lazy' }), coverCap = h('span');
-  const wCover = h('button', { type: 'button', class: 'widget w-cover', onclick: () => openApp('interests') }, coverImg, h('span', { class: 'w-cover-cap' }, coverCap));
-  // The system widget sits on top; the default widgets follow below it.
-  const wMon = monitorWidget(() => openApp('monitor'));
-  widgets.append(wMon.el, wCal, wNow, wStatus, wCover);
-  let coverI = Math.floor(Math.random() * allItems.length);
-  const nextCover = () => { const it = allItems[coverI++ % allItems.length]; coverImg.src = it.image; coverImg.alt = it.title; coverCap.textContent = `${it.shelf} / ${it.title}`; };
-  nextCover();
+  const wNow = h('section', { class: 'widget w-now' }, wHead('NOW PLAYING', 'music'), h('b', { class: 'w-track' }), h('span', { class: 'w-artist' }),
+    h('div', { class: 'w-ctrls' }, h('button', { type: 'button', onclick: () => player.prev(), 'aria-label': 'Previous' }, 'PREV'), h('button', { type: 'button', class: 'w-play', onclick: () => { player.analyser(); player.toggle(); }, 'aria-label': 'Play or pause' }), h('button', { type: 'button', onclick: () => player.next(), 'aria-label': 'Next' }, 'NEXT')),
+    h('div', { class: 'w-bar' }, h('i')));
+  const wStatus = h('section', { class: 'widget w-status' }, wHead('CURRENTLY'),
+    h('ul', {}, h('li', {}, h('i', { class: 'w-dot' }), 'Research assistant @ CSULB'), h('li', {}, h('i', { class: 'w-dot' }), 'G.A.T.E.S. Gate 1 measured live'), h('li', {}, h('i', { class: 'w-dot is-open' }), 'LaunchGuard in development')));
+  const wMon = monitorWidget(wHead('SYSTEM', 'monitor'));
+  widgets.append(wCal, wMon.el, wNow, wStatus);
 
   const pad = n => String(n).padStart(2, '0');
   const timeStr = d => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: settings.seconds ? '2-digit' : undefined, hour12: !settings.clock24 });
@@ -503,40 +498,22 @@ export function initDesktop(stage) {
       h('div', { class: 'cal-grid' }, ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => h('em', {}, d)), Array.from({ length: first }, () => h('span')),
         Array.from({ length: days }, (_, i) => h('span', { class: i + 1 === now.getDate() ? 'is-today' : null }, String(i + 1)))));
   }
-  let ticker = 0, coverTicker = 0;
+  let ticker = 0;
   onSettings(() => { tick(); if (ticker) { clearInterval(ticker); ticker = setInterval(tick, settings.seconds ? 1000 : 15000); } });
   calendar(wCal.querySelector('.w-cal'));
-  const startTimers = () => { clearInterval(ticker); clearInterval(coverTicker); tick(); ticker = setInterval(tick, settings.seconds ? 1000 : 15000); if (!reduceMotion) coverTicker = setInterval(nextCover, 7000); if (settings.widgets) wMon.start(); };
-  const stopTimers = () => { clearInterval(ticker); clearInterval(coverTicker); wMon.stop(); };
+  const startTimers = () => { clearInterval(ticker); tick(); ticker = setInterval(tick, settings.seconds ? 1000 : 15000); if (settings.widgets) wMon.start(); };
+  const stopTimers = () => { clearInterval(ticker); wMon.stop(); };
   onSettings(() => { if (settings.widgets && !stage.hidden) wMon.start(); else wMon.stop(); });
   startTimers();
 
-  // Visualizer: draws only while music plays and the desktop is visible.
-  const vctx = viz.getContext('2d');
-  let vraf = 0;
-  const drawViz = () => {
-    vraf = 0;
-    const an = player._an, bins = new Uint8Array(32), accent = getComputedStyle(stage).getPropertyValue('--accent').trim() || '#15ca91';
-    if (an) an.getByteFrequencyData(bins);
-    vctx.clearRect(0, 0, 220, 34);
-    for (let i = 0; i < 22; i++) {
-      const v = an && player.playing ? bins[i] / 255 : .06;
-      const hh = Math.max(2, v * 32);
-      vctx.fillStyle = accent;
-      vctx.globalAlpha = .45 + v * .55;
-      vctx.fillRect(i * 10, 34 - hh, 6, hh);
-    }
-    if (player.playing && !stage.hidden && !reduceMotion) vraf = requestAnimationFrame(drawViz);
-  };
   const syncPlayer = () => {
     wNow.querySelector('.w-track').textContent = player.track.title;
     wNow.querySelector('.w-artist').textContent = player.track.artist;
-    wNow.querySelector('.w-play').textContent = player.playing ? '❚❚' : '▶';
+    wNow.querySelector('.w-play').textContent = player.playing ? 'PAUSE' : 'PLAY';
     const a = player.audio;
     wNow.querySelector('.w-bar i').style.width = a.duration ? `${a.currentTime / a.duration * 100}%` : '0';
     nowEl.textContent = player.playing ? `♪ ${player.track.title}` : '';
     statusBtn.classList.toggle('is-muted', player.audio.muted || player.audio.volume === 0);
-    if (!vraf) vraf = requestAnimationFrame(drawViz);
   };
   player.addEventListener('change', syncPlayer);
   syncPlayer();
@@ -579,10 +556,10 @@ export function initDesktop(stage) {
       h('div', { class: 'start-head' }, h('img', { src: PROFILE.avatar, alt: '' }), h('div', {}, h('b', {}, 'kesh'), h('span', {}, 'Keshav Jindal'))),
       q, grid,
       h('div', { class: 'start-foot' },
-        h('button', { type: 'button', onclick: () => openApp('settings') }, '⚙ Settings'),
-        h('button', { type: 'button', onclick: lock }, '⊟ Lock'),
-        h('button', { type: 'button', onclick: () => { closeMenus(); reboot(); } }, '↻ Restart'),
-        h('button', { type: 'button', onclick: shutdown }, '⏻ Shut down')));
+        h('button', { type: 'button', onclick: () => openApp('settings') }, 'Settings'),
+        h('button', { type: 'button', onclick: lock }, 'Lock'),
+        h('button', { type: 'button', onclick: () => { closeMenus(); reboot(); } }, 'Restart'),
+        h('button', { type: 'button', onclick: shutdown }, 'Shut down')));
     appGrid.dataset.from = from;
     appGrid.hidden = false;
     if (from === 'top') launcherBtn.classList.add('is-on');
@@ -610,11 +587,11 @@ export function initDesktop(stage) {
         h('label', { class: 'cp-slider' }, h('i', { class: 'st-sun' }), bright),
         h('div', { class: 'cp-tiles' }, tile('wifi', 'Wi-Fi', 'KESH_NET'), tile('night', 'Night light', 'Warm'), tile('widgets', 'Widgets', 'Desktop'), tile('dnd', 'Do not disturb', 'Quiet')),
         h('div', { class: 'cp-foot' },
-          h('button', { type: 'button', onclick: () => { player.analyser(); player.toggle(); closeMenus(); } }, player.playing ? '❚❚ Pause music' : '▶ Play music'),
-          h('button', { type: 'button', onclick: () => openApp('settings') }, '⚙ Settings'),
-          h('button', { type: 'button', onclick: lock }, '⊟ Lock'),
-          h('button', { type: 'button', onclick: () => { closeMenus(); reboot(); } }, '↻ Restart'),
-          h('button', { type: 'button', onclick: shutdown }, '⏻ Shut down'))
+          h('button', { type: 'button', onclick: () => { player.analyser(); player.toggle(); closeMenus(); } }, player.playing ? 'Pause music' : 'Play music'),
+          h('button', { type: 'button', onclick: () => openApp('settings') }, 'Settings'),
+          h('button', { type: 'button', onclick: lock }, 'Lock'),
+          h('button', { type: 'button', onclick: () => { closeMenus(); reboot(); } }, 'Restart'),
+          h('button', { type: 'button', onclick: shutdown }, 'Shut down'))
       ];
     });
   });

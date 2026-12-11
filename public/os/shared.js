@@ -130,7 +130,7 @@ export function musicApp() {
     for (let i = 0; i < n; i++) {
       const v = an ? data[i] / 255 : .08;
       const hgt = Math.max(3, v * 84);
-      g.fillStyle = i % 4 === 0 ? '#f1f0e9' : '#15ca91';
+      g.fillStyle = i % 4 === 0 ? '#f1f0e9' : '#8f8f88';
       g.fillRect(i * 11.6, 90 - hgt, 8, hgt);
     }
     if (player.playing && !reduceMotion) raf = requestAnimationFrame(draw);

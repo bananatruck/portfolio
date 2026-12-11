@@ -8,7 +8,7 @@ export function scribbleApp() {
   const ctx = canvas.getContext('2d');
   const inks = [['Accent', 'var'], ['Paper', '#f1f0e9'], ['Ink', '#080a09']];
   let ink = 0, size = 4, erasing = false, drawing = false, last = null;
-  const colour = () => (inks[ink][1] === 'var' ? getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#15ca91' : inks[ink][1]);
+  const colour = () => (inks[ink][1] === 'var' ? getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#e8e8e2' : inks[ink][1]);
   const fit = () => {
     const { width, height } = canvas.getBoundingClientRect();
     if (!width || !height) return;
@@ -135,7 +135,7 @@ export function watchStats(fn) {
   };
 }
 
-const accentOf = el => getComputedStyle(el).getPropertyValue('--accent').trim() || '#15ca91';
+const accentOf = el => getComputedStyle(el).getPropertyValue('--accent').trim() || '#e8e8e2';
 // A line or bar chart on a canvas sized to its box. Null points are gaps.
 function chart(canvas, data, { max, bars = false, grid = 3 } = {}) {
   const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, ht = canvas.clientHeight;
@@ -155,7 +155,7 @@ function chart(canvas, data, { max, bars = false, grid = 3 } = {}) {
   }
   const pts = data.map((v, i) => (v == null ? null : [x0 + i * step, y(v)])).filter(Boolean);
   if (pts.length < 2) return;
-  const hex = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#15ca91', fill = g.createLinearGradient(0, 0, 0, ht);
+  const hex = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#e8e8e2', fill = g.createLinearGradient(0, 0, 0, ht);
   fill.addColorStop(0, `${hex}33`);
   fill.addColorStop(1, `${hex}00`);
   g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
@@ -227,12 +227,11 @@ export function monitorApp({ bootedAt, windowCount }) {
 }
 
 /* ---------- Monitor widget: the same sampler, at a glance ---------- */
-export function monitorWidget(onOpen) {
+export function monitorWidget(head) {
   const spark = h('canvas', { class: 'w-spark' });
   const meter = label => { const fill = h('b'), val = h('em'); return { el: h('div', { class: 'w-meter' }, h('span', {}, label), h('i', {}, fill), val), set: (pct, text) => { fill.style.width = `${pct == null ? 0 : Math.min(100, pct)}%`; val.textContent = pct == null ? 'n/a' : text; } }; };
   const m = { fps: meter('FPS'), cpu: meter('MAIN'), heap: meter('HEAP') };
-  const el = h('button', { type: 'button', class: 'widget w-mon', onclick: onOpen, 'aria-label': 'Open System Monitor' },
-    h('span', { class: 'w-label' }, 'SYSTEM'), spark, ...Object.values(m).map(x => x.el));
+  const el = h('section', { class: 'widget w-mon' }, head, spark, ...Object.values(m).map(x => x.el));
   let stop = null;
   const render = ({ fps, now: n }) => {
     chart(spark, fps, { max: n.peakFps, grid: 1 });
@@ -348,10 +347,10 @@ function drawShot(g, video, { frame, bw, accent }) {
     text(`KESH 400   ▸ 14A   ${date.toUpperCase()}`, 20, 84, `700 18px ${MONO}`, '#e0a43c');
     text('▸ 15   KESH_OS', W - 20, H - 64, `700 18px ${MONO}`, '#e0a43c', 'right');
   } else if (frame === 'Terminal') {
-    g.fillStyle = '#0a0e0c'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#1a1f1c'; g.fillRect(0, 0, W, 56);
-    ['#b5655d', '#b99c5e', '#4e9a78'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(30 + i * 26, 28, 8, 0, Math.PI * 2); g.fill(); });
-    text(`~/memories/${date.replace(/[ ,]+/g, '-').toLowerCase()}.png`, W / 2, 36, `600 20px ${MONO}`, '#cfd8d0', 'center');
+    g.fillStyle = '#0c0c0b'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#141413'; g.fillRect(0, 0, W, 56);
+    g.strokeStyle = '#f1f0e9'; g.lineWidth = 2; [0, 1, 2].forEach(i => { g.beginPath(); g.arc(30 + i * 26, 28, 8, 0, Math.PI * 2); g.stroke(); });
+    text(`~/memories/${date.replace(/[ ,]+/g, '-').toLowerCase()}.png`, W / 2, 36, `600 20px ${MONO}`, '#d4d3cc', 'center');
     const r = [16, 72, W - 32, H - 72 - 64];
     photo(...r, 'grayscale(1) contrast(1.3) brightness(1.1)');
     if (!bw) tint(accent, 'color', 1, r);
@@ -359,7 +358,7 @@ function drawShot(g, video, { frame, bw, accent }) {
     layer(vignette(), .6, 'source-over', r);
     g.strokeStyle = accent; g.lineWidth = 2; g.strokeRect(...r);
     text('❯ snap --frame terminal', 18, H - 22, `700 20px ${MONO}`, accent);
-    text(`[ OK ] saved ${date}`, W - 18, H - 22, `500 20px ${MONO}`, '#6f8475', 'right');
+    text(`[ OK ] saved ${date}`, W - 18, H - 22, `500 20px ${MONO}`, '#7a7a73', 'right');
   } else if (frame === 'Manga') {
     g.fillStyle = '#f6f4ee'; g.fillRect(0, 0, W, H);
     const r = [36, 36, W - 72, H - 72];
@@ -400,7 +399,7 @@ export function cameraApp({ sticker }) {
   const review = h('div', { class: 'cam-review', hidden: true });
   const opts = { frame: 'Polaroid', bw: false, chomp: false, sx: .78, sy: .7, size: .26 };
   let stream = null, raf = 0, alive = true;
-  const accent = () => getComputedStyle(view).getPropertyValue('--accent').trim() || '#15ca91';
+  const accent = () => getComputedStyle(view).getPropertyValue('--accent').trim() || '#e8e8e2';
   const placeChomp = () => Object.assign(chomp.style, { left: `${opts.sx * 100}%`, top: `${opts.sy * 100}%`, width: `${opts.size * 100}%` });
   const loop = () => { raf = requestAnimationFrame(loop); if (video.readyState >= 2) drawShot(g, video, { ...opts, accent: accent() }); };
   const say = (text, retry) => { msg.replaceChildren(h('p', {}, text), retry ? h('button', { type: 'button', class: 'btn', onclick: start }, 'Try again') : ''); msg.hidden = false; };
