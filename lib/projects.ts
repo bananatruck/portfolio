@@ -945,6 +945,44 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "leak-clock",
+        complexity: 40,
+        title: "Leak Clock",
+        tagline: "Read your water meter twice with no water running and see the leak in gallons a year, with every step of the sum on screen.",
+        description:
+            "A renter's water bill jumps and nothing at home has changed. Leak Clock turns two meter readings into a leak rate and a yearly cost, line by line, refuses to report a leak the meter could not see, and orders what to check next by published typical leak sizes. Every reference figure is quoted from the EPA, the USGS or WSSC Water with its link and date.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Live",
+        event: "Green Shift Hacks",
+        eventUrl: "https://green-shift-hacks.devpost.com/",
+        tags: ["TypeScript", "React", "Motion", "Vitest"],
+        github: "https://github.com/bananatruck/leak-clock",
+        demo: "https://bananatruck.github.io/leak-clock/",
+        demoLabel: "demo",
+        image: "/project-previews/leak-clock.webp",
+        imageAlt: "The Leak Clock landing page with the sample readings worked out to about 4,800 gallons a year",
+        embeddable: true,
+        sections: [
+            {
+                title: "The worked sum",
+                body: "The app subtracts the readings, converts to gallons and scales to a day and a year, line by line. For the sample, 1.1 gallons in 2 hours is 13.2 gallons a day and 4,818 gallons a year, with the yearly cost at the rate you enter.",
+            },
+            {
+                title: "The resolution rule",
+                body: "Each reading can be off by one step of the dial, so a leak is reported only when the meter moved more than one step. Otherwise it says the leak is too small for this meter to show, and how much smaller a leak an 8-hour wait would show.",
+            },
+            {
+                title: "Before and after",
+                body: "The checks run in the order of published typical leak sizes, toilet first. A second test after the repair shows how much less the meter counts, and one button copies the worked sum to send to a landlord.",
+            },
+            {
+                title: "Testing it",
+                body: "87 Vitest tests in 6 files and 63 browser checks at two widths and with reduced motion.",
+            },
+        ],
+    },
+    {
         slug: "csulb-tracker",
         clip: "/project-previews/clips/csulb-tracker.mp4",
         complexity: 36,
