@@ -23,6 +23,7 @@ import keshBoy from "./kesh-boy";
 import keshOs from "./kesh-os";
 import launchguard from "./launchguard";
 import luyten from "./luyten";
+import makeTheTransfer from "./make-the-transfer";
 import nervtop from "./nervtop";
 import nijello from "./nijello";
 import openDoor from "./open-door";
@@ -55,6 +56,7 @@ export const entries: Record<string, EntryBlock[]> = {
     "kesh-os": keshOs,
     launchguard,
     luyten,
+    "make-the-transfer": makeTheTransfer,
     nervtop,
     nijello,
     "open-door": openDoor,
