@@ -31,6 +31,7 @@ import openDoor from "./open-door";
 import piiRouter from "./pii-router";
 import quickBits from "./quick-bits";
 import showMeWhere from "./show-me-where";
+import slideCheck from "./slide-check";
 import triageDesk from "./triage-desk";
 
 export const entries: Record<string, EntryBlock[]> = {
@@ -65,5 +66,6 @@ export const entries: Record<string, EntryBlock[]> = {
     "pii-router": piiRouter,
     "quick-bits": quickBits,
     "show-me-where": showMeWhere,
+    "slide-check": slideCheck,
     "triage-desk": triageDesk,
 };

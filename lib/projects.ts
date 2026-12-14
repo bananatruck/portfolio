@@ -754,6 +754,42 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "slide-check",
+        complexity: 59,
+        title: "Slide Check",
+        tagline: "Finds the slides in a lecture deck that students cannot read, and writes a version a screen reader can, all in the browser.",
+        description:
+            "Slide Check takes a slide deck saved as PDF and lists, slide by slide, the reading barriers it puts up: text too small to read when projected, low contrast, pictures with no text alternative, a reading order that scrambles for a screen reader, and slides whose words exist only as a picture. It also builds a plain text version of the deck. The PDF never leaves the browser tab.",
+        year: "2026",
+        category: "Tool",
+        status: "Prototype",
+        tags: ["TypeScript", "pdf.js", "Accessibility", "WCAG", "Service Worker"],
+        github: "https://github.com/bananatruck/slide-check",
+        demo: "https://bananatruck.github.io/slide-check/",
+        demoLabel: "demo",
+        image: "/project-previews/slide-check.webp",
+        imageAlt: "The Slide Check landing page with the app showing slide 1 of the sample deck and its 2.07:1 contrast finding",
+        embeddable: true,
+        sections: [
+            {
+                title: "What it measures",
+                body: "Text size from the PDF's text layer, scaled to a standard slide and checked against 18 pt by default. Contrast from the slide rendered in the browser, against WCAG 2's 4.5:1, or 3:1 for large text. Images against their alt text tags, and reading order against where each line sits.",
+            },
+            {
+                title: "Every finding shows its value",
+                body: "Each finding marks the slide with a numbered box and the measured value, then says how to fix it: the size or ratio to reach, which way to change the colours, or where alt text and reading order are set. Contrast is an estimate and is labelled as one.",
+            },
+            {
+                title: "Offline",
+                body: "There is no server, no upload and no account. A service worker saves the app and both sample decks, so after the first visit they work with no network at all.",
+            },
+            {
+                title: "Status",
+                body: "130 tests and 32 browser checks pass. It has not yet been tried on real lecture decks exported from PowerPoint, Keynote or Google Slides, or with a real screen reader.",
+            },
+        ],
+    },
+    {
         slug: "devflow-agent",
         clip: "/project-previews/clips/devflow-agent.mp4",
         image: "/project-previews/devflow-agent.webp",
