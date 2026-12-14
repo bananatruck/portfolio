@@ -615,6 +615,44 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "open-door",
+        complexity: 63,
+        title: "Open Door",
+        tagline: "A kit that gives a food pantry or free clinic an agent-readable website, and a help desk that answers only from what they published.",
+        description:
+            "People who need free food, a clinic or a shower search on a phone, and a general chatbot may invent the hours. Open Door turns an organization's hours into a complete agentic website from one form, and links many of them into a neighborhood help desk whose agent answers from what each organization published. It is built on the Minimum Viable Specification for a Worldwide Agentic Web (MVP Profile 0.2).",
+        year: "2026",
+        category: "Hackathon",
+        status: "Prototype",
+        event: "Open Agentic Web Challenge",
+        eventUrl: "https://cognizant-agenticweb.devpost.com/",
+        tags: ["JavaScript", "Node.js", "Agentic Web", "Playwright", "axe-core"],
+        github: "https://github.com/bananatruck/open-door",
+        demo: "https://bananatruck.github.io/open-door/",
+        demoLabel: "demo",
+        image: "/project-previews/open-door.webp",
+        imageAlt: "The Open Door landing page above the help desk running its sample search for groceries on Saturday without ID",
+        embeddable: true,
+        sections: [
+            {
+                title: "The problem",
+                body: "The organizations that help people keep their hours on paper or a social media post, with no budget for a website, a chatbot or a model bill. A chatbot asked where to get groceries on Saturday has no current facts, and an invented answer sends someone to a locked door.",
+            },
+            {
+                title: "The kit",
+                body: "A volunteer fills in one form with services, opening hours, languages, whether ID is needed, cost and who can come, and downloads a ZIP that is a complete agentic website. Every problem is listed with a link to its field before the download is allowed, and it all runs in the browser with no account.",
+            },
+            {
+                title: "The help desk",
+                body: "Its agent has two website actions: one runs plain code over each organization's services.json and puts the matching services on the page as cards, the other highlights one card. Hours reach the page through deterministic code, not a model, so the cards stay right even when a chat reply is not. The page is in English and Spanish.",
+            },
+            {
+                title: "Testing it",
+                body: "107 unit and integration tests and 151 browser checks in Chromium, with axe on every page. The vendored runtime is pinned file by file with SHA-256. The three sample organizations are fictional, and no real organization uses it yet.",
+            },
+        ],
+    },
+    {
         slug: "show-me-where",
         clip: "/project-previews/clips/show-me-where.mp4",
         complexity: 58,

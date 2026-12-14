@@ -23,6 +23,7 @@ import launchguard from "./launchguard";
 import luyten from "./luyten";
 import nervtop from "./nervtop";
 import nijello from "./nijello";
+import openDoor from "./open-door";
 import piiRouter from "./pii-router";
 import quickBits from "./quick-bits";
 import showMeWhere from "./show-me-where";
@@ -52,6 +53,7 @@ export const entries: Record<string, EntryBlock[]> = {
     luyten,
     nervtop,
     nijello,
+    "open-door": openDoor,
     "pii-router": piiRouter,
     "quick-bits": quickBits,
     "show-me-where": showMeWhere,
