@@ -580,6 +580,43 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "datasheet-desk",
+        complexity: 61,
+        title: "Datasheet Desk",
+        tagline: "Drop a CSV into the browser and small models trained on it find the column that gives the answer away.",
+        description:
+            "Check a CSV before you train on it: label leakage, train and test contamination, and the basics that break models quietly. Small logistic and linear regressions, written from scratch in TypeScript, are trained in the page's web worker as measuring instruments. Every finding states its method and measured value, and the page writes a datasheet you can save as Markdown.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Prototype",
+        event: "AI OpenBuild",
+        tags: ["TypeScript", "Machine Learning", "Web Workers", "Vite", "Vitest"],
+        github: "https://github.com/bananatruck/datasheet-desk",
+        demo: "https://bananatruck.github.io/datasheet-desk/",
+        demoLabel: "demo",
+        image: "/project-previews/datasheet-desk.webp",
+        imageAlt: "The Datasheet Desk landing page with the app showing 4 problems, 9 warnings and 2 notes on the leaky sample",
+        embeddable: true,
+        sections: [
+            {
+                title: "Where the models are",
+                body: "For each column, a logistic regression tries to predict the target from that column alone, scored by out-of-fold AUC from 5-fold stratified cross-validation. When the file has its own split column, another one tries to tell test rows from training rows. No language model is used anywhere.",
+            },
+            {
+                title: "What it checks",
+                body: "Label leakage, a column that rewords the target, identifier-like columns, exact and near duplicates, conflicting labels, test rows copied from training rows, missing values, mixed types and date drift. Every threshold is printed in the datasheet.",
+            },
+            {
+                title: "The samples",
+                body: "The leaky sample shows 4 problems and 9 warnings, among them a column filled in only after a customer churns, with held-out accuracy 0.998 on its own. On the shifted split sample, adversarial validation tells test rows apart with an out-of-fold AUC of 1.00 and names the columns behind it.",
+            },
+            {
+                title: "Limits",
+                body: "Leakage is measured one column at a time, so leakage that needs two columns together is not found. The models see at most 5,000 rows, and the file never leaves the tab.",
+            },
+        ],
+    },
+    {
         slug: "agent-receipts",
         clip: "/project-previews/clips/agent-receipts.mp4",
         image: "/project-previews/agent-receipts.webp",
