@@ -640,6 +640,40 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "error-bars",
+        complexity: 53,
+        title: "Error Bars",
+        tagline: "Uncertainty propagation for first-year physics labs, with every term written out and a simulation that says when the shortcut fails.",
+        description:
+            "Type a formula and your measurements with their uncertainties. Error Bars writes out every partial-derivative term, adds them in quadrature, rounds the result properly and runs a seeded Monte Carlo simulation of the same calculation in the browser. A stated rule says when the two answers disagree.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Live",
+        event: "STEM For Tomorrow",
+        eventUrl: "https://stem-for-tomorrow.devpost.com/",
+        tags: ["TypeScript", "React", "Automatic Differentiation", "Monte Carlo", "Vitest"],
+        github: "https://github.com/bananatruck/error-bars",
+        demo: "https://bananatruck.github.io/error-bars/",
+        demoLabel: "demo",
+        image: "/project-previews/error-bars.webp",
+        imageAlt: "The Error Bars landing page with the live calculator on the 20 swing pendulum, where both methods give 9.81 plus or minus 0.05",
+        embeddable: true,
+        sections: [
+            {
+                title: "How it works",
+                body: "A recursive-descent parser reads the formula as a student types it. Forward-mode automatic differentiation with dual numbers gives each partial derivative, and a symbolic derivative is shown only when it evaluates to the same value. The simulation draws 100,000 times by default from a seeded generator.",
+            },
+            {
+                title: "When the two disagree",
+                body: "Five checks make one stated rule: the simulated spread differs by more than 10%, the simulated mean moves more than 0.25 of an uncertainty, the results are lopsided, the two halves of the draws differ, or a draw gives no number.",
+            },
+            {
+                title: "Checked against real handouts",
+                body: "The tests reproduce published worked examples from Bucknell, UBC Okanagan and the University of Rochester. The Bucknell pendulum comes out at g = 9.77 ± 0.22 m/s², as the handout prints it. There is no server and no AI model.",
+            },
+        ],
+    },
+    {
         slug: "hubris",
         clip: "/project-previews/clips/hubris.mp4",
         complexity: 48,

@@ -12,6 +12,7 @@ import cyno from "./cyno";
 import devflowAgent from "./devflow-agent";
 import docweave from "./docweave";
 import employmentmaxxing from "./employmentmaxxing";
+import errorBars from "./error-bars";
 import fablefrog from "./fablefrog";
 import gates from "./gates";
 import hubris from "./hubris";
@@ -39,6 +40,7 @@ export const entries: Record<string, EntryBlock[]> = {
     "devflow-agent": devflowAgent,
     docweave,
     employmentmaxxing,
+    "error-bars": errorBars,
     fablefrog,
     gates,
     hubris,
