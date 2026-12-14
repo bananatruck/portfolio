@@ -483,6 +483,38 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "flake-court",
+        complexity: 66,
+        title: "Flake Court",
+        tagline: "Puts a flaky test on trial: reruns it under controlled changes and convicts the factor that makes it fail, with the evidence.",
+        description:
+            "Flake Court reruns one test under controlled changes, one factor at a time and then all together, and convicts the factor that makes it fail, with the run counts and an exact significance test as evidence. It works with a test in any language, needs no root, no containers and no network, and has one dependency.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Prototype",
+        event: "Silicon Valley Buildathon",
+        tags: ["Rust", "Linux", "Statistics", "Namespaces", "CLI"],
+        github: "https://github.com/bananatruck/flake-court",
+        sections: [
+            {
+                title: "What it varies",
+                body: "The seed, the test order, the time zone, the locale, a faked clock, CPU load, parallel copies, a shared temporary directory and the network, which it cuts off with an unprivileged network namespace. A factor the machine cannot provide is reported as not tried, never as innocent.",
+            },
+            {
+                title: "How it decides",
+                body: "Every arm runs the same number of times, interleaved run by run, so a change in machine load hits every arm alike. Each factor is compared with the baseline by a two-sided Fisher exact test with a Bonferroni correction. When the runs cannot settle it, the verdict says not enough runs to tell and estimates how many would.",
+            },
+            {
+                title: "Clean runs",
+                body: "Each run gets its own process group, and Flake Court is the child subreaper, so a test cannot leave a server running into the next run. Under each guilty factor it prints the first failing run as one shell command, ready to copy.",
+            },
+            {
+                title: "Testing it",
+                body: "Eight sample tests in Python, shell and Rust are each flaky for one known reason, and the test suite puts every one on trial and checks that the right factor is convicted. It runs on Linux only.",
+            },
+        ],
+    },
+    {
         slug: "claim-graph",
         clip: "/project-previews/clips/claim-graph.mp4",
         image: "/project-previews/claim-graph.webp",

@@ -13,6 +13,7 @@ import devflowAgent from "./devflow-agent";
 import docweave from "./docweave";
 import employmentmaxxing from "./employmentmaxxing";
 import fablefrog from "./fablefrog";
+import flakeCourt from "./flake-court";
 import gates from "./gates";
 import hubris from "./hubris";
 import jmGlobalLogistics from "./jm-global-logistics";
@@ -40,6 +41,7 @@ export const entries: Record<string, EntryBlock[]> = {
     docweave,
     employmentmaxxing,
     fablefrog,
+    "flake-court": flakeCourt,
     gates,
     hubris,
     "jm-global-logistics": jmGlobalLogistics,
