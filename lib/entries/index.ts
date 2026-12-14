@@ -9,6 +9,7 @@ import claimGraph from "./claim-graph";
 import clankerTracker from "./clanker-tracker";
 import csulbTracker from "./csulb-tracker";
 import cyno from "./cyno";
+import datasheetDesk from "./datasheet-desk";
 import devflowAgent from "./devflow-agent";
 import docweave from "./docweave";
 import employmentmaxxing from "./employmentmaxxing";
@@ -39,6 +40,7 @@ export const entries: Record<string, EntryBlock[]> = {
     "clanker-tracker": clankerTracker,
     "csulb-tracker": csulbTracker,
     cyno,
+    "datasheet-desk": datasheetDesk,
     "devflow-agent": devflowAgent,
     docweave,
     employmentmaxxing,
