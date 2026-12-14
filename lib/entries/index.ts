@@ -19,6 +19,7 @@ import jmGlobalLogistics from "./jm-global-logistics";
 import keshBoy from "./kesh-boy";
 import keshOs from "./kesh-os";
 import launchguard from "./launchguard";
+import leakClock from "./leak-clock";
 import luyten from "./luyten";
 import nervtop from "./nervtop";
 import nijello from "./nijello";
@@ -46,6 +47,7 @@ export const entries: Record<string, EntryBlock[]> = {
     "kesh-boy": keshBoy,
     "kesh-os": keshOs,
     launchguard,
+    "leak-clock": leakClock,
     luyten,
     nervtop,
     nijello,
