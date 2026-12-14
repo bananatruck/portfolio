@@ -13,6 +13,7 @@ import datasheetDesk from "./datasheet-desk";
 import devflowAgent from "./devflow-agent";
 import docweave from "./docweave";
 import employmentmaxxing from "./employmentmaxxing";
+import errorBars from "./error-bars";
 import fablefrog from "./fablefrog";
 import flakeCourt from "./flake-court";
 import gates from "./gates";
@@ -44,6 +45,7 @@ export const entries: Record<string, EntryBlock[]> = {
     "devflow-agent": devflowAgent,
     docweave,
     employmentmaxxing,
+    "error-bars": errorBars,
     fablefrog,
     "flake-court": flakeCourt,
     gates,
