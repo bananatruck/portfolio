@@ -1052,6 +1052,35 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "nerv-fieldnotes",
+        complexity: 38,
+        title: "NERV Fieldnotes",
+        tagline: "Native Rust and GTK4 sticky notes for Arch Linux, with a notes board and a way to hand a note to your agents.",
+        description:
+            "Launching NERV Fieldnotes opens your most recently edited sticky note in a small desktop window, and three dots open the full notes board with search, pins, archive and trash. Notes live in SQLite on the device, and any note can be forwarded to a local agent inbox that agents read through a command line tool that returns JSON.",
+        year: "2026",
+        category: "App",
+        status: "Prototype",
+        tags: ["Rust", "GTK4", "SQLite", "Arch Linux"],
+        github: "https://github.com/bananatruck/nerv-fieldnotes",
+        image: "/project-previews/nerv-fieldnotes.webp",
+        imageAlt: "The NERV Fieldnotes board with two sticky notes, search, and the all notes, pinned, archive, trash and agent inbox list",
+        sections: [
+            {
+                title: "Stickies",
+                body: "Each sticky is its own resizable native window that saves as you type and remembers its size. Note options add tags, paper colour, pinning and a checklist mode, and the board stays hidden until you ask for it.",
+            },
+            {
+                title: "Forward to agent",
+                body: "A note becomes a handoff that can be copied, saved as Markdown or sent to the local inbox, which agents read through the included command line tool. The app never runs note text or starts an agent by itself.",
+            },
+            {
+                title: "Data",
+                body: "Notes, drafts and the inbox live in one SQLite file outside Git and survive uninstalling the app. Backups export and import as JSON, including backups from the earlier browser version.",
+            },
+        ],
+    },
+    {
         slug: "bin-it-right",
         clip: "/project-previews/clips/bin-it-right.mp4",
         complexity: 34,

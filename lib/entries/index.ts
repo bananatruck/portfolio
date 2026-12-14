@@ -25,6 +25,7 @@ import launchguard from "./launchguard";
 import leakClock from "./leak-clock";
 import luyten from "./luyten";
 import makeTheTransfer from "./make-the-transfer";
+import nervFieldnotes from "./nerv-fieldnotes";
 import nervtop from "./nervtop";
 import nijello from "./nijello";
 import openDoor from "./open-door";
@@ -60,6 +61,7 @@ export const entries: Record<string, EntryBlock[]> = {
     "leak-clock": leakClock,
     luyten,
     "make-the-transfer": makeTheTransfer,
+    "nerv-fieldnotes": nervFieldnotes,
     nervtop,
     nijello,
     "open-door": openDoor,
