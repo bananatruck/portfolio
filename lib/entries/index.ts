@@ -25,6 +25,7 @@ import nijello from "./nijello";
 import piiRouter from "./pii-router";
 import quickBits from "./quick-bits";
 import showMeWhere from "./show-me-where";
+import triageDesk from "./triage-desk";
 
 export const entries: Record<string, EntryBlock[]> = {
     "agent-passport": agentPassport,
@@ -52,4 +53,5 @@ export const entries: Record<string, EntryBlock[]> = {
     "pii-router": piiRouter,
     "quick-bits": quickBits,
     "show-me-where": showMeWhere,
+    "triage-desk": triageDesk,
 };

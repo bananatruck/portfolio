@@ -513,6 +513,43 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "triage-desk",
+        complexity: 64,
+        title: "Triage Desk",
+        tagline: "An issue triage agent for maintainers where every claim links to its evidence and a checker throws out the ones that do not hold.",
+        description:
+            "Given a new issue and a snapshot of the repository, a small pipeline of agent steps classifies it, searches the code and earlier issues with tools, judges likely duplicates, and drafts labels and a first reply. Every claim links to the file lines or the issue it rests on, and a deterministic checker removes any claim whose evidence does not contain what it says.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Prototype",
+        event: "Zyrelyx Global AI Hackathon",
+        tags: ["TypeScript", "Agents", "BM25", "Vite", "Vitest"],
+        github: "https://github.com/bananatruck/triage-desk",
+        demo: "https://bananatruck.github.io/triage-desk/",
+        demoLabel: "demo",
+        image: "/project-previews/triage-desk.webp",
+        imageAlt: "The Triage Desk landing page running the scripted sample of issue 41, with the run trace beside the triage note",
+        embeddable: true,
+        sections: [
+            {
+                title: "The pipeline",
+                body: "Classify the issue, investigate with four tools (search_code, read_file, search_issues, get_issue), judge up to three duplicate candidates picked by BM25, then draft labels from the repository's own label set and a first reply. Every model reply is validated against a typed schema, and an invalid one goes back with the exact errors.",
+            },
+            {
+                title: "The checker",
+                body: "A claim passes only if its quote of at least 8 characters appears at the cited lines, the range is at most 40 lines, and every code name, number, path and issue number it mentions appears in what it cites. A rejected claim goes back to the model once. The draft reply is held to the same rule, or the note says Do not post as is.",
+            },
+            {
+                title: "Built to fail safely",
+                body: "Retries wait out HTTP 429 using Retry-After, a rate gate spaces requests at 30 a minute, and each run has a budget of 30 model calls and a 60 second timeout per request. Issue text and tool results are fenced as data. Everything except the model's text is TypeScript with no runtime dependencies.",
+            },
+            {
+                title: "Limits",
+                body: "The checker proves where a claim comes from, not that its reasoning is right, so the note says checked, not true. No live model run is shown: the sample replays replies written by hand, and its repository is synthetic.",
+            },
+        ],
+    },
+    {
         slug: "clanker-tracker",
         clip: "/project-previews/clips/clanker-tracker.mp4",
         complexity: 52,
