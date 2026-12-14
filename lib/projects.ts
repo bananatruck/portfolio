@@ -673,6 +673,44 @@ const unsorted: Project[] = [
         ],
     },
     {
+        slug: "make-the-transfer",
+        complexity: 50,
+        title: "Make the Transfer",
+        tagline: "A bus-to-train planner that picks the latest bus that still makes the train with the margin you choose.",
+        description:
+            "For people who keep missing the train by two minutes. It loads a timetable for one bus route and one rail line, shows for each bus the train it meets and the spare minutes on the platform, and picks the latest bus that still leaves your safety margin. It reads real GTFS feeds in the browser and exports the trip as an .ics file.",
+        year: "2026",
+        category: "Hackathon",
+        status: "Live",
+        event: "Peninsula Innovation Hackathon",
+        eventUrl: "https://peninsula-innovation-hackathon.devpost.com/",
+        tags: ["TypeScript", "GTFS", "iCalendar", "Vitest"],
+        github: "https://github.com/bananatruck/make-the-transfer",
+        demo: "https://bananatruck.github.io/make-the-transfer/",
+        demoLabel: "demo",
+        image: "/project-previews/make-the-transfer.webp",
+        imageAlt: "The Make the Transfer landing page with the live planner recommending the 7:07 am bus instead of the 7:22 am",
+        embeddable: true,
+        sections: [
+            {
+                title: "How it plans",
+                body: "For each bus, the time on the platform is its arrival plus your walk, the train it meets is the first one leaving after that, and the spare minutes are the difference. It recommends the latest bus whose spare minutes cover your margin, and names the bus that only looks fine.",
+            },
+            {
+                title: "Real timetables",
+                body: "It unpacks a GTFS zip in the browser and can merge a bus agency's feed with a train agency's. With the SamTrans and Caltrain feeds, for route 296 to the 8:03 am train, it said to take the 6:45 am bus, not the 7:00 am, which reaches the platform 1 minute before the train.",
+            },
+            {
+                title: "Times that cross midnight",
+                body: "Timetables write a train 25 minutes after midnight as 24:25, counted from the evening's service. Every time becomes a real moment before anything is compared, so late trains and clock-change days come out right.",
+            },
+            {
+                title: "What it leaves out",
+                body: "Headway-based trips, transfer rules and flexible services are left out with a note, and a feed with more than one timezone is refused. It reads scheduled times, not live ones.",
+            },
+        ],
+    },
+    {
         slug: "employmentmaxxing",
         image: "/project-previews/employmentmaxxing.webp",
         imageAlt: "Employmentmaxxing landing page with a sample job feed",
