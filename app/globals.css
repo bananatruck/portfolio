@@ -334,6 +334,10 @@ body:has(.elsewhere) .site-footer { --f-bg: rgb(15 17 16); --f-ink: rgb(238 234 
 .summits li { position: absolute; left: calc(50% + var(--x) * var(--u)); bottom: var(--lift); transform: translateX(-50%); }
 .summits li:nth-child(1) { --x: -149; --h: 80; } .summits li:nth-child(2) { --x: -67; --h: 52; }
 .summits li:nth-child(3) { --x: 15; --h: 69; } .summits li:nth-child(4) { --x: 97; --h: 42; }
+@container (min-width: 600px) {
+  .summits li:nth-child(1) { --x: -396; --h: 100; } .summits li:nth-child(2) { --x: -132; --h: 64; }
+  .summits li:nth-child(3) { --x: 132; --h: 86; } .summits li:nth-child(4) { --x: 396; --h: 58; }
+}
 /* Elsewhere's dot screen carries on for a moment and thins out, so the texture does not stop on a line. */
 .site-footer-dots { display: none; }
 body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; background-image: radial-gradient(var(--f-ink) 0.8px, transparent 0.9px); background-size: 7px 7px;
