@@ -330,6 +330,10 @@ body:has(.elsewhere) .site-footer { --f-bg: rgb(15 17 16); --f-ink: rgb(238 234 
   .summits { --u: min(100cqw / 1120, 1px); --tall: 118; --lift: max(96px, calc(var(--tall) * var(--u) + 8px)); }
   .summits-range { --range: url(/footer-ridge-wide.webp); width: calc(2560 * var(--u)); }
 }
+/* Each name stands over its summit. --x: the summit's distance from the middle, --h: its height. */
+.summits li { position: absolute; left: calc(50% + var(--x) * var(--u)); bottom: var(--lift); transform: translateX(-50%); }
+.summits li:nth-child(1) { --x: -149; --h: 80; } .summits li:nth-child(2) { --x: -67; --h: 52; }
+.summits li:nth-child(3) { --x: 15; --h: 69; } .summits li:nth-child(4) { --x: 97; --h: 42; }
 /* Elsewhere's dot screen carries on for a moment and thins out, so the texture does not stop on a line. */
 .site-footer-dots { display: none; }
 body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; background-image: radial-gradient(var(--f-ink) 0.8px, transparent 0.9px); background-size: 7px 7px;
