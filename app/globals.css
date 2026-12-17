@@ -317,6 +317,14 @@ body:has(.elsewhere) .site-footer { --f-bg: rgb(15 17 16); --f-ink: rgb(238 234 
 .dark body:has(.elsewhere) .site-footer { --f-bg: rgb(238 234 226); --f-ink: rgb(8 10 8); }
 /* The home page has the floating ball button in the corner: the row stops short of it until the page is wide enough to clear it. */
 @media (max-width: 1279px) { body:has(.elsewhere) .site-footer-row { padding-right: 6rem; } }
+/* The range, drawn by scripts/footer-ridge.py. --u is one pixel of the drawing, so the range, the
+   summits and the labels all scale together. On phones the drawing spans the screen. */
+.site-footer { container-type: inline-size; }
+.summits { --u: calc(100cqw / 390); --tall: 96; --lift: calc(var(--tall) * var(--u) + 8px); position: relative; height: calc(var(--lift) + 2.75rem); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; }
+.summits-range { position: absolute; bottom: 0; left: 50%; translate: -50% 0; width: calc(390 * var(--u)); height: calc(var(--tall) * var(--u)); background: var(--f-ink); pointer-events: none;
+  --range: url(/footer-ridge-narrow.webp);
+  -webkit-mask: var(--range) 0 0 / 100% 100% no-repeat, linear-gradient(to top, transparent, #000 22%); -webkit-mask-composite: source-in;
+          mask: var(--range) 0 0 / 100% 100% no-repeat, linear-gradient(to top, transparent, #000 22%); mask-composite: intersect; }
 /* Elsewhere's dot screen carries on for a moment and thins out, so the texture does not stop on a line. */
 .site-footer-dots { display: none; }
 body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; background-image: radial-gradient(var(--f-ink) 0.8px, transparent 0.9px); background-size: 7px 7px;
