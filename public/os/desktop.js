@@ -1,41 +1,12 @@
 import { PROJECTS, PROFILE, SHELVES, PLAYLIST, CARTRIDGES } from './data.js';
 import { h, link, player, musicApp, caseFile, interests, gameConsole, copyEmail, registerCommands, reduceMotion } from './shared.js';
 import { scribbleApp, calculatorApp, monitorApp, monitorWidget, cameraApp, shortcutsApp, SHORTCUTS, notifier, lockScreen, bootSplash } from './desktop-extras.js';
+import { ICON, ICON_DEFS } from './icons.js';
 
 // KESH_OS: a Linux desktop (KeshOS) in a macOS-inspired shell: a menu bar, a floating dock, a
 // Launchpad-style launcher and widgets on a grid, in the site's paper and ink for everything but icons.
-// Icons are the one place colour is free. One construction for every icon: a 56-unit rounded tile
-// (radius 13 on a 64 grid) lit from the top (a vertical gradient, a soft sheen on the upper half and
-// a faint light rim), one glyph with a one-unit shadow below it. All drawn here, nothing copied.
-const W = '#fff';
-const GLYPH = {
-  exe: ['#3a3a38', '#0c0c0b', `<path d="M22 18v28M41 18L23.5 34M29 29.5L42 46" stroke="${W}" stroke-width="5.5" stroke-linecap="round" fill="none"/><rect x="45" y="40" width="6" height="6" fill="${W}"/>`],
-  term: ['#24332b', '#0a120d', '<path d="M20 23l9.5 9L20 41M33 42h12" stroke="#8ff0b8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'],
-  folder: ['#6cbcff', '#2a7de1', `<path d="M12 22.5a4.5 4.5 0 014.5-4.5h9.2a4.4 4.4 0 013.1 1.3l2.4 2.4a4.4 4.4 0 003.1 1.3h12.2a4.5 4.5 0 014.5 4.5V40H12z" fill="${W}" fill-opacity=".72"/><rect x="12" y="27" width="40" height="19.5" rx="4.5" fill="${W}"/>`],
-  ink: ['#ff7aaa', '#d6336c', `<rect x="15" y="19" width="7.5" height="25" rx="1.8" fill="${W}"/><rect x="25" y="15" width="7.5" height="29" rx="1.8" fill="${W}" fill-opacity=".86"/><rect x="36" y="19" width="7.5" height="25" rx="1.8" fill="${W}" transform="rotate(-15 39.75 44)"/><path d="M12 47.5h40" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`],
-  game: ['#a88cff', '#5b3fd6', `<rect x="10" y="20" width="44" height="26" rx="9" fill="${W}"/><rect x="22.5" y="25" width="19" height="14" rx="2.5" fill="#4a31b8"/><path d="M13.5 33h6M16.5 30v6" stroke="#4a31b8" stroke-width="2.6" stroke-linecap="round"/><circle cx="46" cy="31" r="2.2" fill="#4a31b8"/><circle cx="49.5" cy="36" r="2.2" fill="#4a31b8"/>`],
-  music: ['#ff7f72', '#e0383e', `<circle cx="32" cy="32" r="17" fill="${W}"/><circle cx="32" cy="32" r="12" fill="none" stroke="#e0383e" stroke-opacity=".22" stroke-width="1.2"/><circle cx="32" cy="32" r="6" fill="#e0383e"/><circle cx="32" cy="32" r="1.8" fill="${W}"/>`],
-  mail: ['#45d6c4', '#12867a', `<rect x="13" y="19" width="38" height="26" rx="4.5" fill="${W}"/><path d="M16 23l16 12 16-12" stroke="#12867a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`],
-  pdf: ['#fbfaf5', '#dedad0', '<path d="M21 14h15l9 9v26a2 2 0 01-2 2H21a2 2 0 01-2-2V16a2 2 0 012-2z" fill="#fff" stroke="#2b2b2a" stroke-width="3" stroke-linejoin="round"/><path d="M36 14v9h9" fill="none" stroke="#2b2b2a" stroke-width="3" stroke-linejoin="round"/><path d="M25 30h14M25 36h14M25 42h9" stroke="#2b2b2a" stroke-width="3" stroke-linecap="round"/>', true],
-  case: ['#f6cd7a', '#d99a2b', `<rect x="17" y="16" width="30" height="35" rx="4" fill="${W}"/><rect x="25" y="12" width="14" height="8" rx="2.5" fill="#8a5a12"/><path d="M23 30h18M23 36h18M23 42h11" stroke="#c98a22" stroke-width="3" stroke-linecap="round"/>`],
-  gear: ['#9aa1ab', '#59606a', `<path d="M15 22h34M15 32h34M15 42h34" stroke="${W}" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round"/><circle cx="39" cy="22" r="5" fill="${W}"/><circle cx="24" cy="32" r="5" fill="${W}"/><circle cx="34" cy="42" r="5" fill="${W}"/>`],
-  image: ['#7ad8ff', '#2f8fd8', `<circle cx="41" cy="22" r="5" fill="${W}"/><path d="M11 47l14-17 9 10.5 6-6.5 13 13z" fill="${W}"/>`],
-  research: ['#7f8bff', '#3940c9', `<circle cx="28.5" cy="28.5" r="11" fill="none" stroke="${W}" stroke-width="5"/><path d="M37 37l10 10" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`],
-  blog: ['#bfe86a', '#5f9e22', `<path d="M16 20h26M16 28h26M16 36h14" stroke="${W}" stroke-width="4" stroke-linecap="round"/><path d="M33 47l14-14 4.5 4.5-14 14H33z" fill="${W}"/>`],
-  grid: ['#5b5d63', '#26272b', ['#ff7f72', '#f6cd7a', '#bfe86a', '#45d6c4', '#6cbcff', '#a88cff', '#ff7aaa', '#fbfaf5', '#8ff0b8'].map((c, i) => `<rect x="${14.5 + (i % 3) * 13}" y="${14.5 + Math.floor(i / 3) * 13}" width="9" height="9" rx="2.5" fill="${c}"/>`).join('')],
-  github: ['#3a4048', '#16191d', `<path transform="scale(4)" fill="${W}" d="M8 3a5 5 0 00-1.6 9.7c.3 0 .4-.1.4-.3v-1c-1.4.3-1.7-.6-1.7-.6-.2-.6-.6-.8-.6-.8-.5-.3 0-.3 0-.3.5 0 .8.5.8.5.4.8 1.2.6 1.5.4 0-.3.2-.6.3-.7-1.1-.1-2.3-.6-2.3-2.5 0-.6.2-1 .5-1.4 0-.1-.2-.7.1-1.4 0 0 .4-.1 1.4.5a4.8 4.8 0 012.6 0c1-.6 1.4-.5 1.4-.5.3.7.1 1.3.1 1.4.3.4.5.8.5 1.4 0 1.9-1.2 2.4-2.3 2.5.2.2.3.5.3 1v1.5c0 .2.1.3.4.3A5 5 0 008 3z"/>`],
-  linkedin: ['#2a86e0', '#0a5cad', `<path transform="scale(4)" fill="${W}" d="M4 7h2v5H4zM5 4.2a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM7.5 7h1.9v.7c.3-.5.9-.9 1.8-.9 1.5 0 1.8 1 1.8 2.2V12h-2V9.4c0-.6 0-1.3-.8-1.3s-.9.6-.9 1.3V12h-1.8z"/>`],
-  scribble: ['#fff1a8', '#f4cf4a', '<path d="M16 46c6-12 12-20 18-16s-4 12 2 14S46 36 48 18" stroke="#2b2b2a" stroke-width="4" stroke-linecap="round" fill="none"/>', true],
-  calc: ['#ffa64d', '#ec6b12', `<path d="M24 18v12M18 24h12M34 24h12M19.8 35.8l8.4 8.4M28.2 35.8l-8.4 8.4M34 37.5h12M34 42.5h12" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`],
-  monitor: ['#25486f', '#0c1a2c', `<path d="M15 24h34M15 33h34" stroke="${W}" stroke-opacity=".16" stroke-width="1.5"/><path d="M14 40l8-6 7 5 9-14 7 8 5-4" stroke="#6ff5c0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 47h36" stroke="${W}" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>`],
-  camera: ['#cf72e6', '#8a2fb0', `<path d="M24.5 22l3-5h9l3 5z" fill="${W}"/><rect x="12" y="21" width="40" height="27" rx="6" fill="${W}"/><circle cx="32" cy="34.5" r="8.5" fill="#6a2088"/><circle cx="32" cy="34.5" r="4" fill="${W}" fill-opacity=".4"/><circle cx="45.5" cy="27" r="2" fill="#6a2088"/>`],
-  keys: ['#f0f0f3', '#c6c6cf', '<rect x="11" y="21" width="42" height="24" rx="4.5" fill="#fff" stroke="#3a3a40" stroke-width="3"/><g fill="#3a3a40"><circle cx="18.5" cy="28" r="1.9"/><circle cx="25" cy="28" r="1.9"/><circle cx="31.5" cy="28" r="1.9"/><circle cx="38" cy="28" r="1.9"/><circle cx="44.5" cy="28" r="1.9"/><circle cx="21.5" cy="34" r="1.9"/><circle cx="28" cy="34" r="1.9"/><circle cx="34.5" cy="34" r="1.9"/><circle cx="41" cy="34" r="1.9"/></g><path d="M25 39.5h14" stroke="#3a3a40" stroke-width="3" stroke-linecap="round"/>', true],
-  lock: ['#4d535c', '#1e2227', `<path d="M24 30v-5a8 8 0 0116 0v5" stroke="${W}" stroke-width="4.5" fill="none"/><rect x="18" y="29" width="28" height="21" rx="4.5" fill="${W}"/><circle cx="32" cy="38.5" r="2.8" fill="#1e2227"/><path d="M32 39v5" stroke="#1e2227" stroke-width="2.6" stroke-linecap="round"/>`]
-};
-// Gradients, the sheen and the glyph shadow live once in a rendered (zero-size) defs block.
-const ICON_DEFS = `<svg class="os-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${Object.entries(GLYPH).map(([k, [a, b]]) => `<linearGradient id="kg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}<linearGradient id="k-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="k-depth" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".28"/></filter></defs></svg>`;
-const ICON = Object.fromEntries(Object.entries(GLYPH).map(([k, [, , glyph, light]]) => [k,
-  `<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="13" fill="url(#kg-${k})"/><rect x="4" y="4" width="56" height="56" rx="13" fill="url(#k-sheen)"/><rect x="4.5" y="4.5" width="55" height="55" rx="12.5" fill="none" stroke="${light ? '#000' : '#fff'}" stroke-opacity="${light ? '.1' : '.16'}"/><g filter="url(#k-depth)">${glyph}</g></svg>`]));
+// Icons are the one place colour is free: each is a macOS-style folder with its glyph pressed into
+// the front, drawn in icons.js.
 const icon = (k, cls = 'ic') => h('span', { class: cls, 'aria-hidden': 'true', html: ICON[k] });
 
 const SOCIALS = [['github', 'GitHub', PROFILE.github], ['linkedin', 'LinkedIn', PROFILE.linkedin]];
