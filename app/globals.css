@@ -325,6 +325,11 @@ body:has(.elsewhere) .site-footer { --f-bg: rgb(15 17 16); --f-ink: rgb(238 234 
   --range: url(/footer-ridge-narrow.webp);
   -webkit-mask: var(--range) 0 0 / 100% 100% no-repeat, linear-gradient(to top, transparent, #000 22%); -webkit-mask-composite: source-in;
           mask: var(--range) 0 0 / 100% 100% no-repeat, linear-gradient(to top, transparent, #000 22%); mask-composite: intersect; }
+/* Wider screens use the long drawing, centred, which carries on past both edges. */
+@container (min-width: 600px) {
+  .summits { --u: min(100cqw / 1120, 1px); --tall: 118; --lift: max(96px, calc(var(--tall) * var(--u) + 8px)); }
+  .summits-range { --range: url(/footer-ridge-wide.webp); width: calc(2560 * var(--u)); }
+}
 /* Elsewhere's dot screen carries on for a moment and thins out, so the texture does not stop on a line. */
 .site-footer-dots { display: none; }
 body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; background-image: radial-gradient(var(--f-ink) 0.8px, transparent 0.9px); background-size: 7px 7px;
