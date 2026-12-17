@@ -315,6 +315,8 @@ html[data-navigated] .rise > * { animation: none; }
 .site-footer { --f-bg: hsl(var(--background)); --f-ink: hsl(var(--foreground)); background: var(--f-bg); color: var(--f-ink); }
 body:has(.elsewhere) .site-footer { --f-bg: rgb(15 17 16); --f-ink: rgb(238 234 226); }
 .dark body:has(.elsewhere) .site-footer { --f-bg: rgb(238 234 226); --f-ink: rgb(8 10 8); }
+/* The home page has the floating ball button in the corner: the row stops short of it until the page is wide enough to clear it. */
+@media (max-width: 1279px) { body:has(.elsewhere) .site-footer-row { padding-right: 6rem; } }
 /* Elsewhere's dot screen carries on for a moment and thins out, so the texture does not stop on a line. */
 .site-footer-dots { display: none; }
 body:has(.elsewhere) .site-footer-dots { display: block; opacity: 0.12; background-image: radial-gradient(var(--f-ink) 0.8px, transparent 0.9px); background-size: 7px 7px;
